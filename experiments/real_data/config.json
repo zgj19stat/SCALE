@@ -1,0 +1,27 @@
+{
+  "coauthor_max": 10,
+  "citation_max": 5,
+  "rank": 2,
+  "grid": 12,
+  "epsilon": 0.2,
+  "gamma": 16.0,
+  "preliminary": 20000,
+  "min_accept": 0.0,
+  "ridge": 1.0,
+  "layer_ridge": 1.0,
+  "initial_steps": 520,
+  "refit_steps": 30,
+  "final_steps": 12000,
+  "gtol": 3e-06,
+  "ftol": 1e-10,
+  "outer_seed": 4101,
+  "inner_seed": 4102,
+  "test_fraction": 0.0,
+  "seeds": [
+    5101
+  ],
+  "starts": [
+    6101
+  ],
+  "remove_shared_from": "citing"
+}

@@ -1,0 +1,43 @@
+venue_id,venue_name,field,venue_type
+venue_e1b8cab7b68d094d,Annals of Applied Statistics,Statistics,journal
+venue_08b1a19d0bf73d1d,Annals of Statistics,Statistics,journal
+venue_dc8bffef30a767db,Bernoulli,Statistics,journal
+venue_1e8c2382ed7e9718,Biometrics,Statistics,journal
+venue_aebd1c1ed5df1af6,Biometrika,Statistics,journal
+venue_e15860d25adc0966,Biostatistics,Statistics,journal
+venue_5f603886e17778bb,Canadian Journal of Statistics,Statistics,journal
+venue_07b76e82e526ccf3,Electronic Journal of Statistics,Statistics,journal
+venue_74abc2e1452f5405,Journal of Computational and Graphical Statistics,Statistics,journal
+venue_a9bd5cdc8292de63,Journal of Multivariate Analysis,Statistics,journal
+venue_a0f5694fe3377a98,Journal of the American Statistical Association,Statistics,journal
+venue_b8ba32ba292c153a,Journal of the Royal Statistical Society: Series A,Statistics,journal
+venue_f7a581a815754287,Journal of the Royal Statistical Society: Series B,Statistics,journal
+venue_d76f4a743727ac75,Journal of the Royal Statistical Society: Series C,Statistics,journal
+venue_1215466d6ede48d7,Statistica Sinica,Statistics,journal
+venue_66492850d76cdbf3,Statistics and Computing,Statistics,journal
+venue_1e4b0859b5260546,Cancer Cell,Biology,journal
+venue_4607bc7c42ac8db2,Cell,Biology,journal
+venue_bddc7adb1204fed1,Nature,Biology,journal
+venue_668462d4769f0683,Nature Biotechnology,Biology,journal
+venue_f4aa4009aa24f933,Nature Communications,Biology,journal
+venue_ea92a3bde53f8c84,Nature Genetics,Biology,journal
+venue_8466af0f6cb88886,Nature Medicine,Biology,journal
+venue_9d11cf027bf06a9a,Nature Methods,Biology,journal
+venue_d2d066371475dee7,Science,Biology,journal
+venue_5b29afb4333901da,Science Advances,Biology,journal
+venue_3450721b9d886ba5,IEEE Transactions on Pattern Analysis and Machine Intelligence,Computer Science,journal
+venue_fe8a45e725dd9b47,International Journal of Computer Vision,Computer Science,journal
+venue_680c2237d59ffd97,Journal of Machine Learning Research,Computer Science,journal
+venue_31a2839a8cc91944,AAAI Conference on Artificial Intelligence,Computer Science,conference
+venue_35397fecdb0e9d65,Conference on Neural Information Processing Systems,Computer Science,conference
+venue_e9ce5a56d51d930c,International Conference on Learning Representations,Computer Science,conference
+venue_c5055481070e21ec,International Conference on Machine Learning,Computer Science,conference
+venue_2a46f38654f9efd7,American Economic Review,Economics,journal
+venue_069dd23f3e0f5abe,Econometrica,Economics,journal
+venue_0ec89ae9c052bab5,Journal of Business and Economic Statistics,Economics,journal
+venue_b7e8dbde6c5eaa81,Journal of Econometrics,Economics,journal
+venue_d5687a53d99d9fd0,Journal of Political Economy,Economics,journal
+venue_990f315121ce42dd,Management Science,Economics,journal
+venue_d62b254a6df31f3a,Operations Research,Economics,journal
+venue_91c44972ee06cff1,Quarterly Journal of Economics,Economics,journal
+venue_cd7a0682897cf056,Review of Economic Studies,Economics,journal

@@ -1,0 +1,15 @@
+\begin{table}[!htbp]\centering
+\caption{Author recovery (\%). We average over queries within splits, then over five hyperedge splits or one paper split. Top ten averages hits over tied ranks. Eligible is the share of queries with a match on positive frequency. Win rates for these queries count ties as half.}\label{tab:cs-recovery}
+\small\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}\toprule
+ & & \multicolumn{3}{c}{Top ten} & \multicolumn{3}{c}{Same frequency}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Split by & Role & SCALE & Uniform & Frequency & Eligible & SCALE & Uniform\\\midrule
+Hyperedge & Coauthor & 11.67 & 7.62 & 6.64 & 75.60 & 70.48 & 64.40\\
+ & Cited & 18.35 & 18.35 & 20.90 & 51.99 & 64.56 & 64.12\\
+ & Citing & 8.80 & 9.21 & 10.93 & 70.20 & 59.64 & 58.98\\
+\addlinespace
+Paper & Cited & 15.20 & 14.83 & 20.52 & 52.73 & 59.25 & 57.78\\
+ & Citing & 6.62 & 7.16 & 10.20 & 62.80 & 53.70 & 53.10\\
+\bottomrule\end{tabular*}
+\end{table}

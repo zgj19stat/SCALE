@@ -1,0 +1,13 @@
+{
+ "enumeration_max_discrepancy": 5.551115123125783e-16,
+ "pearson_statistic": 41.973486591222475,
+ "pearson_df": 34,
+ "node_max_abs_z": 1.2663656177721616,
+ "gradient_max_error": 1.1124260623773807e-08,
+ "gradient_max_error_by_score": {
+  "0": 6.3866514299348864e-09,
+  "1": 8.692779829289066e-09,
+  "2": 9.726173422208717e-09,
+  "3": 1.1124260623773807e-08
+ }
+}

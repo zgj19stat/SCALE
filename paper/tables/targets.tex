@@ -1,0 +1,28 @@
+\begin{table}[!tbp]
+\centering\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{6pt}
+\caption[Pooled rRMSE and fitting time for four additional models at $n=10^4$.]{Pooled rRMSE and fitting time for four additional models at $n=10^4$. Means use final iterates on 100 paired graphs per target at $B_m^{\mathrm{nom}}/\mu_m=4$ unless indicated. Uniform uses offsets and IPW uses inverse probability weights, both with uniform draws. Ratios divide each mean error by that of Uniform. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest mean error and time for each target.}
+\label{tab:targets}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Target & Method & Pooled rRMSE & Ratio & Time (s)\\
+\midrule
+(i) Squared distance & SCALE & $\mathbf{\Vsim{OT/distance/scale/error}}\,(\Vsim{OT/distance/scale/errorSE})$ & $\Vsim{OT/distance/scale/ratio}$ & $\Vsim{OT/distance/scale/time}\,(\Vsim{OT/distance/scale/timeSE})$\\
+ & Uniform & $\Vsim{OT/distance/uniform/error}\,(\Vsim{OT/distance/uniform/errorSE})$ & $\Vsim{OT/distance/uniform/ratio}$ & $\mathbf{\Vsim{OT/distance/uniform/time}}\,(\Vsim{OT/distance/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/distance/uniform_ipw/error}\,(\Vsim{OT/distance/uniform_ipw/errorSE})$ & $\Vsim{OT/distance/uniform_ipw/ratio}$ & $\Vsim{OT/distance/uniform_ipw/time}\,(\Vsim{OT/distance/uniform_ipw/timeSE})$\\
+\addlinespace[3pt]
+(ii) Hyperbolic & SCALE & $\Vsim{OT/hyperbolic/scale/error}\,(\Vsim{OT/hyperbolic/scale/errorSE})$ & $\Vsim{OT/hyperbolic/scale/ratio}$ & $\Vsim{OT/hyperbolic/scale/time}\,(\Vsim{OT/hyperbolic/scale/timeSE})$\\
+ & Uniform & $\Vsim{OT/hyperbolic/uniform/error}\,(\Vsim{OT/hyperbolic/uniform/errorSE})$ & $\Vsim{OT/hyperbolic/uniform/ratio}$ & $\Vsim{OT/hyperbolic/uniform/time}\,(\Vsim{OT/hyperbolic/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/hyperbolic/uniform_ipw/error}\,(\Vsim{OT/hyperbolic/uniform_ipw/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw/ratio}$ & $\mathbf{\Vsim{OT/hyperbolic/uniform_ipw/time}}\,(\Vsim{OT/hyperbolic/uniform_ipw/timeSE})$\\
+ & IPW, $\gamma_m=8$ & $\Vsim{OT/hyperbolic/uniform_ipw8/error}\,(\Vsim{OT/hyperbolic/uniform_ipw8/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw8/ratio}$ & $\Vsim{OT/hyperbolic/uniform_ipw8/time}\,(\Vsim{OT/hyperbolic/uniform_ipw8/timeSE})$\\
+ & IPW, $\gamma_m=16$ & $\mathbf{\Vsim{OT/hyperbolic/uniform_ipw16/error}}\,(\Vsim{OT/hyperbolic/uniform_ipw16/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw16/ratio}$ & $\Vsim{OT/hyperbolic/uniform_ipw16/time}\,(\Vsim{OT/hyperbolic/uniform_ipw16/timeSE})$\\
+\addlinespace[3pt]
+(iii) Directed & SCALE & $\mathbf{\Vsim{OT/directed/scale/error}}\,(\Vsim{OT/directed/scale/errorSE})$ & $\Vsim{OT/directed/scale/ratio}$ & $\Vsim{OT/directed/scale/time}\,(\Vsim{OT/directed/scale/timeSE})$\\
+ & Uniform & $\Vsim{OT/directed/uniform/error}\,(\Vsim{OT/directed/uniform/errorSE})$ & $\Vsim{OT/directed/uniform/ratio}$ & $\mathbf{\Vsim{OT/directed/uniform/time}}\,(\Vsim{OT/directed/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/directed/uniform_ipw/error}\,(\Vsim{OT/directed/uniform_ipw/errorSE})$ & $\Vsim{OT/directed/uniform_ipw/ratio}$ & $\Vsim{OT/directed/uniform_ipw/time}\,(\Vsim{OT/directed/uniform_ipw/timeSE})$\\
+\addlinespace[3pt]
+(iv) Two-part & SCALE & $\mathbf{\Vsim{OT/weighted/scale/error}}\,(\Vsim{OT/weighted/scale/errorSE})$ & $\Vsim{OT/weighted/scale/ratio}$ & $\Vsim{OT/weighted/scale/time}\,(\Vsim{OT/weighted/scale/timeSE})$\\
+ & Uniform & $\Vsim{OT/weighted/uniform/error}\,(\Vsim{OT/weighted/uniform/errorSE})$ & $\Vsim{OT/weighted/uniform/ratio}$ & $\mathbf{\Vsim{OT/weighted/uniform/time}}\,(\Vsim{OT/weighted/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/weighted/uniform_ipw/error}\,(\Vsim{OT/weighted/uniform_ipw/errorSE})$ & $\Vsim{OT/weighted/uniform_ipw/ratio}$ & $\Vsim{OT/weighted/uniform_ipw/time}\,(\Vsim{OT/weighted/uniform_ipw/timeSE})$\\
+\bottomrule
+\end{tabular*}
+\end{table}

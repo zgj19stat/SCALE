@@ -1,0 +1,14 @@
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[no-math]{fontspec}
+\IfFileExists{fontpath.tex}{\input{fontpath.tex}}{\setsansfont{DejaVu Sans}}
+\renewcommand{\familydefault}{\sfdefault}
+\usetikzlibrary{calc,decorations.pathreplacing}
+\definecolor{cNavy}{HTML}{22324A}\definecolor{cGray}{HTML}{6B7280}\definecolor{cLine}{HTML}{A3ACB9}\definecolor{cStrip}{HTML}{F1F4F8}
+\definecolor{cTeal}{HTML}{19636D}\definecolor{cTealBg}{HTML}{EAF3F2}\definecolor{cRed}{HTML}{B03A2E}\definecolor{cRedBg}{HTML}{F8EDEB}\definecolor{cRust}{HTML}{AB3456}
+\DeclareMathSizes{7}{7}{6.3}{5.5}
+\DeclareMathSizes{8}{8}{6.8}{6}
+\DeclareMathSizes{9}{9}{7.2}{6}
+\DeclareMathSizes{10}{10}{7.5}{6}
+\tikzset{badge/.style={circle,fill=cNavy,text=white,font=\bfseries\scriptsize,inner sep=0pt,minimum size=3.6mm},
+  ptitle/.style={anchor=west,font=\bfseries\footnotesize,text=cNavy}}
+\tikzset{cpt/.style={font=\scriptsize,text=cGray,align=center}}

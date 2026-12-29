@@ -1,0 +1,48 @@
+{
+ "authors": 30045,
+ "citations": 252839,
+ "coverage_sha256": {
+  "papers.csv": "cd568bf8e73df4ae26bced700bb494a74f78314519f5ff15db8cd4c71f0d86f1",
+  "statistics_positions.csv": "0036e14f511da70d4e8c2e458c24d1763b313033561ccc7b76d36378dfc90442"
+ },
+ "data_sha256": {
+  "authors.csv": "9369aa90d9737275dabbb686a04283de0a271f38a65810b07c8a2d4ddb598f65",
+  "citations.csv": "77d3bd9d090bcc21b59762d7f8a3899fad5c4b2efd2bfc46f68a798aca10ea7c",
+  "paper_authors.csv": "61273280b3b6cdf9c67992413e82d93cb42b089df349194b88f8826cc5d8df4b",
+  "papers.csv": "92af200050f0e676fa258450de6d1a8649b37b99982cc6f505bc3d3131b00391",
+  "venues.csv": "ff6875688be80116ff6dae762b4f4c1670d87820d958e601b37538fb71e135d8"
+ },
+ "frozen_on": "2026-12-29",
+ "graphs": {
+  "C": {
+   "active": 26298,
+   "distinct": 25718,
+   "layers": 9,
+   "records": 30356
+  },
+  "D": {
+   "active": 22863,
+   "distinct": 173360,
+   "layers": 25,
+   "records": 191097
+  }
+ },
+ "original_source": "https://github.com/zgj19stat/FOLD/tree/2c71e264ca75b8ed959039b5f687b05bf357871c/data",
+ "paper_authors": 125305,
+ "papers": 43950,
+ "remove_shared_from": "citing",
+ "statistics_papers": 28714,
+ "statistics_positions": 79089,
+ "status": "frozen",
+ "unlinked_ids": [
+  "author_madstat_19998",
+  "author_madstat_43021",
+  "author_madstat_45751",
+  "author_madstat_6770",
+  "author_madstat_8936",
+  "author_wos_9a3ca6e55a836ba4"
+ ],
+ "venues": 42,
+ "version": "V2",
+ "zero_linked": 4877
+}

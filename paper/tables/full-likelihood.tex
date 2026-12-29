@@ -1,0 +1,21 @@
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption[$\mathrm{rRMSE}_m$ and fitting time at $n=200$.]{$\mathrm{rRMSE}_m$ and fitting time at $n=200$. All methods use the same 100 graphs. Uniform uses offsets. Method labels give $\gamma_m$ at all three orders. We timed four sampling fits at a time on one host and used the original full likelihood timings. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the minimum in each column.}
+\label{tab:full-likelihood}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Mean $\mathrm{rRMSE}_m$} & \multicolumn{2}{c}{Order four} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Method & $m=2$ & $m=3$ & $m=4$ & Median & Maximum & Time (s)\\
+\midrule
+SCALE, 4 & $\Vsim{F/scale/mean2}\,(\Vsim{F/scale/mean2SE})$ & $\Vsim{F/scale/mean3}\,\phantom{0}(\Vsim{F/scale/mean3SE})$ & $\Vsim{F/scale/mean4}\,\phantom{0}(\Vsim{F/scale/mean4SE})$ & $\Vsim{F/scale/median}$ & $\Vsim{F/scale/max}$ & $\Vsim{F/scale/time}\,\phantom{0}(\Vsim{F/scale/timeSE})$\\
+SCALE, 16 & $\Vsim{F/scale16/mean2}\,(\Vsim{F/scale16/mean2SE})$ & $\Vsim{F/scale16/mean3}\,\phantom{0}(\Vsim{F/scale16/mean3SE})$ & $\Vsim{F/scale16/mean4}\,\phantom{0}(\Vsim{F/scale16/mean4SE})$ & $\Vsim{F/scale16/median}$ & $\Vsim{F/scale16/max}$ & $\Vsim{F/scale16/time}\,\phantom{0}(\Vsim{F/scale16/timeSE})$\\
+SCALE, 64 & $\Vsim{F/scale64/mean2}\,(\Vsim{F/scale64/mean2SE})$ & $\Vsim{F/scale64/mean3}\,\phantom{0}(\Vsim{F/scale64/mean3SE})$ & $\Vsim{F/scale64/mean4}\,\phantom{0}(\Vsim{F/scale64/mean4SE})$ & $\mathbf{\Vsim{F/scale64/median}}$ & $\Vsim{F/scale64/max}$ & $\Vsim{F/scale64/time}\,\phantom{0}(\Vsim{F/scale64/timeSE})$\\
+Uniform, 4 & $\Vsim{F/uniform4/mean2}\,(\Vsim{F/uniform4/mean2SE})$ & $\Vsim{F/uniform4/mean3}\,(\Vsim{F/uniform4/mean3SE})$ & $\Vsim{F/uniform4/mean4}\,(\Vsim{F/uniform4/mean4SE})$ & $\Vsim{F/uniform4/median}$ & $\Vsim{F/uniform4/max}$ & $\mathbf{\Vsim{F/uniform4/time}}\,\phantom{0}(\Vsim{F/uniform4/timeSE})$\\
+Uniform, 16 & $\Vsim{F/uniform16/mean2}\,(\Vsim{F/uniform16/mean2SE})$ & $\Vsim{F/uniform16/mean3}\,\phantom{0}(\Vsim{F/uniform16/mean3SE})$ & $\Vsim{F/uniform16/mean4}\,(\Vsim{F/uniform16/mean4SE})$ & $\Vsim{F/uniform16/median}$ & $\Vsim{F/uniform16/max}$ & $\Vsim{F/uniform16/time}\,\phantom{0}(\Vsim{F/uniform16/timeSE})$\\
+Uniform, 64 & $\Vsim{F/uniform64/mean2}\,(\Vsim{F/uniform64/mean2SE})$ & $\Vsim{F/uniform64/mean3}\,\phantom{0}(\Vsim{F/uniform64/mean3SE})$ & $\Vsim{F/uniform64/mean4}\,\phantom{0}(\Vsim{F/uniform64/mean4SE})$ & $\Vsim{F/uniform64/median}$ & $\Vsim{F/uniform64/max}$ & $\Vsim{F/uniform64/time}\,\phantom{0}(\Vsim{F/uniform64/timeSE})$\\
+Uniform, 256 & $\Vsim{F/uniform256/mean2}\,(\Vsim{F/uniform256/mean2SE})$ & $\Vsim{F/uniform256/mean3}\,\phantom{0}(\Vsim{F/uniform256/mean3SE})$ & $\Vsim{F/uniform256/mean4}\,\phantom{0}(\Vsim{F/uniform256/mean4SE})$ & $\Vsim{F/uniform256/median}$ & $\Vsim{F/uniform256/max}$ & $\Vsim{F/uniform256/time}\,\phantom{0}(\Vsim{F/uniform256/timeSE})$\\
+Full likelihood & $\mathbf{\Vsim{F/full/mean2}}\,(\Vsim{F/full/mean2SE})$ & $\mathbf{\Vsim{F/full/mean3}}\,\phantom{0}(\Vsim{F/full/mean3SE})$ & $\mathbf{\Vsim{F/full/mean4}}\,\phantom{0}(\Vsim{F/full/mean4SE})$ & $\mathbf{\Vsim{F/full/median}}$ & $\mathbf{\Vsim{F/full/max}}$ & $\Vsim{F/full/time}\,(\Vsim{F/full/timeSE})$\\
+\bottomrule
+\end{tabular*}
+\end{table}

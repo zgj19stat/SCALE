@@ -1,0 +1,29 @@
+group,key,in_hits,in_total,out_hits,out_total,difference,h1,h2,topic,members,hub1,total1,hub2,total2
+Z1,learn,2151,3564,5369,22693,0.3669425716202255,38,11,Machine learning,3604,Michael I. Jordan,100,Yee Whye Teh,52
+Z2,repeated,620,3175,1613,23023,0.1252152161429806,39,23,Longitudinal data & measurement error,3257,Raymond J. Carroll,130,Joseph G. Ibrahim,117
+Z3,high,1020,2683,4877,23580,0.1733436296829502,75,64,High-dimensional data,2713,Runze Li,116,Jianqing Fan,138
+Z4,gen,2050,2617,2399,23612,0.6817388210407834,36,28,Computational biology,2686,Aviv Regev,43,Rob Knight,31
+Z5,health,1108,1833,6924,24409,0.3208076796908262,40,56,Biostatistics,1883,Dylan S. Small,100,Tianxi Cai,100
+Z6,nonparam,402,1575,3721,24667,0.1043887823909715,52,20,Nonparametric methods,1625,Peter Hall,128,Holger Dette,130
+Z7,bayes,629,1393,4016,24848,0.2899207656348156,101,8,Bayesian modeling,1440,David B. Dunson,164,Arnaud Doucet,46
+Z8,bayesBio,206,1166,886,25076,0.1413397952899001,6,13,Bayesian health studies,1222,Brent A. Coull,44,Peter Müller,63
+Z9,rates,330,1046,3934,25228,0.1595497248648728,15,6,Statistical theory,1070,Éric Moulines,45,Francis R. Bach,35
+Z10,spPred,318,864,2488,25384,0.2700410582344084,38,10,Spatial data & forecasting,903,Marc G. Genton,95,Håvard Rue,36
+Z11,population,152,860,2080,25413,0.0948963129107149,12,7,Surveys & epidemiology,878,Malay Ghosh,40,Sylvia Richardson,25
+Z12,image,161,704,2699,25550,0.1230571739903931,18,25,Imaging & signals,739,Ciprian M. Crainiceanu,55,Brian Caffo,45
+U1,bayes,1371,3160,1687,14622,0.3184866656624576,89,16,Bayesian modeling,3194,David B. Dunson,138,Michael I. Jordan,83
+U2,health,1705,2792,2855,14997,0.4203019448206738,52,28,Biostatistics,2827,Donglin Zeng,87,Joseph G. Ibrahim,71
+U3,high,1145,2023,3127,15792,0.3679794508541839,30,19,High-dimensional data,2033,Robert Tibshirani,64,Trevor Hastie,38
+U4,learn,1183,2151,3886,15677,0.3020976965043413,9,6,Machine learning,2159,Richard J. Samworth,45,Alessandro Rinaldo,25
+U5,spPred,656,1909,1227,15889,0.2664121750089122,33,9,Spatial data & forecasting,1930,Brian J. Reich,63,Adrian E. Raftery,29
+U6,gen,1018,1402,1180,16419,0.6542376056270358,16,15,Computational biology,1420,Matthew Stephens,21,Rafael A. Irizarry,19
+U7,econ,683,1667,1818,16169,0.2972806762167883,22,7,Econometrics,1670,Victor Chernozhukov,47,Alexandre Belloni,19
+U8,function,670,1509,1685,16287,0.3405459061191273,24,17,Functional data,1520,Peter Hall,111,Raymond J. Carroll,94
+V1,bayes,1590,3061,2043,16051,0.3921563028301389,90,17,Bayesian modeling,3097,David B. Dunson,142,Veerabhadran Baladandayuthapani,29
+V2,health,2040,2965,3827,16154,0.4511197139004201,29,62,Biostatistics,3005,Yanyuan Ma,87,Donglin Zeng,105
+V3,high,1670,2551,3334,16579,0.4535474628691172,62,75,High-dimensional data,2572,Jianqing Fan,127,Runze Li,110
+V4,learn,972,1926,4258,17216,0.2573448302817634,20,8,Machine learning,1938,Michael I. Jordan,49,Richard J. Samworth,47
+V5,spPred,773,1985,1593,17123,0.2963878919614212,43,35,Spatial data & forecasting,2029,Brian J. Reich,75,Marc G. Genton,75
+V6,gen,1550,2036,1381,17074,0.6804134458739987,14,21,Computational biology,2050,Joseph G. Ibrahim,68,Xihong Lin,48
+V7,time,890,1734,3066,17396,0.3370167159826478,31,22,Time series & change points,1748,Holger Dette,99,Xiaofeng Shao,47
+V8,function,796,1640,2089,17469,0.3657825918805298,21,17,Functional data,1668,Hongtu Zhu,84,Raymond J. Carroll,97

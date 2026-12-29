@@ -1,0 +1,25 @@
+\begin{table}[!p]
+\centering\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{6pt}
+\caption[Joint recovery under the inner-product model for orders two through nine.]{Joint recovery under the inner-product model for orders two through nine. Means use final iterates on 100 paired graphs per setting at $\gamma_m=4$. Uniform denotes uniform sampling with offsets. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest mean in each column within each setting.}
+\label{tab:all-orders}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & Pooled rRMSE & $\mathrm{rRMSE}_9$ & Position RMSE & Time (s)\\
+\midrule
+\multicolumn{5}{@{}l}{\itshape $n=10^4$, regular dyadic participation}\\
+SCALE & $\mathbf{\Vsim{J/regular/scale/rrmse}}\,(\Vsim{J/regular/scale/rrmseSE})$ & $\mathbf{\Vsim{J/regular/scale/rrmse9}}\,\phantom{00}(\Vsim{J/regular/scale/rrmse9SE})$ & $\Vsim{J/regular/scale/position_rmse}\,(\Vsim{J/regular/scale/position_rmseSE})$ & $\Vsim{J/regular/scale/seconds}\,\phantom{0}(\Vsim{J/regular/scale/secondsSE})$\\
+Seed completion & $\Vsim{J/regular/seed/rrmse}\,(\Vsim{J/regular/seed/rrmseSE})$ & $\Vsim{J/regular/seed/rrmse9}\,\phantom{00}(\Vsim{J/regular/seed/rrmse9SE})$ & $\mathbf{\Vsim{J/regular/seed/position_rmse}}\,(\Vsim{J/regular/seed/position_rmseSE})$ & $\Vsim{J/regular/seed/seconds}\,\phantom{0}(\Vsim{J/regular/seed/secondsSE})$\\
+Uniform & $\Vsim{J/regular/uniform/rrmse}\,(\Vsim{J/regular/uniform/rrmseSE})$ & $\Vsim{J/regular/uniform/rrmse9}\,(\Vsim{J/regular/uniform/rrmse9SE})$ & $\Vsim{J/regular/uniform/position_rmse}\,(\Vsim{J/regular/uniform/position_rmseSE})$ & $\mathbf{\Vsim{J/regular/uniform/seconds}}\,\phantom{0}(\Vsim{J/regular/uniform/secondsSE})$\\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\itshape $n=10^4$, weak dyadic participation}\\
+SCALE & $\mathbf{\Vsim{J/weak/scale/rrmse}}\,(\Vsim{J/weak/scale/rrmseSE})$ & $\mathbf{\Vsim{J/weak/scale/rrmse9}}\,\phantom{00}(\Vsim{J/weak/scale/rrmse9SE})$ & $\Vsim{J/weak/scale/position_rmse}\,(\Vsim{J/weak/scale/position_rmseSE})$ & $\Vsim{J/weak/scale/seconds}\,\phantom{0}(\Vsim{J/weak/scale/secondsSE})$\\
+Seed completion & $\Vsim{J/weak/seed/rrmse}\,(\Vsim{J/weak/seed/rrmseSE})$ & $\Vsim{J/weak/seed/rrmse9}\,\phantom{00}(\Vsim{J/weak/seed/rrmse9SE})$ & $\mathbf{\Vsim{J/weak/seed/position_rmse}}\,(\Vsim{J/weak/seed/position_rmseSE})$ & $\Vsim{J/weak/seed/seconds}\,\phantom{0}(\Vsim{J/weak/seed/secondsSE})$\\
+Uniform & $\Vsim{J/weak/uniform/rrmse}\,(\Vsim{J/weak/uniform/rrmseSE})$ & $\Vsim{J/weak/uniform/rrmse9}\,(\Vsim{J/weak/uniform/rrmse9SE})$ & $\Vsim{J/weak/uniform/position_rmse}\,(\Vsim{J/weak/uniform/position_rmseSE})$ & $\mathbf{\Vsim{J/weak/uniform/seconds}}\,\phantom{0}(\Vsim{J/weak/uniform/secondsSE})$\\
+\addlinespace[3pt]
+\multicolumn{5}{@{}l}{\itshape $n=10^5$, regular dyadic participation}\\
+SCALE & $\mathbf{\Vsim{J/large/scale/rrmse}}\,(\Vsim{J/large/scale/rrmseSE})$ & $\mathbf{\Vsim{J/large/scale/rrmse9}}\,\phantom{00}(\Vsim{J/large/scale/rrmse9SE})$ & $\Vsim{J/large/scale/position_rmse}\,(\Vsim{J/large/scale/position_rmseSE})$ & $\Vsim{J/large/scale/seconds}\,(\Vsim{J/large/scale/secondsSE})$\\
+Seed completion & $\Vsim{J/large/seed/rrmse}\,(\Vsim{J/large/seed/rrmseSE})$ & $\Vsim{J/large/seed/rrmse9}\,\phantom{00}(\Vsim{J/large/seed/rrmse9SE})$ & $\mathbf{\Vsim{J/large/seed/position_rmse}}\,(\Vsim{J/large/seed/position_rmseSE})$ & $\Vsim{J/large/seed/seconds}\,(\Vsim{J/large/seed/secondsSE})$\\
+Uniform & $\Vsim{J/large/uniform/rrmse}\,(\Vsim{J/large/uniform/rrmseSE})$ & $\Vsim{J/large/uniform/rrmse9}\,(\Vsim{J/large/uniform/rrmse9SE})$ & $\Vsim{J/large/uniform/position_rmse}\,(\Vsim{J/large/uniform/position_rmseSE})$ & $\mathbf{\Vsim{J/large/uniform/seconds}}\,(\Vsim{J/large/uniform/secondsSE})$\\
+\bottomrule
+\end{tabular*}
+\end{table}

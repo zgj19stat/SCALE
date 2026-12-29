@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption[Pooled rRMSE for the triadic and hyperbolic targets at $n=10^4$ and $B_m^{\mathrm{nom}}/\mu_m=4$.]{Pooled rRMSE for the triadic and hyperbolic targets at $n=10^4$ and $B_m^{\mathrm{nom}}/\mu_m=4$. Each target uses 100 paired graphs. Under uniform sampling, Uniform uses offsets and IPW inverse probability weights. Wins counts graphs on which SCALE has lower pooled rRMSE than the row's method. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest mean error, median error and mean time for each target.}
+\label{tab:triadic}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Target & Method & Mean & Median & Wins & Time (s)\\
+\midrule
+Triadic & SCALE & $\mathbf{\Vsim{OT/triadic/scale/error}}\,(\Vsim{OT/triadic/scale/errorSE})$ & $\mathbf{\Vsim{OT/triadic/scale/median}}$ & \multicolumn{1}{c}{---} & $\Vsim{OT/triadic/scale/time}\,(\Vsim{OT/triadic/scale/timeSE})$\\
+ & Uniform & $\Vsim{OT/triadic/uniform/error}\,(\Vsim{OT/triadic/uniform/errorSE})$ & $\Vsim{OT/triadic/uniform/median}$ & \Vsim{OT/triadic/uniform/wins} & $\mathbf{\Vsim{OT/triadic/uniform/time}}\,(\Vsim{OT/triadic/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/triadic/uniform_ipw/error}\,(\Vsim{OT/triadic/uniform_ipw/errorSE})$ & $\Vsim{OT/triadic/uniform_ipw/median}$ & \Vsim{OT/triadic/uniform_ipw/wins} & $\Vsim{OT/triadic/uniform_ipw/time}\,(\Vsim{OT/triadic/uniform_ipw/timeSE})$\\
+\addlinespace[3pt]
+Hyperbolic & SCALE & $\mathbf{\Vsim{OT/hyperbolic/scale/error}}\,(\Vsim{OT/hyperbolic/scale/errorSE})$ & $\mathbf{\Vsim{OT/hyperbolic/scale/median}}$ & \multicolumn{1}{c}{---} & $\Vsim{OT/hyperbolic/scale/time}\,(\Vsim{OT/hyperbolic/scale/timeSE})$\\
+ & SCALE, $h_m\equiv1$ & $\Vsim{OT/hyperbolic/unthinned/error}\,(\Vsim{OT/hyperbolic/unthinned/errorSE})$ & $\Vsim{OT/hyperbolic/unthinned/median}$ & \Vsim{OT/hyperbolic/unthinned/wins} & $\Vsim{OT/hyperbolic/unthinned/time}\,(\Vsim{OT/hyperbolic/unthinned/timeSE})$\\
+ & Uniform & $\Vsim{OT/hyperbolic/uniform/error}\,(\Vsim{OT/hyperbolic/uniform/errorSE})$ & $\Vsim{OT/hyperbolic/uniform/median}$ & \Vsim{OT/hyperbolic/uniform/wins} & $\Vsim{OT/hyperbolic/uniform/time}\,(\Vsim{OT/hyperbolic/uniform/timeSE})$\\
+ & IPW & $\Vsim{OT/hyperbolic/uniform_ipw/error}\,(\Vsim{OT/hyperbolic/uniform_ipw/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw/median}$ & \Vsim{OT/hyperbolic/uniform_ipw/wins} & $\mathbf{\Vsim{OT/hyperbolic/uniform_ipw/time}}\,(\Vsim{OT/hyperbolic/uniform_ipw/timeSE})$\\
+\bottomrule
+\end{tabular*}
+\end{table}

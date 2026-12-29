@@ -1,0 +1,34 @@
+\begin{table}[tbp]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption[Comparison with CINE.]{Comparison with CINE. We use 100 paired graphs at each size. Each ratio divides the SCALE mean by the CINE mean. The 95\% intervals use a paired bootstrap. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smaller displayed mean or both means if tied.}
+\label{tab:cine}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\toprule
+$n$ & Outcome & SCALE & CINE & Ratio & 95\% interval\\
+\midrule
+32 & Time (s) & $\mathbf{\Vsim{C/n32/scale/seconds}}\,(\Vsim{C/n32/scale/secondsSE})$ & $\mathbf{\Vsim{C/n32/cine/seconds}}\,\phantom{00}(\Vsim{C/n32/cine/secondsSE})$ & $\Vsim{C/n32/seconds}$ & $[\Vsim{C/n32/secondslo},\ \Vsim{C/n32/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n32/scale/rrmse}}\,(\Vsim{C/n32/scale/rrmseSE})$ & $\Vsim{C/n32/cine/rrmse}\,\phantom{0}(\Vsim{C/n32/cine/rrmseSE})$ & $\Vsim{C/n32/rrmse}$ & $[\Vsim{C/n32/rrmselo},\ \Vsim{C/n32/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n32/scale/position_rmse}}\,(\Vsim{C/n32/scale/position_rmseSE})$ & $\Vsim{C/n32/cine/position_rmse}\,\phantom{0}(\Vsim{C/n32/cine/position_rmseSE})$ & $\Vsim{C/n32/position_rmse}$ & $[\Vsim{C/n32/position_rmselo},\ \Vsim{C/n32/position_rmsehi}]$\\
+\addlinespace[2pt]
+64 & Time (s) & $\mathbf{\Vsim{C/n64/scale/seconds}}\,(\Vsim{C/n64/scale/secondsSE})$ & $\Vsim{C/n64/cine/seconds}\,\phantom{00}(\Vsim{C/n64/cine/secondsSE})$ & $\Vsim{C/n64/seconds}$ & $[\Vsim{C/n64/secondslo},\ \Vsim{C/n64/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n64/scale/rrmse}}\,(\Vsim{C/n64/scale/rrmseSE})$ & $\Vsim{C/n64/cine/rrmse}\,\phantom{0}(\Vsim{C/n64/cine/rrmseSE})$ & $\Vsim{C/n64/rrmse}$ & $[\Vsim{C/n64/rrmselo},\ \Vsim{C/n64/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n64/scale/position_rmse}}\,(\Vsim{C/n64/scale/position_rmseSE})$ & $\Vsim{C/n64/cine/position_rmse}\,\phantom{0}(\Vsim{C/n64/cine/position_rmseSE})$ & $\Vsim{C/n64/position_rmse}$ & $[\Vsim{C/n64/position_rmselo},\ \Vsim{C/n64/position_rmsehi}]$\\
+\addlinespace[2pt]
+128 & Time (s) & $\mathbf{\Vsim{C/n128/scale/seconds}}\,(\Vsim{C/n128/scale/secondsSE})$ & $\Vsim{C/n128/cine/seconds}\,\phantom{00}(\Vsim{C/n128/cine/secondsSE})$ & $\Vsim{C/n128/seconds}$ & $[\Vsim{C/n128/secondslo},\ \Vsim{C/n128/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n128/scale/rrmse}}\,(\Vsim{C/n128/scale/rrmseSE})$ & $\Vsim{C/n128/cine/rrmse}\,(\Vsim{C/n128/cine/rrmseSE})$ & $\Vsim{C/n128/rrmse}$ & $[\Vsim{C/n128/rrmselo},\ \Vsim{C/n128/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n128/scale/position_rmse}}\,(\Vsim{C/n128/scale/position_rmseSE})$ & $\Vsim{C/n128/cine/position_rmse}\,\phantom{0}(\Vsim{C/n128/cine/position_rmseSE})$ & $\Vsim{C/n128/position_rmse}$ & $[\Vsim{C/n128/position_rmselo},\ \Vsim{C/n128/position_rmsehi}]$\\
+\addlinespace[2pt]
+256 & Time (s) & $\mathbf{\Vsim{C/n256/scale/seconds}}\,(\Vsim{C/n256/scale/secondsSE})$ & $\Vsim{C/n256/cine/seconds}\,\phantom{00}(\Vsim{C/n256/cine/secondsSE})$ & $\Vsim{C/n256/seconds}$ & $[\Vsim{C/n256/secondslo},\ \Vsim{C/n256/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n256/scale/rrmse}}\,(\Vsim{C/n256/scale/rrmseSE})$ & $\Vsim{C/n256/cine/rrmse}\,(\Vsim{C/n256/cine/rrmseSE})$ & $\Vsim{C/n256/rrmse}$ & $[\Vsim{C/n256/rrmselo},\ \Vsim{C/n256/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n256/scale/position_rmse}}\,(\Vsim{C/n256/scale/position_rmseSE})$ & $\Vsim{C/n256/cine/position_rmse}\,\phantom{00}(\Vsim{C/n256/cine/position_rmseSE})$ & $\Vsim{C/n256/position_rmse}$ & $[\Vsim{C/n256/position_rmselo},\ \Vsim{C/n256/position_rmsehi}]$\\
+\addlinespace[2pt]
+512 & Time (s) & $\mathbf{\Vsim{C/n512/scale/seconds}}\,(\Vsim{C/n512/scale/secondsSE})$ & $\Vsim{C/n512/cine/seconds}\,\phantom{00}(\Vsim{C/n512/cine/secondsSE})$ & $\Vsim{C/n512/seconds}$ & $[\Vsim{C/n512/secondslo},\ \Vsim{C/n512/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n512/scale/rrmse}}\,(\Vsim{C/n512/scale/rrmseSE})$ & $\Vsim{C/n512/cine/rrmse}\,(\Vsim{C/n512/cine/rrmseSE})$ & $\Vsim{C/n512/rrmse}$ & $[\Vsim{C/n512/rrmselo},\ \Vsim{C/n512/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n512/scale/position_rmse}}\,(\Vsim{C/n512/scale/position_rmseSE})$ & $\Vsim{C/n512/cine/position_rmse}\,\phantom{00}(\Vsim{C/n512/cine/position_rmseSE})$ & $\Vsim{C/n512/position_rmse}$ & $[\Vsim{C/n512/position_rmselo},\ \Vsim{C/n512/position_rmsehi}]$\\
+\addlinespace[2pt]
+1{,}024 & Time (s) & $\mathbf{\Vsim{C/n1024/scale/seconds}}\,(\Vsim{C/n1024/scale/secondsSE})$ & $\Vsim{C/n1024/cine/seconds}\,\phantom{0}(\Vsim{C/n1024/cine/secondsSE})$ & $\Vsim{C/n1024/seconds}$ & $[\Vsim{C/n1024/secondslo},\ \Vsim{C/n1024/secondshi}]$\\
+ & Pooled rRMSE & $\mathbf{\Vsim{C/n1024/scale/rrmse}}\,(\Vsim{C/n1024/scale/rrmseSE})$ & $\Vsim{C/n1024/cine/rrmse}\,(\Vsim{C/n1024/cine/rrmseSE})$ & $\Vsim{C/n1024/rrmse}$ & $[\Vsim{C/n1024/rrmselo},\ \Vsim{C/n1024/rrmsehi}]$\\
+ & Position RMSE & $\mathbf{\Vsim{C/n1024/scale/position_rmse}}\,(\Vsim{C/n1024/scale/position_rmseSE})$ & $\Vsim{C/n1024/cine/position_rmse}\,\phantom{00}(\Vsim{C/n1024/cine/position_rmseSE})$ & $\Vsim{C/n1024/position_rmse}$ & $[\Vsim{C/n1024/position_rmselo},\ \Vsim{C/n1024/position_rmsehi}]$\\
+\bottomrule
+\end{tabular*}
+\end{table}

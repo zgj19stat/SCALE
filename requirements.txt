@@ -1,0 +1,10 @@
+# Versions used for the reported runs (fits are reproducible bit for bit with these versions on the same platform).
+numpy==1.26.4
+scipy==1.15.3
+numba==0.61.2
+llvmlite==0.44.0
+threadpoolctl==3.6.0
+psutil==7.2.2
+# Summaries and figures
+matplotlib>=3.8
+pandas>=2.0
