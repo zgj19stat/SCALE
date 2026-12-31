@@ -105,7 +105,7 @@ class TensorEstimate:
 
 
 class Objective:
-    """Replayable full or sampled batches. No degree column and no centering of CP factors."""
+    """Likelihood of the tensor model over given batches of hyperedges, without degree parameters or centering."""
 
     def __init__(self, n, shape, layers, ridge, layer_ridge):
         self.n, self.shape, self.layers = n, shape, layers

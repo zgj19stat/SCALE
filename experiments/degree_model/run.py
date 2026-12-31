@@ -1,72 +1,40 @@
-"""Check of Theorems 4 and 5 under the degree model (degree model section of the supplement).
+"""Vertex intervals under the degree model: SCALE, order-by-order sampling and uniform sampling.
 
-    python experiments/degree_model/run.py N [--replications 1-1000] [--workers 4] [--out FILE]
+    python -m experiments.degree_model.run {500,1000,2000,4000} [--graphs 1-1000] [--methods scale orderwise uniform]
+        [--out output]
 
-N is 500, 1000, 2000 or 4000. Orders two through five with mean degrees d_{n,2} = d_{n,3} = d_{n,4} = n^{1/2} and
-d_{n,5} = n^{-1/4}, so that the highest order is sparser than any fixed mean degree allows. The degree parameters
-are normal with standard deviation 0.5, centered and fixed across replications. Every dyad is retained and orders
-three through five are sampled at budget ratio 4 with uniform weight 0.2, no thinning and one quadrature node, as
-in Section 3.2 of the article. Each pilot and final fit is the maximizer of the corrected likelihood subject to
-centering, found by Newton's method. If there is none, because a vertex belongs to no present hyperedge, the fit
-takes zero degree parameters, the fixed feasible value of Section 3.2. Uniform sampling uses the same graphs and budgets.
+Orders two through five with mean degrees d_{n,2} = d_{n,3} = d_{n,4} = n^{1/2} and d_{n,5} = n^{-1/4}, so that the highest
+order is sparser than any fixed mean degree allows. The degree parameters are normal with standard deviation 0.5, centered and
+fixed across replications. SCALE maximizes the full likelihood (experiments/degree_model/scale_fit.py). The two sampled
+likelihoods retain every pair and sample orders three through five with budget ratio 4; order-by-order sampling uses uniform
+weight 0.2 and one quadrature node. Every pilot and final fit of the sampled likelihoods is found by Newton's method. If a
+likelihood has no maximizer, because a vertex belongs to no present hyperedge, the degree parameters are set to zero.
 
-Each row gives one replication and method: the largest error over the vertices, the share of vertices whose 95%
-Wald interval covers, coverage and standardized errors for ten evaluation vertices, coverage of the log odds of ten
-evaluation hyperedges per order with and without the intercept term, the smallest information fraction and the
-fitting time.
+Each row of OUT/degree_model/n<N>.csv.gz gives, for one replication and method, the largest error over the vertices, the share
+of vertices whose 95% Wald interval covers, coverage and standardized errors for ten evaluation vertices, coverage of the log
+odds of ten evaluation hyperedges per order with (`covered`) and without (`covered_vertex`) the variance of the intercept, and
+the mean and maximum ratio of the standard errors to those of the full information at the true parameters. For the sampled
+likelihoods it also gives the largest pilot error, the smallest retention over all possible hyperedges and the numbers of
+pilots and final fits without a maximizer.
 """
-import argparse
-from concurrent.futures import ProcessPoolExecutor
-import csv
-import gzip
+from experiments.common import SEED, parser, rng_for, write
 from math import comb, exp, log, sqrt
-import multiprocessing
-import os
-from pathlib import Path
-import sys
 from time import perf_counter
 
-for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ[variable] = "1"
-
-ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
-
-import numpy as np  # noqa: E402
-from numba import njit  # noqa: E402
-from scipy.optimize import brentq  # noqa: E402
-from scipy.special import expit  # noqa: E402
-
-from scale.design import ProductProposal, UniformEdges, draw_from_suffix, sample, suffix_masses  # noqa: E402
-from scale.generate import rng_for  # noqa: E402
+import numpy as np
+from numba import njit
+from scipy.optimize import brentq
+from scipy.special import expit
 
 from experiments.degree_model.minimum import minimum_fraction
+from experiments.degree_model.scale_fit import fit_scale, leave_one_out
+from scale.design import ProductProposal, draw_from_suffix, sample, suffix_masses
+from scale.sampling import UniformEdges
 
-SEED = 20261211
 ORDERS = (2, 3, 4, 5)
 GAMMA, EPSILON, Z95 = 4., .2, 1.959963984540054
 EVALUATION = 10
 SIZES = (500, 1000, 2000, 4000)
-
-
-@njit(cache=True)
-def leave_one_out(a, h):
-    """e_h(a without i) for every i, by forward and backward tables."""
-    n = len(a)
-    back = np.zeros((n + 1, h + 1))
-    back[:, 0] = 1.
-    for i in range(n - 1, -1, -1):
-        for j in range(1, h + 1):
-            back[i, j] = back[i + 1, j] + a[i] * back[i + 1, j - 1]
-    front = np.zeros(h + 1)
-    front[0] = 1.
-    out = np.zeros(n)
-    for i in range(n):
-        for j in range(h + 1):
-            out[i] += front[j] * back[i + 1, h - j]
-        for j in range(h, 0, -1):
-            front[j] += a[i] * front[j - 1]
-    return out
 
 
 def power_sums(alpha, beta, m, terms=60):
@@ -168,11 +136,11 @@ def sampled_product(edges, v, x0, x, out):
 
 
 class NoMaximizer(ArithmeticError):
-    """The corrected likelihood has no finite maximizer."""
+    """The likelihood has no finite maximizer."""
 
 
 class Likelihood:
-    """Corrected likelihood of the degree model with all dyads and the retained sets of the sampled orders."""
+    """Likelihood with offsets of the degree model from every pair and the retained hyperedges of the sampled orders."""
 
     def __init__(self, n, dyads):
         self.n = n
@@ -184,7 +152,6 @@ class Likelihood:
         self.layers.append((m, edges, y, offset))
 
     def evaluate(self, beta, alpha):
-        n = self.n
         eta = beta[0] + alpha[:, None] + alpha[None, :]
         p = expit(eta)
         np.fill_diagonal(p, 0.)
@@ -275,8 +242,8 @@ def empirical_intercept(count, total):
     return log((count + .5) / (total - count + .5))
 
 
-def fit(truth, observed, method, seed, *, diagnostics_only=False):
-    """Pilots, designs and final fit. Return the estimate, its information and the design diagnostics."""
+def fit_sampled(truth, observed, method, seed):
+    """Pilots, designs and final fit. Returns the estimate, its information and the diagnostics of the design."""
     n = truth.n
     start = perf_counter()
     model = Likelihood(n, observed[2])
@@ -297,7 +264,7 @@ def fit(truth, observed, method, seed, *, diagnostics_only=False):
     fractions, pilot_errors = [], []
     for m in ORDERS[1:]:
         pilot_errors.append(np.abs(alpha - truth.alpha).max())
-        if method == "scale":
+        if method == "orderwise":
             proposal = ProductProposal(alpha, np.zeros((n, 1)), m, rng_for(seed, 21, m), epsilon=EPSILON, grid=1)
             fractions.append(minimum_fraction(alpha, truth.alpha, m, proposal.log_H, truth.beta[m],
                                               GAMMA * truth.mu[m], EPSILON))
@@ -306,8 +273,6 @@ def fit(truth, observed, method, seed, *, diagnostics_only=False):
             max_p = expit(truth.beta[m] + np.sort(truth.alpha)[-m:].sum())
             pi = -np.expm1(-GAMMA * truth.mu[m] / comb(n, m))
             fractions.append(pi / (max_p + (1 - max_p) * pi))
-        if diagnostics_only and m == ORDERS[-1]:
-            return min(fractions), max(pilot_errors), fallbacks
         edges, y, offset, _, _ = sample(proposal, observed[m], GAMMA * truth.mu[m], rng_for(seed, 23, m))
         model.add(m, edges, y, offset)
         beta = np.r_[beta, empirical_intercept(len(observed[m]), comb(n, m))]
@@ -318,55 +283,44 @@ def fit(truth, observed, method, seed, *, diagnostics_only=False):
             fallbacks - final_fallback, final_fallback)
 
 
-def replicate(n, r):
-    global TRUTH
-    if "TRUTH" not in globals() or TRUTH.n != n:
-        TRUTH = Truth(n)
-    truth, seed = TRUTH, SEED + r
+def replicate(truth, r, methods):
+    seed = SEED + r
     observed = {m: truth.layer(m, rng_for(seed, 10, m)) for m in ORDERS}
-    rows = []
-    for method in map(str, rng_for(seed, 51).permutation(("scale", "uniform"))):
-        beta, alpha, h0, info, fraction, pilot_errors, seconds, pilots, finals = fit(truth, observed, method, seed)
-        z = (alpha - truth.alpha) * np.sqrt(info)
-        row = dict(n=n, replication=r, method=method, seconds=seconds,
-                   max_error=np.abs(alpha - truth.alpha).max(), max_pilot_error=max(pilot_errors),
-                   covered_share=np.mean(np.abs(z) < Z95),
-                   se_ratio=np.sqrt(truth.information / info).mean(),
-                   se_ratio_max=np.sqrt(truth.information / info).max(), min_fraction=fraction,
-                   pilot_fallbacks=pilots, final_fallback=finals)
+    records = []
+    for method in map(str, rng_for(seed, 51).permutation(methods)):
+        if method == "scale":
+            beta, alpha, h0, information, seconds, iterations, residual = fit_scale(truth.n, observed)
+            details = dict(iterations=iterations, residual=residual)
+        else:
+            beta, alpha, h0, information, fraction, errors, seconds, pilots, finals = fit_sampled(truth, observed, method, seed)
+            details = dict(max_pilot_error=max(errors), min_fraction=fraction, pilot_fallbacks=pilots, final_fallback=finals)
+        z = (alpha - truth.alpha) * np.sqrt(information)
+        ratio = np.sqrt(truth.information / information)
+        row = dict(n=truth.n, replication=r, method=method, seconds=seconds, **details,
+                   max_error=np.abs(alpha - truth.alpha).max(), covered_share=np.mean(np.abs(z) < Z95),
+                   se_ratio=ratio.mean(), se_ratio_max=ratio.max())
         row |= {f"z{i}": v for i, v in enumerate(z[truth.vertices], 1)}
         for j, m in enumerate(ORDERS):
             e = truth.members[m]
             error = beta[j] - truth.beta[m] + (alpha - truth.alpha)[e].sum(1)
-            variance = (1 / info)[e].sum(1)
+            variance = (1 / information)[e].sum(1)
             row[f"covered_vertex_{m}"] = np.mean(np.abs(error) < Z95 * np.sqrt(variance))
             row[f"covered_{m}"] = np.mean(np.abs(error) < Z95 * np.sqrt(variance + 1 / h0[j]))
-        rows.append(row)
-    return rows
+        records.append(row)
+    return records
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("n", type=int, choices=SIZES)
-    parser.add_argument("--replications", default="1-1000")
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--out", type=Path)
-    args = parser.parse_args()
-    out = args.out or ROOT / "results" / "degree_model" / f"n{args.n}.csv.gz"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    first, _, last = args.replications.partition("-")
-    with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn")) as pool, \
-            gzip.open(out, "wt", newline="") as stream:
-        jobs = [pool.submit(replicate, args.n, r) for r in range(int(first), int(last or first) + 1)]
-        writer = None
-        for job in jobs:
-            for row in job.result():
-                if writer is None:
-                    writer = csv.DictWriter(stream, list(row), lineterminator="\n")
-                    writer.writeheader()
-                writer.writerow({k: repr(float(v)) if isinstance(v, (float, np.floating)) else v
-                                 for k, v in row.items()})
-        print(f"n {args.n}: {len(jobs)} replications", flush=True)
+    p = parser(__doc__, graphs="1-1000")
+    p.add_argument("n", type=int, choices=SIZES)
+    p.add_argument("--methods", nargs="+", default=("scale", "orderwise", "uniform"))
+    a = p.parse_args()
+    truth = Truth(a.n)
+    replicate(truth, 0, a.methods)          # compile outside the clocks
+    for r in a.graphs:
+        records = replicate(truth, r, a.methods)
+        write(a.out / "degree_model" / f"n{a.n}.csv.gz", records, ("replication", "method"))
+        print(a.n, r, {x["method"]: round(float(x["max_error"]), 4) for x in records}, flush=True)
 
 
 if __name__ == "__main__":

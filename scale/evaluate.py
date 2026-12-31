@@ -1,4 +1,4 @@
-"""Shared candidate evaluation, coverage summaries, and alignment."""
+"""Errors of the fitted probabilities and positions, and coverage of the intervals."""
 from hashlib import sha256
 from math import comb, sqrt
 
@@ -25,8 +25,7 @@ def truth_proposal(graph, key, seed):
         n = len(truth) // 2
         return DirectedProposal(truth[:n, 0], truth[n:, 0], truth[:n, 1:], truth[n:, 1:],
                                 *key, rng)
-    # Fritz et al.'s distance score is not a positive Gaussian mixture.
-    # The product-form working proposal still supplies exact importance weights.
+    # Models without a product form use the product form of the inner product at the true parameters.
     return ProductProposal(truth[:, 0], truth[:, 1:], key, rng)
 
 
@@ -41,7 +40,7 @@ def candidate_evaluation(graph, key, seed, count, *, balanced=True):
     proposal = truth_proposal(graph, key, seed)
     rng = rng_for(seed, 31, *(key if isinstance(key, tuple) else (key,)))
     # Draw whole mixtures independently. Splitting a draw by row would split its
-    # sorted mixture components. Keep the original stream for CV target selection.
+    # sorted mixture components. `balanced=False` is the stream that selects the coverage targets.
     batches = max(min(count, 16), (count + 65_535) // 65_536)
     base, extra = divmod(count, batches)
     sizes = (base + (k < extra) for k in range(batches)) if balanced else (
@@ -154,35 +153,20 @@ def _evaluate_points(graph, estimates, seed, count, *, precision=False):
 
 
 def evaluate(graph, estimates, seed, count=1_000_000, *, precision=False):
-    """All methods and all optimizer checkpoints traverse one common sample."""
+    """Relative root mean squared errors of the probabilities, pooled and by order, and errors of the positions and degree
+    parameters. All fits share one evaluation sample; hypergraphs with at most 200 vertices are enumerated.
+
+    precision   sum the likely hyperedges of a pair of fits exactly and sample only the rest (scale/census.py)
+    """
     if not estimates:
         return {}
-    if precision:
-        if set(estimates) not in ({"scale", "cine"}, {"scale", "cine_refit"}, {"scale", "cine_refit_cm"}, {"scale", "seed"}):
-            raise ValueError("Precision evaluation needs both paired C fits")
-        return _evaluate_points(graph, estimates, seed, count, precision=True)
-    points = {}
-    for name, estimate in estimates.items():
-        checkpoints = getattr(estimate, "stability", None)
-        if checkpoints:
-            points.update({id(point): point for point in checkpoints.values()})
-        else:
-            points[id(estimate)] = estimate
-    metrics = _evaluate_points(graph, points, seed, count)
-    result = {}
-    for name, estimate in estimates.items():
-        checkpoints = getattr(estimate, "stability", None)
-        if checkpoints:
-            path = {str(cap): dict(point.optimizer, **metrics[id(point)])
-                    for cap, point in checkpoints.items()}
-            result[name] = dict(metrics[id(checkpoints[min(checkpoints)])], stability=path)
-        else:
-            result[name] = metrics[id(estimate)]
-    return result
+    if precision and len(estimates) != 2:
+        raise ValueError("Exact sums over likely hyperedges need a pair of fits")
+    return _evaluate_points(graph, estimates, seed, count, precision=precision)
 
 
 def select_coverage_targets(graph, seed, count=1_000_000):
-    """Select targets using probabilities and independent candidates before responses."""
+    """Vertices spread over the expected degrees and hyperedges spread over the true probabilities, chosen from the truth."""
     n = len(graph.truth)
     expected_degree = np.zeros(n)
     candidate_targets = {}
@@ -202,9 +186,9 @@ def select_coverage_targets(graph, seed, count=1_000_000):
 
 
 def coverage(graph, estimate, covariance, nodes, candidate_targets):
-    """All intervals use the original J_i inverse, with no singular-block fallback."""
+    """95% Wald intervals from one covariance block per vertex. Vertices without a positive definite block get no interval."""
     if graph.target != INNER or estimate.target != INNER:
-        raise ValueError("CV uses the inner-product model")
+        raise ValueError("The intervals are those of the inner-product model")
     z = estimate.theta[:, 1:]
     q = alignment(z, graph.truth[:, 1:])
     transform = np.eye(estimate.theta.shape[1])
@@ -225,7 +209,6 @@ def coverage(graph, estimate, covariance, nodes, candidate_targets):
     covered = np.where(ok, (error <= half).astype(float), np.nan)
     outcome = {"vertices": nodes.tolist(),
                "theta_covered": covered, "theta_length": np.where(ok, 2 * half, np.nan), "edges": {},
-               "information_issues": estimate.information_issues or {},
                "invalid_covariance_vertices": np.flatnonzero(~valid).tolist(),
                "invalid_theta_indices": np.argwhere(~ok).tolist()}
     for m, edges in candidate_targets.items():

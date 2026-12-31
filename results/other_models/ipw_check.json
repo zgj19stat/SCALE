@@ -1,0 +1,12 @@
+{
+ "graph": 1,
+ "tail": 3,
+ "head": 3,
+ "weight": 8.320840414791894e+17,
+ "mean_probability_sampled_absent": 2.1160280765799824e-19,
+ "mean_probability_fresh": 0.0012043912328106286,
+ "fresh_draws": 100000,
+ "mean_true_probability": 3.004504203152087e-19,
+ "iterations": 520,
+ "converged": false
+}

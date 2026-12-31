@@ -1,75 +1,42 @@
-"""Comparison with the full likelihood at n = 200, orders 2-4, inner-product target.
+"""Comparison with the full likelihood at n = 200 under the inner-product model with orders two through four.
 
-For each graph: generate the hypergraph, fit every method with the ridge penalty 0.5 * sum_i ||z_i||^2, evaluate
-the fits exactly over all possible hyperedges, and write one CSV row per method to OUT/graph<NNN>.csv. Graph g uses
-seed 20261211 + g; the reported runs used graphs 1-100.
+    python -m experiments.full_likelihood.run [--graphs 1-100] [--methods scale full ...] [--out output]
 
-    PYTHONPATH=. python experiments/full_likelihood/run.py --graphs 1-100 --out OUT
-    PYTHONPATH=. python experiments/full_likelihood/run.py --graphs 1 --methods scale4 uniform4
-
-Methods: full (the full likelihood), scale4, scale16, scale64 (SCALE with gamma_m = 4, 16, 64) and uniform4,
-uniform16, uniform64, uniform256 (uniform sampling with offsets); gamma_m is the same at all three orders.
-The reported times of the sampling fits come from a run of the sampling methods alone on one host
-(results/full_likelihood: column `seconds`; `seconds_original` keeps the time of the run that produced the errors).
+SCALE, order-by-order sampling, uniform sampling with offsets at several budget ratios, and the full likelihood, all with the
+penalty (1/2) sum_i ||z_i||^2. The errors are exact sums over all possible hyperedges. All
+likelihoods except that of SCALE use the general loss of scale/likelihood.py. One fit of the full likelihood takes several
+minutes. Records go to OUT/full_likelihood/records.csv.gz.
 """
-import argparse
-import csv
-from pathlib import Path
+from experiments.common import (DRAWS, SEED, evaluate, fit_all, fit_sampled, fit_scale, generate, parser, rows, split,
+                                warm_up, write)
 
-from threadpoolctl import threadpool_limits
-
-from scale.evaluate import evaluate
-from scale.fit import fit
-from scale.generate import generate
-from scale.likelihood import INNER
-
-SEED = 20261211
 N = 200
 ORDERS = (2, 3, 4)
+METHODS = ("scale", "orderwise4", "orderwise16", "orderwise64", "uniform4", "uniform16", "uniform64", "uniform256", "full")
 RIDGE = 1.
-METHODS = {"full": ("full", None), **{f"scale{g}": ("scale", g) for g in (4, 16, 64)},
-           **{f"uniform{g}": ("uniform", g) for g in (4, 16, 64, 256)}}
-COLUMNS = ["graph", "seed", "method", "budget", "rrmse", "rrmse_2", "rrmse_3", "rrmse_4", "position_rmse",
-           "alpha_rmse", "seconds", "converged", "iterations"]
 
 
-def run(g, out, labels):
-    seed = SEED + g
-    graph = generate(N, ORDERS, seed, degree_sd=.5, rank=2, dyad=12, target=INNER)
-    fits, rows = {}, {}
-    for label in labels:
-        method, gamma = METHODS[label]
-        est, details, _, _ = fit(graph, seed, method=method, **({} if gamma is None else dict(gamma=gamma)),
-                                 ridge=RIDGE, final_steps=520)
-        fits[label] = est
-        rows[label] = dict(graph=g, seed=seed, method=method, budget=gamma, seconds=details["seconds"],
-                           converged=int(est.optimizer["converged"]), iterations=est.optimizer["iterations"])
-        print(f"graph {g} {label}: {details['seconds']:.2f} s", flush=True)
-    for label, metrics in evaluate(graph, fits, seed, 1_000_000).items():
-        rows[label].update(rrmse=metrics["rrmse"], position_rmse=metrics["position_rmse"],
-                           alpha_rmse=metrics["alpha_rmse"],
-                           **{f"rrmse_{k}": v for k, v in metrics["rrmse_by_order"].items()})
-    out.mkdir(parents=True, exist_ok=True)
-    with open(out / f"graph{g:03d}.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, COLUMNS, lineterminator="\n")
-        w.writeheader()
-        w.writerows({k: repr(v) if isinstance(v, float) else v for k, v in r.items()} for r in rows.values())
+def run(graph, seed, label, *, steps=520):
+    method, gamma = split(label)
+    if method == "scale":
+        return fit_scale(graph, seed, steps=steps, ridge=RIDGE, certify=True, time_diagnostics=False)
+    options = {} if gamma is None else dict(gamma=gamma)
+    return fit_sampled(graph, seed, method, ridge=RIDGE, final_steps=steps, **options)
 
 
-def graph_range(text):
-    out = []
-    for part in text.split(","):
-        lo, _, hi = part.partition("-")
-        out += range(int(lo), int(hi or lo) + 1)
-    return out
+def main():
+    p = parser(__doc__)
+    p.add_argument("--methods", nargs="+", default=METHODS)
+    p.add_argument("--vertices", type=int, default=N, help="another number of vertices, for a quick trial")
+    a = p.parse_args()
+    warm_up(run, a.methods)
+    for g in a.graphs:
+        seed = SEED + g
+        graph = generate(a.vertices, ORDERS, seed)
+        estimates, details = fit_all(graph, seed, a.methods, run)
+        records = rows(dict(graph=g), graph, seed, a.methods, details, evaluate(graph, estimates, seed, DRAWS))
+        write(a.out / "full_likelihood" / "records.csv.gz", records, ("graph",))
 
 
 if __name__ == "__main__":
-    p = argparse.ArgumentParser()
-    p.add_argument("--graphs", type=graph_range, default=graph_range("1-100"))
-    p.add_argument("--methods", nargs="+", choices=METHODS, default=list(METHODS))
-    p.add_argument("--out", type=Path, default=Path("full-likelihood-output"))
-    a = p.parse_args()
-    with threadpool_limits(limits=1):
-        for g in a.graphs:
-            run(g, a.out, a.methods)
+    main()

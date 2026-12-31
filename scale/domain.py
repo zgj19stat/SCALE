@@ -1,4 +1,4 @@
-"""Enumeration and indexing for the common undirected risk sets."""
+"""Enumeration and indexing of all possible hyperedges of one order."""
 from math import comb
 
 import numpy as np
@@ -81,7 +81,7 @@ def lex_rank(edges, n, m):
 
 
 def full_layer(n, m, positives):
-    """A streaming exact likelihood, retaining each positive rank once."""
+    """All possible hyperedges of one order in batches, with their responses."""
     if comb(n, m) > np.iinfo(np.int64).max:
         raise OverflowError("Full enumeration exceeds the 64-bit index range")
     ranks = np.sort(lex_rank(positives, n, m))

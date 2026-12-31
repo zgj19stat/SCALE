@@ -5,18 +5,18 @@
 \newcommand{\lgm}[1]{\fpeval{(#1-1)/8*4.1}}   % order in [1,9] -> [0,4.1]
 \begin{document}
 \begin{tikzpicture}
-% ================= (a) the problem =================
+% ================= A: the problem =================
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (6.85,4.6);
 \node[badge] at (0.35,4.27) {A};
 \node[ptitle] at (0.58,4.27) {Possible hyperedges, 30,045 authors};
 \input{glyphs.tex}
 \foreach \x/\m in {1.05/2,2.6/3,4.2/4,6.0/10} \node[font=\footnotesize,text=cNavy] at (\x,3.6) {$m=\m$};
 \node[font=\bfseries,text=cGray] at (5.12,2.55) {$\cdots$};
-\foreach \x/\c/\s in {1.05/{4.5\times10^{8}}/footnotesize,2.6/{4.5\times10^{12}}/footnotesize,4.2/{3.4\times10^{16}}/small,5.86/{1.65\times10^{38}}/normalsize}
+\foreach \x/\c/\s in {1.05/{4.5\times10^{8}}/footnotesize,2.6/{4.5\times10^{12}}/footnotesize,4.2/{3.4\times10^{16}}/small,6.0/{1.65\times10^{38}}/normalsize}
   \node[font=\csname\s\endcsname,text=cRed,anchor=base] at (\x,1.05) {$\c$};
 \fill[cRedBg,draw=cRed!35,line width=.25pt] (0.3,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cRed] at (0.48,0.235) {possible hyperedges};
 \fill[cNavy] (3.4,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cNavy] at (3.58,0.235) {present hyperedges};
-% ================= (b) slower methods =================
+% ================= B: slower methods =================
 \begin{scope}[shift={(7.1,0)}]
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (4.5,4.6);
 \node[badge] at (0.35,4.27) {B};
@@ -29,7 +29,7 @@
   \foreach \y/\c/\t in {2.83/cRust/{uniform}, 2.51/cTeal/{SCALE}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgn{5},\y+0.11);
     \node[font=\scriptsize\bfseries,text=white,anchor=west] at (0.05,\y) {\t};
-    \node[font=\scriptsize,text=white,anchor=east] at (\lgn{5}-0.05,\y) {$10^5$};}
+    \node[font=\scriptsize,text=white,anchor=east,text depth=0pt] at (\lgn{5}-0.05,\y) {$100{,}000$};}
   \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,2.0) {highest order, $n=500$};
   \foreach \y/\c/\v/\t in {1.65/cFull/3/{full likelihood, $3$}, 1.33/cCine/5/{CINE, $5$}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgm{\v},\y+0.11);
@@ -41,7 +41,7 @@
   \node[cpt,anchor=west] at (0,0.27) {\vphantom{y}$\log_{10}(n/10)$ above, $m-1$ below};
 \end{scope}
 \end{scope}
-% ================= (c) time and error =================
+% ================= C: time and error =================
 \begin{scope}[shift={(11.85,0)}]
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (4.55,4.6);
 \node[badge] at (0.35,4.27) {C};

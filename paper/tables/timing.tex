@@ -1,34 +1,32 @@
 \begin{table}[tbp]
 \centering\small\setlength{\tabcolsep}{6pt}
-\caption[Fits that finished within the limits, out of five graphs per configuration.]{Fits that finished within the limits, out of five graphs per configuration. Full denotes the full likelihood and Uniform uses offsets. A dash marks a configuration skipped because the method reached the time or memory limit in either batch at a smaller one in the same panel.}
+\caption[Mean fitting times in seconds.]{Mean fitting times in seconds. Times average over the graphs in the second column, with $\gamma_m=4$ for the sampled fits. Full denotes the full likelihood. CINE reached the limit of two hours at $M=6$ on the first graph. A dash marks a configuration that was not run because the time extrapolated from smaller ones exceeds five hours or because the method had reached the limit at a smaller one. Bold marks the shortest time in each row.}
 \label{tab:timing}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rcccccccc@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
 \toprule
- & \multicolumn{4}{c}{First batch} & \multicolumn{4}{c}{Second batch}\\
-\cmidrule(lr){2-5}\cmidrule(l){6-9}
-$n$ or $M$ & SCALE & Uniform & CINE & Full & SCALE & Uniform & CINE & Full\\
+$n$ or $M$ & Graphs & SCALE & Order-by-order & Uniform & CINE & Full\\
 \midrule
-\multicolumn{9}{@{}l}{\itshape Panel A: orders two through five, varying $n$}\\
-32 & \Vsim{T/pilot/A32/scale/0} & \Vsim{T/pilot/A32/uniform/0} & \Vsim{T/pilot/A32/cine/0} & \Vsim{T/pilot/A32/full/0} & \Vsim{T/full/A32/scale/0} & \Vsim{T/full/A32/uniform/0} & \Vsim{T/full/A32/cine/0} & \Vsim{T/full/A32/full/0}\\
-64 & \Vsim{T/pilot/A64/scale/0} & \Vsim{T/pilot/A64/uniform/0} & \Vsim{T/pilot/A64/cine/0} & \Vsim{T/pilot/A64/full/0} & \Vsim{T/full/A64/scale/0} & \Vsim{T/full/A64/uniform/0} & \Vsim{T/full/A64/cine/0} & \Vsim{T/full/A64/full/0}\\
-128 & \Vsim{T/pilot/A128/scale/0} & \Vsim{T/pilot/A128/uniform/0} & \Vsim{T/pilot/A128/cine/0} & \Vsim{T/pilot/A128/full/0} & \Vsim{T/full/A128/scale/0} & \Vsim{T/full/A128/uniform/0} & \Vsim{T/full/A128/cine/0} & \Vsim{T/full/A128/full/0}\\
-256 & \Vsim{T/pilot/A256/scale/0} & \Vsim{T/pilot/A256/uniform/0} & \Vsim{T/pilot/A256/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/A256/scale/0} & \Vsim{T/full/A256/uniform/0} & \Vsim{T/full/A256/cine/0} & \multicolumn{1}{c}{---}\\
-512 & \Vsim{T/pilot/A512/scale/0} & \Vsim{T/pilot/A512/uniform/0} & \Vsim{T/pilot/A512/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/A512/scale/0} & \Vsim{T/full/A512/uniform/0} & \Vsim{T/full/A512/cine/0} & \multicolumn{1}{c}{---}\\
-1{,}024 & \Vsim{T/pilot/A1024/scale/0} & \Vsim{T/pilot/A1024/uniform/0} & \Vsim{T/pilot/A1024/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/A1024/scale/0} & \Vsim{T/full/A1024/uniform/0} & \Vsim{T/full/A1024/cine/0} & \multicolumn{1}{c}{---}\\
-2{,}048 & \Vsim{T/pilot/A2048/scale/0} & \Vsim{T/pilot/A2048/uniform/0} & \Vsim{T/pilot/A2048/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/A2048/scale/0} & \Vsim{T/full/A2048/uniform/0} & \Vsim{T/full/A2048/cine/0} & \multicolumn{1}{c}{---}\\
-4{,}096 & \Vsim{T/pilot/A4096/scale/0} & \Vsim{T/pilot/A4096/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/A4096/scale/0} & \Vsim{T/full/A4096/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
-10{,}000 & \Vsim{T/pilot/A10000/scale/0} & \Vsim{T/pilot/A10000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/A10000/scale/0} & \Vsim{T/full/A10000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
-30{,}000 & \Vsim{T/pilot/A30000/scale/0} & \Vsim{T/pilot/A30000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/A30000/scale/0} & \Vsim{T/full/A30000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
-100{,}000 & \Vsim{T/pilot/A100000/scale/0} & \Vsim{T/pilot/A100000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/A100000/scale/0} & \Vsim{T/full/A100000/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+\multicolumn{7}{@{}l}{\itshape Orders two through five, by number of vertices $n$}\\
+32 & 5 & $0.89$ & $\mathbf{0.04}$ & $\mathbf{0.04}$ & $0.06$ & $2.16$\\
+64 & 5 & $0.73$ & $0.07$ & $\mathbf{0.06}$ & $0.28$ & $94.09$\\
+128 & 5 & $1.09$ & $0.14$ & $\mathbf{0.13}$ & $1.46$ & $3{,}255.14$\\
+256 & 5 & $0.64$ & $0.28$ & $\mathbf{0.25}$ & $18.08$ & \multicolumn{1}{c}{---}\\
+512 & 5 & $0.81$ & $0.54$ & $\mathbf{0.49}$ & $299.76$ & \multicolumn{1}{c}{---}\\
+1{,}024 & 5 & $\mathbf{0.81}$ & $1.18$ & $1.08$ & $4{,}771.93$ & \multicolumn{1}{c}{---}\\
+2{,}048 & 5 & $\mathbf{1.25}$ & $2.33$ & $1.95$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+4{,}096 & 5 & $\mathbf{1.90}$ & $4.73$ & $4.16$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+10{,}000 & 5 & $\mathbf{3.73}$ & $11.15$ & $9.64$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+30{,}000 & 5 & $\mathbf{10.92}$ & $36.68$ & $32.35$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+100{,}000 & 3 & $\mathbf{48.09}$ & $137.69$ & $114.16$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
 \addlinespace[3pt]
-\multicolumn{9}{@{}l}{\itshape Panel B: $n=500$, varying $M$}\\
-3 & \Vsim{T/pilot/B3/scale/0} & \Vsim{T/pilot/B3/uniform/0} & \Vsim{T/pilot/B3/cine/0} & \Vsim{T/pilot/B3/full/0} & \Vsim{T/full/B3/scale/0} & \Vsim{T/full/B3/uniform/0} & \Vsim{T/full/B3/cine/0} & \Vsim{T/full/B3/full/0}\\
-4 & \Vsim{T/pilot/B4/scale/0} & \Vsim{T/pilot/B4/uniform/0} & \Vsim{T/pilot/B4/cine/0} & \Vsim{T/pilot/B4/full/0} & \Vsim{T/full/B4/scale/0} & \Vsim{T/full/B4/uniform/0} & \Vsim{T/full/B4/cine/0} & \Vsim{T/full/B4/full/0}\\
-5 & \Vsim{T/pilot/B5/scale/0} & \Vsim{T/pilot/B5/uniform/0} & \Vsim{T/pilot/B5/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/B5/scale/0} & \Vsim{T/full/B5/uniform/0} & \Vsim{T/full/B5/cine/0} & \multicolumn{1}{c}{---}\\
-6 & \Vsim{T/pilot/B6/scale/0} & \Vsim{T/pilot/B6/uniform/0} & \Vsim{T/pilot/B6/cine/0} & \multicolumn{1}{c}{---} & \Vsim{T/full/B6/scale/0} & \Vsim{T/full/B6/uniform/0} & \Vsim{T/full/B6/cine/0} & \multicolumn{1}{c}{---}\\
-7 & \Vsim{T/pilot/B7/scale/0} & \Vsim{T/pilot/B7/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/B7/scale/0} & \Vsim{T/full/B7/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
-8 & \Vsim{T/pilot/B8/scale/0} & \Vsim{T/pilot/B8/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/B8/scale/0} & \Vsim{T/full/B8/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
-9 & \Vsim{T/pilot/B9/scale/0} & \Vsim{T/pilot/B9/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \Vsim{T/full/B9/scale/0} & \Vsim{T/full/B9/uniform/0} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+\multicolumn{7}{@{}l}{\itshape $n=500$ and orders two through $M$, by highest order $M$}\\
+3 & 5 & $1.15$ & $\mathbf{0.54}$ & $0.68$ & $1.97$ & $279.21$\\
+4 & 5 & $0.77$ & $\mathbf{0.47}$ & $\mathbf{0.47}$ & $4.29$ & \multicolumn{1}{c}{---}\\
+5 & 5 & $0.79$ & $0.52$ & $\mathbf{0.47}$ & $297.37$ & \multicolumn{1}{c}{---}\\
+6 & 5 & $0.98$ & $0.62$ & $\mathbf{0.53}$ & $>7{,}200$ & \multicolumn{1}{c}{---}\\
+7 & 5 & $0.91$ & $0.71$ & $\mathbf{0.51}$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+8 & 5 & $1.04$ & $0.83$ & $\mathbf{0.51}$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
+9 & 5 & $1.14$ & $0.95$ & $\mathbf{0.53}$ & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---}\\
 \bottomrule
 \end{tabular*}
 \end{table}

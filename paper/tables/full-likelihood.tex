@@ -1,21 +1,25 @@
 \begin{table}[tbp]
-\centering\small\setlength{\tabcolsep}{5pt}
-\caption[$\mathrm{rRMSE}_m$ and fitting time at $n=200$.]{$\mathrm{rRMSE}_m$ and fitting time at $n=200$. All methods use the same 100 graphs. Uniform uses offsets. Method labels give $\gamma_m$ at all three orders. We timed four sampling fits at a time on one host and used the original full likelihood timings. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the minimum in each column.}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption[$\mathrm{rRMSE}_m$ and fitting time at $n=200$.]{$\mathrm{rRMSE}_m$ and fitting time at $n=200$. Errors use the same 100 graphs for all methods. The ratio $\gamma_m$ applies to all three orders. The time of the full likelihood is a mean over graphs 1--10. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest value in each column.}
 \label{tab:full-likelihood}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{Mean $\mathrm{rRMSE}_m$} & \multicolumn{2}{c}{Order four} & \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-6}
-Method & $m=2$ & $m=3$ & $m=4$ & Median & Maximum & Time (s)\\
+ & & \multicolumn{3}{c}{Mean $\mathrm{rRMSE}_m$} & \multicolumn{2}{c}{Order four} & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Method & $\gamma_m$ & $m=2$ & $m=3$ & $m=4$ & Median & Maximum & Time (s)\\
 \midrule
-SCALE, 4 & $\Vsim{F/scale/mean2}\,(\Vsim{F/scale/mean2SE})$ & $\Vsim{F/scale/mean3}\,\phantom{0}(\Vsim{F/scale/mean3SE})$ & $\Vsim{F/scale/mean4}\,\phantom{0}(\Vsim{F/scale/mean4SE})$ & $\Vsim{F/scale/median}$ & $\Vsim{F/scale/max}$ & $\Vsim{F/scale/time}\,\phantom{0}(\Vsim{F/scale/timeSE})$\\
-SCALE, 16 & $\Vsim{F/scale16/mean2}\,(\Vsim{F/scale16/mean2SE})$ & $\Vsim{F/scale16/mean3}\,\phantom{0}(\Vsim{F/scale16/mean3SE})$ & $\Vsim{F/scale16/mean4}\,\phantom{0}(\Vsim{F/scale16/mean4SE})$ & $\Vsim{F/scale16/median}$ & $\Vsim{F/scale16/max}$ & $\Vsim{F/scale16/time}\,\phantom{0}(\Vsim{F/scale16/timeSE})$\\
-SCALE, 64 & $\Vsim{F/scale64/mean2}\,(\Vsim{F/scale64/mean2SE})$ & $\Vsim{F/scale64/mean3}\,\phantom{0}(\Vsim{F/scale64/mean3SE})$ & $\Vsim{F/scale64/mean4}\,\phantom{0}(\Vsim{F/scale64/mean4SE})$ & $\mathbf{\Vsim{F/scale64/median}}$ & $\Vsim{F/scale64/max}$ & $\Vsim{F/scale64/time}\,\phantom{0}(\Vsim{F/scale64/timeSE})$\\
-Uniform, 4 & $\Vsim{F/uniform4/mean2}\,(\Vsim{F/uniform4/mean2SE})$ & $\Vsim{F/uniform4/mean3}\,(\Vsim{F/uniform4/mean3SE})$ & $\Vsim{F/uniform4/mean4}\,(\Vsim{F/uniform4/mean4SE})$ & $\Vsim{F/uniform4/median}$ & $\Vsim{F/uniform4/max}$ & $\mathbf{\Vsim{F/uniform4/time}}\,\phantom{0}(\Vsim{F/uniform4/timeSE})$\\
-Uniform, 16 & $\Vsim{F/uniform16/mean2}\,(\Vsim{F/uniform16/mean2SE})$ & $\Vsim{F/uniform16/mean3}\,\phantom{0}(\Vsim{F/uniform16/mean3SE})$ & $\Vsim{F/uniform16/mean4}\,(\Vsim{F/uniform16/mean4SE})$ & $\Vsim{F/uniform16/median}$ & $\Vsim{F/uniform16/max}$ & $\Vsim{F/uniform16/time}\,\phantom{0}(\Vsim{F/uniform16/timeSE})$\\
-Uniform, 64 & $\Vsim{F/uniform64/mean2}\,(\Vsim{F/uniform64/mean2SE})$ & $\Vsim{F/uniform64/mean3}\,\phantom{0}(\Vsim{F/uniform64/mean3SE})$ & $\Vsim{F/uniform64/mean4}\,\phantom{0}(\Vsim{F/uniform64/mean4SE})$ & $\Vsim{F/uniform64/median}$ & $\Vsim{F/uniform64/max}$ & $\Vsim{F/uniform64/time}\,\phantom{0}(\Vsim{F/uniform64/timeSE})$\\
-Uniform, 256 & $\Vsim{F/uniform256/mean2}\,(\Vsim{F/uniform256/mean2SE})$ & $\Vsim{F/uniform256/mean3}\,\phantom{0}(\Vsim{F/uniform256/mean3SE})$ & $\Vsim{F/uniform256/mean4}\,\phantom{0}(\Vsim{F/uniform256/mean4SE})$ & $\Vsim{F/uniform256/median}$ & $\Vsim{F/uniform256/max}$ & $\Vsim{F/uniform256/time}\,\phantom{0}(\Vsim{F/uniform256/timeSE})$\\
-Full likelihood & $\mathbf{\Vsim{F/full/mean2}}\,(\Vsim{F/full/mean2SE})$ & $\mathbf{\Vsim{F/full/mean3}}\,\phantom{0}(\Vsim{F/full/mean3SE})$ & $\mathbf{\Vsim{F/full/mean4}}\,\phantom{0}(\Vsim{F/full/mean4SE})$ & $\mathbf{\Vsim{F/full/median}}$ & $\mathbf{\Vsim{F/full/max}}$ & $\Vsim{F/full/time}\,(\Vsim{F/full/timeSE})$\\
+SCALE & --- & $\mathbf{0.207}\,(0.9)$ & $\mathbf{0.292}\,\phantom{0}(2.7)$ & $\mathbf{0.354}\,\phantom{0}(3.8)$ & $\mathbf{0.359}$ & $\mathbf{0.438}$ & $0.62\,(0.02)$\\
+\addlinespace[3pt]
+Order-by-order & 4 & $0.244\,(1.1)$ & $0.351\,\phantom{0}(3.4)$ & $0.425\,\phantom{0}(4.6)$ & $0.426$ & $0.544$ & $0.21\,(0.01)$\\
+Order-by-order & 16 & $0.216\,(0.9)$ & $0.307\,\phantom{0}(2.9)$ & $0.372\,\phantom{0}(4.1)$ & $0.378$ & $0.483$ & $0.59\,(0.02)$\\
+Order-by-order & 64 & $0.209\,(0.9)$ & $0.295\,\phantom{0}(2.8)$ & $0.358\,\phantom{0}(3.9)$ & $0.362$ & $0.442$ & $1.63\,(0.05)$\\
+\addlinespace[3pt]
+Uniform & 4 & $0.331\,(1.8)$ & $0.722\,(12.3)$ & $1.169\,(38.5)$ & $1.076$ & $2.619$ & $\mathbf{0.12}\,(0.00)$\\
+Uniform & 16 & $0.257\,(1.1)$ & $0.472\,\phantom{0}(6.9)$ & $0.692\,(19.1)$ & $0.642$ & $1.585$ & $0.39\,(0.01)$\\
+Uniform & 64 & $0.226\,(0.9)$ & $0.366\,\phantom{0}(3.5)$ & $0.498\,\phantom{0}(9.3)$ & $0.490$ & $0.833$ & $1.29\,(0.04)$\\
+Uniform & 256 & $0.214\,(0.9)$ & $0.320\,\phantom{0}(2.8)$ & $0.414\,\phantom{0}(5.8)$ & $0.411$ & $0.712$ & $4.59\,(0.13)$\\
+\addlinespace[3pt]
+Full likelihood & --- & $\mathbf{0.207}\,(0.9)$ & $\mathbf{0.292}\,\phantom{0}(2.7)$ & $\mathbf{0.354}\,\phantom{0}(3.8)$ & $\mathbf{0.359}$ & $0.439$ & $463.98\,(9.86)$\\
 \bottomrule
 \end{tabular*}
 \end{table}

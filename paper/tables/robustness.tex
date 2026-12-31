@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption[Four-dimensional positions and degree heterogeneity at $n=10^4$ with regular dyadic participation and orders two through nine.]{Four-dimensional positions and degree heterogeneity at $n=10^4$ with regular dyadic participation and orders two through nine. The first panel has degree parameters with standard deviation 0.5, and the other two have $r=2$. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest mean in each column of each panel.}
+\label{tab:robustness}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Method & $\gamma_m$ & Graphs & Pooled rRMSE & $\mathrm{rRMSE}_9$ & Position RMSE & Time (s)\\
+\midrule
+\multicolumn{7}{@{}l}{\itshape Four-dimensional positions ($r=4$)}\\
+SCALE & --- & 50 & $\mathbf{0.266}\,(0.3)$ & $\mathbf{0.575}\,\phantom{00}(8.2)$ & $\mathbf{0.540}\,(0.4)$ & $108.69\,(4.86)$\\
+Order-by-order & 4 & 50 & $0.393\,(1.7)$ & $0.975\,\phantom{0}(45.6)$ & $0.703\,(1.9)$ & $30.34\,(0.24)$\\
+Order-by-order & 16 & 50 & $0.317\,(0.6)$ & $0.736\,\phantom{0}(39.2)$ & $0.600\,(0.7)$ & $67.67\,(0.81)$\\
+Order-by-order & 64 & 10 & $0.292\,(0.8)$ & $0.616\,\phantom{00}(8.9)$ & $0.564\,(0.9)$ & $225.92\,(4.29)$\\
+Uniform & 4 & 50 & $0.608\,(1.7)$ & $3.274\,(121.8)$ & $0.786\,(0.5)$ & $\mathbf{14.55}\,(0.12)$\\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\itshape Degree parameters all zero}\\
+SCALE & --- & 100 & $\mathbf{0.152}\,(0.1)$ & $\mathbf{0.422}\,\phantom{00}(0.8)$ & $\mathbf{0.197}\,(0.1)$ & $\mathbf{7.87}\,(0.08)$\\
+Order-by-order & 4 & 100 & $0.191\,(0.2)$ & $0.543\,\phantom{00}(1.1)$ & $0.233\,(0.1)$ & $20.59\,(0.19)$\\
+Seed completion & 4 & 100 & $0.210\,(0.2)$ & $0.694\,\phantom{00}(1.8)$ & $0.241\,(0.1)$ & $21.30\,(0.14)$\\
+Uniform & 4 & 100 & $0.481\,(1.5)$ & $10.721\,(362.5)$ & $0.358\,(0.2)$ & $11.18\,(0.11)$\\
+\addlinespace[3pt]
+\multicolumn{7}{@{}l}{\itshape Degree parameters with standard deviation one}\\
+SCALE & --- & 100 & $\mathbf{0.096}\,(0.1)$ & $\mathbf{0.238}\,\phantom{00}(1.0)$ & $0.362\,(0.6)$ & $15.07\,(0.37)$\\
+Order-by-order & 4 & 100 & $0.124\,(0.2)$ & $0.357\,\phantom{00}(1.9)$ & $0.357\,(0.4)$ & $21.18\,(0.21)$\\
+Seed completion & 4 & 100 & $0.135\,(0.2)$ & $0.473\,\phantom{00}(3.4)$ & $\mathbf{0.343}\,(0.3)$ & $22.87\,(0.19)$\\
+Uniform & 4 & 100 & $0.518\,(2.0)$ & $95.065\,(9.5\times10^{3})$ & $0.580\,(0.5)$ & $\mathbf{13.14}\,(0.15)$\\
+\bottomrule
+\end{tabular*}
+\end{table}

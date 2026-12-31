@@ -1,0 +1,24 @@
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption[Variants of order-by-order sampling at $n=10^4$ and $\gamma_m=4$.]{Variants of order-by-order sampling at $n=10^4$ and $\gamma_m=4$. Each variant is compared with the default procedure on the same graphs. Errors and times are medians, and the errors are pooled rRMSE. ``Better'' counts the graphs on which the variant has the smaller pooled error.}
+\label{tab:variants}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Error} & & \multicolumn{2}{c}{Time (s)}\\
+\cmidrule(lr){4-5}\cmidrule(l){7-8}
+Model & Variant & Graphs & Variant & Default & Better & Variant & Default\\
+\midrule
+Inner product, regular & Fixed pilots & 100 & $0.983$ & $0.170$ & 0 & $14.83$ & $20.22$\\
+ & Seed completion & 100 & $0.187$ & $0.170$ & 0 & $22.32$ & $20.22$\\
+\addlinespace[3pt]
+Inner product, weak & Fixed pilots & 100 & $21.339$ & $0.201$ & 0 & $9.18$ & $14.47$\\
+ & Seed completion & 100 & $0.213$ & $0.201$ & 0 & $17.61$ & $14.47$\\
+\addlinespace[3pt]
+Squared distance & No thinning & 20 & $0.286$ & $0.286$ & 6 & $25.71$ & $24.92$\\
+\addlinespace[3pt]
+Hyperbolic & No thinning & 20 & $0.377$ & $0.372$ & 0 & $204.19$ & $204.88$\\
+\addlinespace[3pt]
+Triadic & No thinning & 20 & $0.576$ & $0.683$ & 19 & $51.79$ & $70.86$\\
+\bottomrule
+\end{tabular*}
+\end{table}

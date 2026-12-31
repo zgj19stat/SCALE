@@ -1,22 +1,26 @@
 \begin{table}[tbp]
 \centering\footnotesize\setlength{\tabcolsep}{3pt}
-\caption[Vertex intervals under the degree model.]{Vertex intervals under the degree model. We use \Vsim{DM/n500/reps} replications at each size. The largest error is the mean of $\max_i|\widehat\alpha_i-\alpha_i^*|$, with its Monte Carlo standard error in units of $10^{-3}$, and the scaled error divides this mean by $(\log n/d_n)^{1/2}$. Coverage of nominal 95\% intervals averages over all vertices, and the range is over ten fixed vertices. The standard error (SE) ratio divides the fitted standard error by the full-likelihood standard error at the true parameters and averages over vertices. The smallest $f_e$ is the minimum over all possible hyperedges of orders three through five, using the complete sampling intensity, including the uniform component of SCALE, averaged over replications. Up to four replications ran at a time. Bold marks the better mean.}
+\caption[Vertex intervals under the degree model.]{Vertex intervals under the degree model. Each size has 1{,}000 replications. The largest error is the mean of $\max_i|\widehat\alpha_i-\alpha_i^*|$, with its Monte Carlo standard error in units of $10^{-3}$, and the scaled error divides this mean by $(\log n/d_n)^{1/2}$. Coverage of nominal 95\% intervals averages over all vertices, and the range is over ten fixed vertices. The standard error (SE) ratio divides the fitted standard error by the one from the full information at the true parameters and averages over vertices. The smallest $f_e$ is the minimum retention over all possible hyperedges of orders three through five, averaged over replications. Bold marks the smallest error and SE ratio at each size.}
 \label{tab:degree-model}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrlrrrrrr@{}}
 \toprule
-$n$ & $d_n$ & Method & Largest error & Scaled & Coverage (\%) & Range (\%) & SE ratio & Smallest $f_e$ & Time (s)\\
+$n$ & $d_n$ & Method & Largest error & Scaled & Coverage (\%) & Range (\%) & SE ratio & Smallest $f_e$\\
 \midrule
-500 & $\Vsim{DM/n500/d}$ & SCALE & $\Vsim{DM/n500/scale/error}$\,(\Vsim{DM/n500/scale/errorSE}) & $\Vsim{DM/n500/scale/scaled}$ & $\Vsim{DM/n500/scale/cover}$ & \Vsim{DM/n500/scale/coverlo}--\Vsim{DM/n500/scale/coverhi} & $\mathbf{\Vsim{DM/n500/scale/se}}$ & $\mathbf{\Vsim{DM/n500/scale/fraction}}$ & $\mathbf{\Vsim{DM/n500/scale/seconds}}$\\
- &  & Uniform & $\mathbf{\Vsim{DM/n500/uniform/error}}$\,(\Vsim{DM/n500/uniform/errorSE}) & $\Vsim{DM/n500/uniform/scaled}$ & $\Vsim{DM/n500/uniform/cover}$ & \Vsim{DM/n500/uniform/coverlo}--\Vsim{DM/n500/uniform/coverhi} & $\Vsim{DM/n500/uniform/se}$ & $\Vsim{DM/n500/uniform/fraction}$ & $\Vsim{DM/n500/uniform/seconds}$\\
+500 & 67.3 & SCALE & $\mathbf{0.624}$\,(5.0) & $2.05$ & $94.8$ & 93.7--95.1 & $\mathbf{1.007}$ & 1.000\\
+ &  & Order-by-order & $0.656$\,(5.0) & $2.16$ & $94.9$ & 93.9--95.8 & $1.085$ & 0.381\\
+ &  & Uniform & $0.650$\,(5.0) & $2.14$ & $94.8$ & 93.8--95.8 & $1.120$ & 0.010\\
 \addlinespace[2pt]
-1{,}000 & $\Vsim{DM/n1000/d}$ & SCALE & $\Vsim{DM/n1000/scale/error}$\,(\Vsim{DM/n1000/scale/errorSE}) & $\Vsim{DM/n1000/scale/scaled}$ & $\Vsim{DM/n1000/scale/cover}$ & \Vsim{DM/n1000/scale/coverlo}--\Vsim{DM/n1000/scale/coverhi} & $\mathbf{\Vsim{DM/n1000/scale/se}}$ & $\mathbf{\Vsim{DM/n1000/scale/fraction}}$ & $\mathbf{\Vsim{DM/n1000/scale/seconds}}$\\
- &  & Uniform & $\mathbf{\Vsim{DM/n1000/uniform/error}}$\,(\Vsim{DM/n1000/uniform/errorSE}) & $\Vsim{DM/n1000/uniform/scaled}$ & $\Vsim{DM/n1000/uniform/cover}$ & \Vsim{DM/n1000/uniform/coverlo}--\Vsim{DM/n1000/uniform/coverhi} & $\Vsim{DM/n1000/uniform/se}$ & $\Vsim{DM/n1000/uniform/fraction}$ & $\Vsim{DM/n1000/uniform/seconds}$\\
+1{,}000 & 95.0 & SCALE & $\mathbf{0.532}$\,(3.2) & $1.97$ & $94.9$ & 94.1--95.8 & $\mathbf{1.005}$ & 1.000\\
+ &  & Order-by-order & $0.558$\,(3.3) & $2.07$ & $95.0$ & 93.5--95.9 & $1.081$ & 0.430\\
+ &  & Uniform & $0.553$\,(3.2) & $2.05$ & $94.9$ & 93.6--96.1 & $1.112$ & 0.005\\
 \addlinespace[2pt]
-2{,}000 & $\Vsim{DM/n2000/d}$ & SCALE & $\Vsim{DM/n2000/scale/error}$\,(\Vsim{DM/n2000/scale/errorSE}) & $\Vsim{DM/n2000/scale/scaled}$ & $\Vsim{DM/n2000/scale/cover}$ & \Vsim{DM/n2000/scale/coverlo}--\Vsim{DM/n2000/scale/coverhi} & $\mathbf{\Vsim{DM/n2000/scale/se}}$ & $\mathbf{\Vsim{DM/n2000/scale/fraction}}$ & $\mathbf{\Vsim{DM/n2000/scale/seconds}}$\\
- &  & Uniform & $\mathbf{\Vsim{DM/n2000/uniform/error}}$\,(\Vsim{DM/n2000/uniform/errorSE}) & $\Vsim{DM/n2000/uniform/scaled}$ & $\Vsim{DM/n2000/uniform/cover}$ & \Vsim{DM/n2000/uniform/coverlo}--\Vsim{DM/n2000/uniform/coverhi} & $\Vsim{DM/n2000/uniform/se}$ & $\Vsim{DM/n2000/uniform/fraction}$ & $\Vsim{DM/n2000/uniform/seconds}$\\
+2{,}000 & 134.3 & SCALE & $\mathbf{0.501}$\,(3.1) & $2.11$ & $94.9$ & 93.1--95.9 & $\mathbf{1.004}$ & 1.000\\
+ &  & Order-by-order & $0.527$\,(3.1) & $2.22$ & $94.9$ & 93.5--96.5 & $1.079$ & 0.449\\
+ &  & Uniform & $0.520$\,(3.0) & $2.19$ & $94.9$ & 93.7--96.2 & $1.113$ & 0.002\\
 \addlinespace[2pt]
-4{,}000 & $\Vsim{DM/n4000/d}$ & SCALE & $\Vsim{DM/n4000/scale/error}$\,(\Vsim{DM/n4000/scale/errorSE}) & $\Vsim{DM/n4000/scale/scaled}$ & $\Vsim{DM/n4000/scale/cover}$ & \Vsim{DM/n4000/scale/coverlo}--\Vsim{DM/n4000/scale/coverhi} & $\mathbf{\Vsim{DM/n4000/scale/se}}$ & $\mathbf{\Vsim{DM/n4000/scale/fraction}}$ & $\mathbf{\Vsim{DM/n4000/scale/seconds}}$\\
- &  & Uniform & $\mathbf{\Vsim{DM/n4000/uniform/error}}$\,(\Vsim{DM/n4000/uniform/errorSE}) & $\Vsim{DM/n4000/uniform/scaled}$ & $\Vsim{DM/n4000/uniform/cover}$ & \Vsim{DM/n4000/uniform/coverlo}--\Vsim{DM/n4000/uniform/coverhi} & $\Vsim{DM/n4000/uniform/se}$ & $\Vsim{DM/n4000/uniform/fraction}$ & $\Vsim{DM/n4000/uniform/seconds}$\\
+4{,}000 & 189.9 & SCALE & $\mathbf{0.438}$\,(2.4) & $2.10$ & $94.9$ & 94.3--96.2 & $\mathbf{1.003}$ & 1.000\\
+ &  & Order-by-order & $0.460$\,(2.4) & $2.20$ & $95.0$ & 94.3--95.5 & $1.077$ & 0.498\\
+ &  & Uniform & $0.455$\,(2.3) & $2.18$ & $94.9$ & 93.5--95.7 & $1.109$ & 0.001\\
 \bottomrule
 \end{tabular*}
 \end{table}

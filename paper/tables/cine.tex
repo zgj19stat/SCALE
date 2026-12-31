@@ -1,34 +1,19 @@
 \begin{table}[tbp]
-\centering\small\setlength{\tabcolsep}{6pt}
-\caption[Comparison with CINE.]{Comparison with CINE. We use 100 paired graphs at each size. Each ratio divides the SCALE mean by the CINE mean. The 95\% intervals use a paired bootstrap. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smaller displayed mean or both means if tied.}
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption[Errors of SCALE and CINE for orders two through five.]{Errors of SCALE and CINE for orders two through five. Means over 100 graphs at each size. CINE uses pilots fitted to the dyadic layer, and CINE, refitted, refits them before each order from four on. Parentheses give Monte Carlo standard errors in units of $10^{-3}$. Bold marks the smallest mean for each error.}
 \label{tab:cine}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}
 \toprule
-$n$ & Outcome & SCALE & CINE & Ratio & 95\% interval\\
+ & \multicolumn{3}{c}{Pooled rRMSE} & \multicolumn{3}{c}{Position RMSE}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$n$ & SCALE & CINE & CINE, refitted & SCALE & CINE & CINE, refitted\\
 \midrule
-32 & Time (s) & $\mathbf{\Vsim{C/n32/scale/seconds}}\,(\Vsim{C/n32/scale/secondsSE})$ & $\mathbf{\Vsim{C/n32/cine/seconds}}\,\phantom{00}(\Vsim{C/n32/cine/secondsSE})$ & $\Vsim{C/n32/seconds}$ & $[\Vsim{C/n32/secondslo},\ \Vsim{C/n32/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n32/scale/rrmse}}\,(\Vsim{C/n32/scale/rrmseSE})$ & $\Vsim{C/n32/cine/rrmse}\,\phantom{0}(\Vsim{C/n32/cine/rrmseSE})$ & $\Vsim{C/n32/rrmse}$ & $[\Vsim{C/n32/rrmselo},\ \Vsim{C/n32/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n32/scale/position_rmse}}\,(\Vsim{C/n32/scale/position_rmseSE})$ & $\Vsim{C/n32/cine/position_rmse}\,\phantom{0}(\Vsim{C/n32/cine/position_rmseSE})$ & $\Vsim{C/n32/position_rmse}$ & $[\Vsim{C/n32/position_rmselo},\ \Vsim{C/n32/position_rmsehi}]$\\
-\addlinespace[2pt]
-64 & Time (s) & $\mathbf{\Vsim{C/n64/scale/seconds}}\,(\Vsim{C/n64/scale/secondsSE})$ & $\Vsim{C/n64/cine/seconds}\,\phantom{00}(\Vsim{C/n64/cine/secondsSE})$ & $\Vsim{C/n64/seconds}$ & $[\Vsim{C/n64/secondslo},\ \Vsim{C/n64/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n64/scale/rrmse}}\,(\Vsim{C/n64/scale/rrmseSE})$ & $\Vsim{C/n64/cine/rrmse}\,\phantom{0}(\Vsim{C/n64/cine/rrmseSE})$ & $\Vsim{C/n64/rrmse}$ & $[\Vsim{C/n64/rrmselo},\ \Vsim{C/n64/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n64/scale/position_rmse}}\,(\Vsim{C/n64/scale/position_rmseSE})$ & $\Vsim{C/n64/cine/position_rmse}\,\phantom{0}(\Vsim{C/n64/cine/position_rmseSE})$ & $\Vsim{C/n64/position_rmse}$ & $[\Vsim{C/n64/position_rmselo},\ \Vsim{C/n64/position_rmsehi}]$\\
-\addlinespace[2pt]
-128 & Time (s) & $\mathbf{\Vsim{C/n128/scale/seconds}}\,(\Vsim{C/n128/scale/secondsSE})$ & $\Vsim{C/n128/cine/seconds}\,\phantom{00}(\Vsim{C/n128/cine/secondsSE})$ & $\Vsim{C/n128/seconds}$ & $[\Vsim{C/n128/secondslo},\ \Vsim{C/n128/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n128/scale/rrmse}}\,(\Vsim{C/n128/scale/rrmseSE})$ & $\Vsim{C/n128/cine/rrmse}\,(\Vsim{C/n128/cine/rrmseSE})$ & $\Vsim{C/n128/rrmse}$ & $[\Vsim{C/n128/rrmselo},\ \Vsim{C/n128/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n128/scale/position_rmse}}\,(\Vsim{C/n128/scale/position_rmseSE})$ & $\Vsim{C/n128/cine/position_rmse}\,\phantom{0}(\Vsim{C/n128/cine/position_rmseSE})$ & $\Vsim{C/n128/position_rmse}$ & $[\Vsim{C/n128/position_rmselo},\ \Vsim{C/n128/position_rmsehi}]$\\
-\addlinespace[2pt]
-256 & Time (s) & $\mathbf{\Vsim{C/n256/scale/seconds}}\,(\Vsim{C/n256/scale/secondsSE})$ & $\Vsim{C/n256/cine/seconds}\,\phantom{00}(\Vsim{C/n256/cine/secondsSE})$ & $\Vsim{C/n256/seconds}$ & $[\Vsim{C/n256/secondslo},\ \Vsim{C/n256/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n256/scale/rrmse}}\,(\Vsim{C/n256/scale/rrmseSE})$ & $\Vsim{C/n256/cine/rrmse}\,(\Vsim{C/n256/cine/rrmseSE})$ & $\Vsim{C/n256/rrmse}$ & $[\Vsim{C/n256/rrmselo},\ \Vsim{C/n256/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n256/scale/position_rmse}}\,(\Vsim{C/n256/scale/position_rmseSE})$ & $\Vsim{C/n256/cine/position_rmse}\,\phantom{00}(\Vsim{C/n256/cine/position_rmseSE})$ & $\Vsim{C/n256/position_rmse}$ & $[\Vsim{C/n256/position_rmselo},\ \Vsim{C/n256/position_rmsehi}]$\\
-\addlinespace[2pt]
-512 & Time (s) & $\mathbf{\Vsim{C/n512/scale/seconds}}\,(\Vsim{C/n512/scale/secondsSE})$ & $\Vsim{C/n512/cine/seconds}\,\phantom{00}(\Vsim{C/n512/cine/secondsSE})$ & $\Vsim{C/n512/seconds}$ & $[\Vsim{C/n512/secondslo},\ \Vsim{C/n512/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n512/scale/rrmse}}\,(\Vsim{C/n512/scale/rrmseSE})$ & $\Vsim{C/n512/cine/rrmse}\,(\Vsim{C/n512/cine/rrmseSE})$ & $\Vsim{C/n512/rrmse}$ & $[\Vsim{C/n512/rrmselo},\ \Vsim{C/n512/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n512/scale/position_rmse}}\,(\Vsim{C/n512/scale/position_rmseSE})$ & $\Vsim{C/n512/cine/position_rmse}\,\phantom{00}(\Vsim{C/n512/cine/position_rmseSE})$ & $\Vsim{C/n512/position_rmse}$ & $[\Vsim{C/n512/position_rmselo},\ \Vsim{C/n512/position_rmsehi}]$\\
-\addlinespace[2pt]
-1{,}024 & Time (s) & $\mathbf{\Vsim{C/n1024/scale/seconds}}\,(\Vsim{C/n1024/scale/secondsSE})$ & $\Vsim{C/n1024/cine/seconds}\,\phantom{0}(\Vsim{C/n1024/cine/secondsSE})$ & $\Vsim{C/n1024/seconds}$ & $[\Vsim{C/n1024/secondslo},\ \Vsim{C/n1024/secondshi}]$\\
- & Pooled rRMSE & $\mathbf{\Vsim{C/n1024/scale/rrmse}}\,(\Vsim{C/n1024/scale/rrmseSE})$ & $\Vsim{C/n1024/cine/rrmse}\,(\Vsim{C/n1024/cine/rrmseSE})$ & $\Vsim{C/n1024/rrmse}$ & $[\Vsim{C/n1024/rrmselo},\ \Vsim{C/n1024/rrmsehi}]$\\
- & Position RMSE & $\mathbf{\Vsim{C/n1024/scale/position_rmse}}\,(\Vsim{C/n1024/scale/position_rmseSE})$ & $\Vsim{C/n1024/cine/position_rmse}\,\phantom{00}(\Vsim{C/n1024/cine/position_rmseSE})$ & $\Vsim{C/n1024/position_rmse}$ & $[\Vsim{C/n1024/position_rmselo},\ \Vsim{C/n1024/position_rmsehi}]$\\
+32 & $\mathbf{0.196}\,\phantom{00}(1.9)$ & $0.744\,\phantom{0}(20.5)$ & $0.335\,\phantom{00}(5.6)$ & $\mathbf{0.354}\,\phantom{0}(5.6)$ & $0.680\,(13.3)$ & $0.492\,\phantom{0}(8.6)$\\
+64 & $\mathbf{0.192}\,\phantom{00}(1.0)$ & $1.235\,\phantom{0}(54.4)$ & $0.395\,\phantom{0}(11.3)$ & $\mathbf{0.359}\,\phantom{0}(5.0)$ & $0.739\,(15.9)$ & $0.522\,(11.0)$\\
+128 & $\mathbf{0.190}\,\phantom{00}(0.8)$ & $1.828\,(103.9)$ & $0.463\,\phantom{0}(13.5)$ & $\mathbf{0.354}\,\phantom{0}(3.6)$ & $0.762\,(11.1)$ & $0.557\,\phantom{0}(7.4)$\\
+256 & $\mathbf{0.191}\,\phantom{00}(0.6)$ & $2.862\,(253.3)$ & $0.886\,(118.6)$ & $\mathbf{0.354}\,\phantom{0}(2.5)$ & $0.770\,\phantom{0}(7.6)$ & $0.629\,\phantom{0}(9.2)$\\
+512 & $\mathbf{0.193}\,\phantom{00}(0.5)$ & $5.031\,(482.5)$ & $2.519\,(249.7)$ & $\mathbf{0.350}\,\phantom{0}(1.8)$ & $0.764\,\phantom{0}(4.7)$ & $0.721\,\phantom{0}(5.5)$\\
+1{,}024 & $\mathbf{0.195}\,\phantom{00}(0.4)$ & $11.065\,(1.0\times10^{3})$ & $6.911\,(628.5)$ & $\mathbf{0.349}\,\phantom{0}(1.0)$ & $0.766\,\phantom{0}(3.3)$ & $0.750\,\phantom{0}(2.9)$\\
 \bottomrule
 \end{tabular*}
 \end{table}

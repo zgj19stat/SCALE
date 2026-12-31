@@ -8,7 +8,7 @@ from numba import njit
 from scipy.special import logsumexp, roots_hermitenorm
 
 from scale.sampling import UniformEdges
-from scale.sampling import complete_batch, draw_component, logadd, log_edge_esp
+from scale.sampling import complete_batch, logadd, log_edge_esp
 from scale.sampling import axis_log_mass
 
 
@@ -89,7 +89,8 @@ def grid_log_weight(z, chi, edges, h, x, log_xi):
 
 
 class ProductProposal:
-    """Mixture of product laws, with an optional one-vertex seed completion."""
+    """The proposal with product form, mixed with the uniform distribution. With h = m - 1 it draws a seed of m - 1 vertices
+    and adds one uniform vertex (seed completion)."""
 
     def __init__(self, alpha, z, m, rng, *, epsilon=.2, h=None, count=144, grid=None):
         self.n, rank = z.shape
@@ -97,7 +98,7 @@ class ProductProposal:
         if not 2 <= self.h <= m <= self.n or not 0 <= epsilon <= 1:
             raise ValueError("Invalid order, seed size or uniform weight")
         if self.h not in (m - 1, m):
-            raise ValueError("Expected whole candidates or one-vertex completion")
+            raise ValueError("Expected h = m or h = m - 1")
         self.epsilon = epsilon
         self.risk_size = comb(self.n, m)
         c_m = interaction_scale(self.m, rank)
@@ -142,7 +143,7 @@ class ProductProposal:
 
 
 class CINEProposal:
-    """Enumerated CINE seed design with degree effects in the seed score."""
+    """The design of CINE: seeds of m - 1 vertices from the enumerated distribution of their scores, with degree parameters."""
 
     def __init__(self, alpha, z, m):
         from scale.domain import candidate_chunks, choose_table
@@ -260,7 +261,7 @@ def inclusion_probability(q_m, B_m_raw, h_m=1.):
 
 
 class Thinning:
-    """Use a separate preliminary batch to fix the design before the main draw."""
+    """Acceptance probabilities of the thinned design, fixed by a separate preliminary sample."""
 
     def __init__(self, proposal, score_difference, budget, rng, count=20_000):
         self.score_difference = score_difference
@@ -277,7 +278,7 @@ class Thinning:
 
 
 def distinct_with_positives(positives, draws):
-    """Sort and merge candidates while giving every observed edge priority."""
+    """Distinct hyperedges among the present ones and the draws, with their responses."""
     combined = np.concatenate((positives, draws))
     if not len(combined):
         return combined, np.empty(0, dtype=np.bool_)

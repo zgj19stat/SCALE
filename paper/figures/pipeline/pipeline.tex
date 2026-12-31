@@ -1,4 +1,4 @@
-% Pipeline figure of the main text (label fig:pipeline): two routes to the odds of all possible hyperedges of order m, and one sampled order of SCALE.
+% Pipeline figure of the main text (label fig:pipeline): two routes to the sum over all possible hyperedges of order m, one evaluation of the fit, and difference sampling.
 % Compile with XeLaTeX (text in DejaVu Sans, mathematics in Computer Modern); the main text includes the resulting pipeline.pdf.
 \documentclass[tikz,border=2pt]{standalone}
 \usepackage{amsmath,amssymb}
@@ -68,49 +68,51 @@
   \foreach \i in {1,...,4} \draw[cOchre,line width=.7pt] (hb)--(hm\i);
   \foreach \i in {1,...,4} \node[mem=2mm] at (hm\i) {};
   \node[zeta=2.6mm] at (hb) {};}
-% the possible hyperedge {2,5,7,9} of 10 vertices, used in every SCALE picture
+% the possible hyperedge {2,5,7,9} of 10 vertices, used in the table of suffix masses
 \newcommand{\isin}[1]{\pgfmathtruncatemacro\inn{(#1==2)||(#1==5)||(#1==7)||(#1==9)}}
 \DeclareMathSizes{7}{7}{6.3}{5.5}
 \DeclareMathSizes{8}{8}{6.8}{6}
 \DeclareMathSizes{9}{9}{7.2}{6}
 \DeclareMathSizes{10}{10}{7.5}{6}
+% \logplot{x}{y}: axes for the odds u in [0,1] with the curve log(1+u); (x,y) is the origin
+\newcommand{\logplot}[3]{%
+  \draw[cLine,line width=.5pt] (#1,{#2+0.86})--(#1,#2)--({#1+1.75},#2);
+  \draw[#3,line width=1.5pt] plot[domain=0:1,samples=40] ({#1+1.6*\x},{#2+0.8*ln(1+\x)});}
 \begin{document}
 \begin{tikzpicture}
 % ================= rows =================
 \fill[cRedBg,rounded corners=6pt] (0,4.9) rectangle (16.4,6.85);
 \fill[cTealBg,rounded corners=6pt] (0,2.4) rectangle (16.4,4.35);
-\begin{scope}\clip (0.45,2.3) rectangle (16.5,4.45);\draw[cTeal,dashed,line width=.6pt,rounded corners=6pt] (0,2.4) rectangle (16.4,4.35);\end{scope}
 \foreach \yb/\yt/\c/\t in {4.9/6.85/cRed/Enumerate,2.4/4.35/cTeal/SCALE}{
   \fill[\c,rounded corners=6pt] (0,\yb) rectangle (0.55,\yt);
   \fill[\c] (0.3,\yb) rectangle (0.55,\yt);
   \node[rotate=90,font=\bfseries\footnotesize,text=white] at (0.275,{(\yb+\yt)/2}) {\t};}
 % column heads
-\foreach \x/\t in {2.55/{One possible hyperedge},6.6/{All possible hyperedges},10.65/{One draw},14.4/{Work at $n=10^5$}}
+\foreach \x/\t in {2.55/{Logarithm},6.6/{One possible hyperedge},10.65/{All possible hyperedges},14.4/{Work at $n=10^5$}}
   \node[ttl,anchor=base] at (\x,7.05) {\t};
 \foreach \x in {4.55,8.65,12.7}{
   \fill[cNavy!40] (\x-0.08,6.13)--(\x+0.08,5.98)--(\x-0.08,5.83)--cycle;
   \fill[cNavy!40] (\x-0.08,3.63)--(\x+0.08,3.48)--(\x-0.08,3.33)--cycle;}
 % ================= enumerate =================
-\clique{2.55}{6.1}{0.5}{4}
-\haystack{6.6}{6.07}{0.58}
-\foreach \k in {4,3,2,1,0}{\pgfmathtruncatemacro\pc{100-18*\k}
-  \fill[white!\pc!cRedBg,draw=cLine!\pc!cRedBg,line width=.3pt,rounded corners=1.5pt] (9.45+0.3*\k,6.58-0.15*\k) rectangle ++(1.15,-0.22);
-  \foreach \j in {0,1,2,3}{\fill[cBlue!\pc!cRedBg] (9.575+0.3*\k+0.19*\j,6.43-0.15*\k) circle (0.045);}}
-\node[font=\scriptsize,text=cGray] at (12.08,5.93) {$\cdots$};
-\draw[->,cRed,line width=.7pt] (9.45,5.6) to[bend right=12] (11.8,5.6);
+\logplot{1.7}{5.55}{cRed}
+\node[font=\scriptsize,text=cRed,anchor=base west] at (1.78,6.42) {$\log(1+u)$};
+\node[font=\scriptsize,text=cGray,anchor=north west,inner sep=0pt] at (3.5,5.62) {$u$};
+\clique{6.6}{6.1}{0.5}{4}
+\haystack{10.65}{6.07}{0.58}
 % ================= scale =================
-\hubstar{2.55}{3.55}{0.5}{0.1}{0.05}{0.62}
+% partial sums with one, two and three terms
+\logplot{1.7}{3.0}{cTeal}
+\draw[cOchre,line width=.8pt] plot[domain=0:1,samples=30] ({1.7+1.6*\x},{3.0+0.8*\x});
+\draw[cOchre,line width=.8pt] plot[domain=0:1,samples=30] ({1.7+1.6*\x},{3.0+0.8*(\x-\x*\x/2+\x*\x*\x/3)});
+\node[font=\scriptsize,text=cOchre!80!black,anchor=base west,inner sep=0pt] at (3.37,3.74) {$1$ term};
+\node[font=\scriptsize,text=cOchre!80!black,anchor=base west,inner sep=0pt] at (3.37,3.54) {$3$ terms};
+\node[font=\scriptsize,text=cGray,anchor=north west,inner sep=0pt] at (3.5,3.07) {$u$};
+\hubstar{6.6}{3.55}{0.5}{0.1}{0.05}{0.62}
 % table of suffix masses with the path of the possible hyperedge {2,5,7,9}
-\foreach \i/\j in {2/4,5/3,7/2,9/1}{\draw[cOchre!60,dashed,line width=.4pt] ({5.1+(\i-0.5)*0.3},3.98)--({5.1+(\i-0.5)*0.3},{3.78+(\j-4.5)*0.22});}
+\foreach \i/\j in {2/4,5/3,7/2,9/1}{\draw[cOchre!60,dashed,line width=.4pt] ({9.15+(\i-0.5)*0.3},3.98)--({9.15+(\i-0.5)*0.3},{3.78+(\j-4.5)*0.22});}
 \foreach \i in {1,...,10}{\isin{\i}
-  \ifnum\inn=1 \node[mem=1.9mm] at ({5.1+(\i-0.5)*0.3},4.08) {}; \else \node[vtx=1.3mm,opacity=.55] at ({5.1+(\i-0.5)*0.3},4.08) {}; \fi}
-\lattice{5.1}{3.78}{0.3}{0.22}
-% one draw: jumps along the vertices to the members
-\foreach \i in {1,...,10}{\isin{\i}
-  \ifnum\inn=1 \node[mem=2.2mm] at ({9.2+(\i-0.5)*0.3},3.35) {}; \else \node[vtx=1.5mm,opacity=.55] at ({9.2+(\i-0.5)*0.3},3.35) {}; \fi}
-\foreach \a/\b in {0/2,2/5,5/7,7/9}{\draw[-{Stealth[length=1.4mm,width=1.2mm]},cTeal,line width=.7pt] ({9.2+(\a-0.5)*0.3+0.07+(\a==0)*0.08},3.49) to[bend left=60] ({9.2+(\b-0.5)*0.3-0.06},3.49);}
-\foreach \i in {2,5,7,9}
-  \node[font=\bfseries\scriptsize,text=cNavy] at ({9.2+(\i-0.5)*0.3},2.97) {\i};
+  \ifnum\inn=1 \node[mem=1.9mm] at ({9.15+(\i-0.5)*0.3},4.08) {}; \else \node[vtx=1.3mm,opacity=.55] at ({9.15+(\i-0.5)*0.3},4.08) {}; \fi}
+\lattice{9.15}{3.78}{0.3}{0.22}
 % ================= work on a log scale =================
 \foreach \y/\len/\c in {6.0/2.76/cRed,3.5/0.61/cTeal}{
   \fill[white,rounded corners=1.5pt] (13.0,\y-0.14) rectangle ++(2.8,0.28);
@@ -120,36 +122,47 @@
 \node[font=\scriptsize,text=cTeal,anchor=base west] at (13.0,3.8) {$6\times10^{8}$ multiplications};
 \foreach \t/\l in {0/{$1$},1.4/{$10^{20}$},2.8/{$10^{40}$}} \node[font=\scriptsize,text=cGray,anchor=base] at (13.0+\t,3.02) {\l};
 % ================= captions =================
-\foreach \x/\y/\t in {2.55/5.03/{pair links tie all members},6.6/5.03/{add the odds one by one},10.65/5.03/{search a cumulative list},14.4/5.03/{orders 2 to 9, log scale},
-                      2.55/2.53/{members tied only to $\zeta$},6.6/2.53/{one table per $\zeta_k$},10.65/2.53/{jump from member to member},14.4/2.53/{suffix tables, orders 3 to 9}}
+\foreach \x/\y/\t in {2.55/5.03/{does not split},6.6/5.03/{pair links tie all members},10.65/5.03/{add the terms one by one},14.4/5.03/{orders 2 to 9, log scale},
+                      2.55/2.53/{a few powers of the odds},6.6/2.53/{members tied only to $\zeta$},10.65/2.53/{one table per node $\zeta_k$},14.4/2.53/{one pass, orders 2 to 9}}
   \node[cpt,anchor=base] at (\x,\y) {\t};
 % ================= the identity between the rows =================
-\draw[cNavy,line width=.5pt,double distance=1.3pt] (2.55,4.93)--(2.55,4.32);
-\node[fill=cNavy,rounded corners=3pt,font=\bfseries\scriptsize,text=white,inner sep=2.5pt] at (2.55,4.625) {equal after averaging over $\zeta$};
-% ================= one sampled order =================
-\begin{scope}
-  \fill[cStrip,rounded corners=7pt] (0,0) rectangle (16.4,2.0);
-  \node[font=\bfseries\scriptsize,text=cNavy,anchor=north west] at (0.2,1.92) {At each sampled order $m>2$};
-  \draw[card] (0.9,0.9) rectangle (2.3,1.5);
-  \foreach \x/\y in {1.2/1.35,1.45/1.1,1.7/1.3,1.95/1.03,2.1/1.37,1.3/1.0} \node[vtx=1.1mm] at (\x,\y) {};
-  \draw[cTeal,dashed,rounded corners=3pt,line width=.6pt,fill=cTealBg] (4.05,0.88) rectangle (5.75,1.52);
-  \foreach \i in {1,...,10}{\isin{\i}
-    \ifnum\inn=1 \node[mem=1.5mm] at ({4.15+(\i-0.5)*0.15},1.1) {}; \else \node[vtx=1mm,opacity=.55] at ({4.15+(\i-0.5)*0.15},1.1) {}; \fi}
-  \foreach \a/\b in {0/2,2/5,5/7,7/9}{\draw[cTeal,line width=.5pt] ({4.15+(\a-0.5)*0.15+0.03+(\a==0)*0.05},1.18) to[bend left=60] ({4.15+(\b-0.5)*0.15-0.03},1.18);}
-  \draw[cTeal,dashed,line width=.6pt] (4.9,1.52)--(4.9,2.4);
-  \foreach \y/\k in {1.37/1,1.03/0} {
-    \draw[rounded corners=2pt,fill=white,draw=cLine] (7.75,\y-0.12) rectangle (8.45,\y+0.12);
-    \foreach \j in {0,1,2,3} \node[vtx=0.9mm] at (7.86+0.16*\j,\y) {};
-    \ifnum\k=1 \node[font=\scriptsize,text=cTeal] at (8.65,\y) {✓}; \else \node[font=\scriptsize,text=cRed] at (8.65,\y) {✗}; \fi}
-  \node[rounded corners=2pt,fill=cOchre!18,inner sep=2.5pt,font=\footnotesize] at (11.5,1.2) {$-\log\pi_e$};
-  \node[rounded corners=3pt,fill=cNavy,text=white,inner sep=3pt,font=\footnotesize] at (14.8,1.2) {$\ell(\theta)$};
-  \foreach \x/\t/\c in {1.6/{pilots from orders $<m$}/cGray,4.9/{draw from the proposal}/cTeal,8.2/{thin if needed}/cGray,11.5/{exact offsets}/cGray,14.8/{joint fit of all orders}/cGray}
-    \node[cpt,anchor=base,text=\c] at (\x,0.5) {\t};
-  \foreach \a/\b in {2.4/3.95,5.85/7.55,8.9/10.85,12.15/14.3} \draw[flow=cNavy!70] (\a,1.2)--(\b,1.2);
-  \node[font=\scriptsize,text=cGray] at (13.22,1.45) {after order $M$};
-  \draw[cNavy!70,line width=.7pt,rounded corners=4pt] (11.5,0.4)--(11.5,0.17)--(8.95,0.17);
-  \draw[->,cNavy!70,line width=.7pt,rounded corners=4pt] (7.45,0.17)--(1.6,0.17)--(1.6,0.4);
-  \node[font=\scriptsize,text=cGray,fill=cStrip,inner sep=1pt] at (8.2,0.17) {next order};
+\draw[cNavy,line width=.5pt,double distance=1.3pt] (6.6,4.93)--(6.6,4.32);
+\node[fill=cNavy,rounded corners=3pt,font=\bfseries\scriptsize,text=white,inner sep=2.5pt] at (6.6,4.625) {equal after averaging over $\zeta$};
+% ================= one evaluation of the fit =================
+\fill[cStrip,rounded corners=7pt] (0,0) rectangle (8.75,2.0);
+\node[font=\bfseries\scriptsize,text=cNavy,anchor=north west] at (0.2,1.92) {One evaluation of the fit};
+\draw[card] (0.6,0.8) rectangle (1.9,1.5);
+\foreach \x/\y in {0.85/1.33,1.05/1.03,1.3/1.27,1.5/0.95,1.68/1.36,0.92/0.93} \node[vtx=1.1mm] at (\x,\y) {};
+\draw[card] (2.95,0.8) rectangle (4.25,1.5);
+\foreach \i in {-3,...,3}{\foreach \j in {-1,...,1}{\pgfmathsetmacro\rr{0.075*exp(-0.16*(\i*\i+2*\j*\j))}\fill[cNavy] ({3.6+0.17*\i},{1.15+0.2*\j}) circle (\rr);}}
+\foreach \k in {2,1,0}{\pgfmathtruncatemacro\pc{100-25*\k}
+  \fill[white!\pc!cStrip,draw=cTeal!\pc!cStrip,line width=.4pt,rounded corners=1.5pt] (5.12+0.1*\k,0.8+0.08*\k) rectangle ++(1.0,0.56);}
+\begin{scope}[shift={(5.22,1.27)}]
+  \foreach \a in {0,...,3}{\foreach \b in {0,...,4}{\draw[cTeal!55,line width=.25pt] (0.1*\b+0.1*\a,-0.1*\a)--++(0.1,0); \draw[cTeal!55,line width=.25pt] (0.1*\b+0.1*\a,-0.1*\a)--++(0.1,-0.1);}}
+  \draw[cOchre,line width=.9pt,line join=round] (0,0)--++(0.1,-0.1)--++(0.2,0)--++(0.1,-0.1)--++(0.1,-0.1)--++(0.1,0)--++(0.1,-0.1)--++(0.1,0);
 \end{scope}
+\node[rounded corners=3pt,fill=cNavy,text=white,inner sep=3pt,font=\footnotesize] at (7.75,1.15) {$\widehat\ell,\ \nabla\widehat\ell$};
+\foreach \x/\t in {1.25/{parameters $\theta$},3.6/{nodes $\zeta_k$},5.72/{sums $W_{m,l}$},7.75/{value, gradient}}
+  \node[cpt,anchor=base] at (\x,0.46) {\t};
+\foreach \a/\b in {2.0/2.85,4.35/5.02,6.42/7.1} \draw[flow=cNavy!70] (\a,1.15)--(\b,1.15);
+\draw[cNavy!70,line width=.7pt,rounded corners=4pt] (7.75,0.36)--(7.75,0.17)--(5.35,0.17);
+\draw[->,cNavy!70,line width=.7pt,rounded corners=4pt] (3.65,0.17)--(1.25,0.17)--(1.25,0.36);
+\node[font=\scriptsize,text=cGray,fill=cStrip,inner sep=1pt] at (4.5,0.17) {next iteration};
+% ================= difference sampling =================
+\fill[cStrip,rounded corners=7pt] (9.05,0) rectangle (16.4,2.0);
+\node[font=\bfseries\scriptsize,text=cNavy,anchor=north west] at (9.25,1.92) {No product form: difference sampling};
+\pgfmathdeclarefunction{wk}{1}{\pgfmathparse{0.95*exp(-0.9*(#1))+0.1}}
+\pgfmathdeclarefunction{tg}{1}{\pgfmathparse{(0.95*exp(-0.9*(#1))+0.1)*(1+0.2*sin(200*(#1)+20))}}
+\fill[cTeal!28] (9.3,0.3) -- plot[domain=0:3.2,samples=60] ({9.3+\x},{0.3+wk(\x)}) -- (12.5,0.3) -- cycle;
+\draw[cTeal,line width=1pt] plot[domain=0:3.2,samples=60] ({9.3+\x},{0.3+wk(\x)});
+\draw[cOchre,line width=1.2pt] plot[domain=0:3.2,samples=80] ({9.3+\x},{0.3+tg(\x)});
+\foreach \t in {0.12,0.3,0.42,1.02,1.18,1.36,2.05,2.3}{\pgfmathsetmacro\ya{0.3+wk(\t)}\pgfmathsetmacro\yb{0.3+tg(\t)}
+  \draw[cRed,line width=1.1pt] ({9.3+\t},\ya)--({9.3+\t},\yb);}
+\draw[cLine,line width=.5pt] (9.3,0.3)--(12.55,0.3);
+\fill[cTeal!28,draw=cTeal,line width=.5pt] (12.75,1.19) rectangle ++(0.3,0.16);
+\draw[cOchre,line width=1.2pt] (12.75,0.87)--++(0.3,0);
+\foreach \x in {12.8,12.9,13.0} \draw[cRed,line width=1.1pt] (\x,0.4)--++(0,0.18);
+\foreach \y/\t in {1.21/{working model, summed},0.81/{target model},0.43/{difference, sampled}}
+  \node[font=\scriptsize,text=cGray,anchor=base west] at (13.1,\y) {\t};
 \end{tikzpicture}
 \end{document}

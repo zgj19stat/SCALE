@@ -1,134 +1,131 @@
-"""Regenerate every reported number, table and figure from results/.
+"""Rebuild the numbers, tables and Figure 3 of Section 4 and of the simulation supplement from results/.
 
-    python paper/build.py [--check MANUSCRIPT_DIR]
+    python paper/build.py [--check [MANUSCRIPT_DIR]]
 
-Runs the summarizers below, which write paper/values/<name>.tex, paper/tables/*.tex and paper/figures/timing-order.pdf,
-draws Figure 3 and merges the macro files into paper/values.tex, the file the manuscript inputs. Figures 1 and 2 are built
-by paper/figures/motivation/build.sh and paper/figures/pipeline/build.sh (they need xelatex), and
-paper/tables/settings.tex is written by hand.
+Writes paper/tables/*.tex, paper/values.tex (the macros that the manuscript inputs) and paper/figures/simulation.pdf.
+Figures 1 and 2 are built by paper/figures/motivation/build.sh and paper/figures/pipeline/build.sh, which need xelatex.
 
-With --check alone, verifies the generated tables and macros. With --check MANUSCRIPT_DIR, compares paper/values.tex, paper/tables/ and the figures with a copy of the manuscript sources
-(a directory holding JASA_preparing/values.tex, Tables/ and Figures/) and lists every difference.
+--check without a directory compares the rebuilt numbers and tables with paper/SHA256SUMS. --check MANUSCRIPT_DIR compares
+them and the figures with the sources of the manuscript, a directory with JASA_preparing/, Tables/ and Figures/, and lists
+every difference. Both also test the statements in paper/statements.py, numbers written out in the text.
 """
 import argparse
-from hashlib import sha256
 import re
 import subprocess
 import sys
+from hashlib import sha256
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
-SUMMARIZERS = ("implementation", "timing", "cine", "cine_refit", "degree_model", "full_likelihood", "joint", "targets", "appendix")
-FIGURES = ("simulation",)  # scripts that draw a figure and define no macros
-DEFINITION = re.compile(r"\\(?:expandafter\\def\\csname VSim@(?P<key>[^\\]+)\\endcsname|newcommand\{\\(?P<name>Scale\w+)\})\{(?P<value>.*)\}$")
+import cine
+import inference
+import other_models
+import recovery
+import robustness
+import settings
+import simulation
+import statements
+import timing
+
+HERE = Path(__file__).resolve().parent
+OWN_TABLES = ("budgets", "cine", "coverage", "degree-model", "full-likelihood", "joint-recovery", "other-models",
+              "robustness", "settings", "targets", "timing", "variants")
+OWN_FIGURES = ("motivation", "pipeline", "simulation")
+SECTION_5 = ("coauthorship", "citations")  # figures of the data analysis, compared by paper/section5.py
+DATA_MACRO, DATA_TABLE = "S5/", "cscn-"     # prefixes of its macros and tables
+DEFINITION = re.compile(r"\\(?:expandafter\\def\\csname VSim@(?P<key>[^\\]+)\\endcsname|newcommand\{\\(?P<name>Scale\w+)\})"
+                        r"\{(?P<value>.*)\}$")
+
+
+def define(key, value):
+    if key.startswith("Scale"):
+        return f"\\newcommand{{\\{key}}}{{{value}}}"
+    return f"\\expandafter\\def\\csname VSim@{key}\\endcsname{{{value}}}"
+
+
+def build():
+    """Run every summarizer and write the macros, each of which has one source."""
+    introduction, simulations = recovery.main()
+    parts = [(None, settings.main()), ("Section 1", introduction), ("Section 4", simulations)]
+    for module in (other_models, robustness, timing, inference, cine):
+        new = module.main()
+        if set(new) & set(simulations):
+            raise ValueError(f"{module.__name__} repeats a macro")
+        simulations |= new
+    lines = ["\\providecommand{\\Vsim}[1]{\\csname VSim@#1\\endcsname}"]
+    for title, values in parts:
+        lines += ([f"% {title}"] if title else []) + [define(k, v) for k, v in values.items()]
+    (HERE / "values.tex").write_text("\n".join(lines) + "\n")
+    simulation.main(HERE / "figures" / "simulation.pdf")
+    return sum(len(values) for _, values in parts)
 
 
 def macros(path):
     found = {}
     for line in Path(path).read_text().splitlines():
-        match = DEFINITION.match(line.strip())
-        if match:
+        if match := DEFINITION.match(line.strip()):
             found[match["key"] or match["name"]] = match["value"]
     return found
 
 
-def merge():
-    lines = [r"\providecommand{\Vsim}[1]{\csname VSim@#1\endcsname}"]
-    seen = set()
-    for name in SUMMARIZERS:
-        for line in (ROOT / "values" / f"{name}.tex").read_text().splitlines():
-            match = DEFINITION.match(line.strip())
-            if not match:
-                continue
-            key = match["key"] or match["name"]
-            if key in seen:
-                sys.exit(f"macro {key} is defined twice")
-            seen.add(key)
-            lines.append(line.strip())
-    (ROOT / "values.tex").write_text("\n".join(lines) + "\n")
-    return len(seen)
-
-
-def embedded_tables(supplement):
-    """Match the label and complete float, including the continuation of Table D.3."""
-    problems = []
-    pattern = re.compile(r"\\begin\{table\}.*?\\end\{table\}", re.S)
-    actual = pattern.findall(supplement)
-    for name in ("timing", "local", "authors", "loss", "recovery"):
-        template = (ROOT / "tables" / f"cscn-{name}.tex").read_text()
-        expected = pattern.findall(template)
-        if len(expected) != (2 if name == "authors" else 1):
-            raise ValueError(f"unexpected number of floats for {name}")
-        label = re.search(r"\\label\{[^}]+\}", expected[0])[0]
-        starts = [i for i, block in enumerate(actual) if label in block]
-        if len(starts) != 1:
-            problems.append(f"expected one embedded {label}")
-            continue
-        first = starts[0]
-        blocks = actual[first:first + len(expected)]
-        if [t.split() for t in blocks] != [t.split() for t in expected]:
-            problems.append(f"embedded table {name} differs")
-    return problems
-
-
 def same_figure(left, right):
-    if not right.exists():
-        return False
+    """Equal files, or equal pixels at 180 dpi since times and object numbers of a PDF need not match."""
     if left.read_bytes() == right.read_bytes():
         return True
-    # PDF timestamps and object numbers need not match.
-    def pixels(path):
-        return subprocess.run(["pdftoppm", "-r", "180", str(path)],
-                              check=True, stdout=subprocess.PIPE).stdout
-    a, b = pixels(left), pixels(right)
+    a, b = (subprocess.run(["pdftoppm", "-r", "180", str(p)], check=True, stdout=subprocess.PIPE).stdout
+            for p in (left, right))
     return bool(a) and a == b
 
 
-def check(manuscript):
-    manuscript = Path(manuscript)
-    article = "".join((manuscript / "JASA_preparing" / name).read_text()
-                      for name in ("main.tex", "supplement.tex"))
-    sources = article + "".join(p.read_text() for p in sorted((manuscript / "Tables").glob("*.tex")))
-    used = set(re.findall(r"\\Vsim\{([^}]*)\}", sources)) | set(re.findall(r"\\(Scale[A-Za-z]+)", sources))
-    ours, theirs = macros(ROOT / "values.tex"), macros(manuscript / "JASA_preparing" / "values.tex")
-    problems = [f"missing macro {k}" for k in sorted(used - set(ours))]
+def compare(manuscript):
+    """Differences from the manuscript outside Section 5."""
+    folder = Path(manuscript)
+    article = "".join((folder / "JASA_preparing" / f"{name}.tex").read_text() for name in ("main", "supplement"))
+    inputs = {name for name in re.findall(r"\\input\{\.\./Tables/([^}]*)\}", article) if not name.startswith(DATA_TABLE)}
+    sources = article + "".join((folder / "Tables" / f"{name}.tex").read_text() for name in sorted(inputs))
+    used = set(re.findall(r"\\Vsim\{([^}]*)\}", sources)) | set(re.findall(r"\\(Scale[A-Z][A-Za-z]*)", sources))
+    used = {key for key in used if not key.startswith(DATA_MACRO)}
+    ours, theirs = macros(HERE / "values.tex"), macros(folder / "JASA_preparing" / "values.tex")
+    problems = [f"macro {k} has no source here" for k in sorted(used - set(ours))]
     problems += [f"macro {k}: {ours[k]} here, {theirs.get(k)} in the manuscript"
                  for k in sorted(used & set(ours)) if ours[k] != theirs.get(k)]
-    for table in sorted((manuscript / "Tables").glob("*.tex")):
-        mine = ROOT / "tables" / table.name
-        if not mine.exists() or mine.read_text().split() != table.read_text().split():
-            problems.append(f"table {table.name} differs")
-    problems += embedded_tables((manuscript / "JASA_preparing" / "supplement.tex").read_text())
-    print("Checked Tables D.1 through D.5 (six floats)")
-    for figure in sorted(manuscript / "Figures" / f"{Path(name).stem}.pdf"
-                         for name in set(re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]*)\}", article))):
-        mine = ROOT / "figures" / figure.name
-        if not mine.exists():
-            problems.append(f"figure {figure.name} missing")
-        elif not same_figure(mine, figure):
-            problems.append(f"figure {figure.name} differs at 180 dpi")
-    print(f"{len(used)} macros used by the manuscript, {len(ours)} generated")
-    print("\n".join(problems) if problems else "everything matches")
+    problems += [f"macro {k} is not used" for k in sorted(set(ours) - used)]
+    problems += [f"table {name} is not input by the manuscript" for name in sorted(set(OWN_TABLES) - inputs)]
+    problems += [f"table {name} has no source here" for name in sorted(inputs - set(OWN_TABLES))]
+    for name in sorted(inputs & set(OWN_TABLES)):
+        if (HERE / "tables" / f"{name}.tex").read_text() != (folder / "Tables" / f"{name}.tex").read_text():
+            problems.append(f"table {name} differs")
+    graphics = {Path(x).stem for x in re.findall(r"\\includegraphics(?:\[[^]]*\])?\{([^}]*)\}", article)}
+    for name in sorted(graphics - set(SECTION_5)):
+        if name not in OWN_FIGURES:
+            problems.append(f"figure {name} has no source here")
+        elif not same_figure(HERE / "figures" / f"{name}.pdf", folder / "Figures" / f"{name}.pdf"):
+            problems.append(f"figure {name} differs at 180 dpi")
+    problems += statements.missing(article)
+    simulated = {key: value for key, value in theirs.items() if not key.startswith(DATA_MACRO)}
+    print(f"{len(used)} macros, {len(inputs)} tables, {len(graphics - set(SECTION_5))} figures and "
+          f"{len(statements.STATEMENTS)} statements outside Section 5; the macros of values.tex "
+          f"{'equal' if simulated == ours else 'differ from'} those of the manuscript")
+    return problems
 
 
-    if problems:
-        raise SystemExit(1)
+def changed():
+    """Files that differ from the packaged ones."""
+    problems = []
+    for line in (HERE / "SHA256SUMS").read_text().splitlines():
+        digest, name = line.split(maxsplit=1)
+        if sha256((HERE / name).read_bytes()).hexdigest() != digest:
+            problems.append(f"changed paper file {name}")
+    return problems
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--check", nargs="?", const="materials", metavar="MANUSCRIPT_DIR")
-    parser.add_argument("--skip-summarizers", action="store_true")
+    parser.add_argument("--check", nargs="?", const="", metavar="MANUSCRIPT_DIR")
     args = parser.parse_args()
-    if not args.skip_summarizers:
-        for name in SUMMARIZERS + FIGURES + ("cscn_tables", "cscn_validation"):
-            subprocess.run([sys.executable, str(ROOT / f"{name}.py")], check=True)
-    print(f"paper/values.tex: {merge()} macros")
-    if args.check == "materials":
-        for line in (ROOT/"SHA256SUMS").read_text().splitlines():
-            digest, name = line.split(maxsplit=1)
-            if sha256((ROOT/name).read_bytes()).hexdigest() != digest:
-                raise SystemExit(f"changed paper file: {name}")
-        print("Generated tables and numerical macros match the packaged records")
-    elif args.check:
-        check(args.check)
+    print(f"paper/values.tex: {build()} macros")
+    found = statements.main()
+    if args.check is not None:
+        found += compare(args.check) if args.check else changed()
+        print("\n".join(found) if found else "everything matches")
+    if found:
+        sys.exit(1)

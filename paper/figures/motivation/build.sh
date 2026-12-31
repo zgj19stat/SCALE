@@ -2,7 +2,7 @@
 # Builds paper/figures/motivation.pdf (Figure 1) from results/full_likelihood/records.csv.gz.
 # Panel A: the counts are the binomial coefficients C(30045, m) (see cscn_counts.py); the glyphs are schematic.
 # Panel B: the largest configurations that finished within the limits, from results/timing/records.csv.gz
-#          (see paper/timing.py); they are typed into motivation.tex.
+#          (see paper/timing.py and paper/statements.py); they are typed into motivation.tex.
 # Needs python with numpy and matplotlib, and xelatex with the DejaVu Sans files shipped with matplotlib.
 set -e
 cd "$(dirname "$0")"

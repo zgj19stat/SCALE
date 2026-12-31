@@ -9,7 +9,7 @@ from scale.evaluate import evaluate
 from scale.generate import Graph
 from scale.likelihood import Estimate, INNER
 
-LABELS = ("cine", "scale")
+LABELS = ("cine", "orderwise")
 
 def toy(m,n=14,scale=1.3):
     rng=np.random.default_rng([4409,n,m])
@@ -80,7 +80,7 @@ class CensusTests(unittest.TestCase):
     def test_identical_methods_and_grid_cell_boundaries(self):
         m=4
         g,fits=toy(m)
-        x=fits['scale']
+        x=fits['orderwise']
         x.theta[:]=0
         x.theta[:,1]=sqrt(2*sqrt(12))/(2*m)
         x.beta[m]=0.

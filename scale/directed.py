@@ -1,12 +1,11 @@
-"""Polynomial recursion for disjoint tails and heads."""
-from math import comb, log
+"""Proposals for directed hyperedges with disjoint tails and heads, by the recursion of the undirected ones."""
+from math import comb
 
 import numpy as np
 from numba import njit
 from scipy.special import logsumexp
 
 from scale.design import grid_log_weight, interaction_scale, nodes
-from scale.likelihood import INNER, scores
 
 
 @njit(cache=True)

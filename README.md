@@ -4,11 +4,19 @@
 
 Guojun Zhu, Haofei Wang and Mingyang Ren
 
-SCALE fits occurrence models for hypergraphs, in which every set of vertices is a possible hyperedge, by sampling absent hyperedges in proportion to their working odds and correcting the likelihood with exact inclusion probabilities. This repository contains the method (`scale/`), the drivers of every simulation reported in the paper and its supplement (`experiments/`), the per-graph records of those runs (`results/`), and the scripts that turn the records into every number, table and figure of the simulation study (`paper/`). The [CSCN analysis](experiments/cscn_v2/README.md) includes the frozen registry, fitted positions and the comparisons in Section 5.
+An occurrence model for a hypergraph gives every set of vertices, a possible hyperedge, a probability of being present. Its log likelihood contains one term for each possible hyperedge, and hypergraphs with many vertices and high orders have far too many to list. SCALE (scalable all-order latent space estimation) computes the sum over all of them:
+
+1. A power series of log(1 + odds) turns the sum into sums of powers of the odds. The few possible hyperedges with large odds are listed and enter exactly.
+2. A Gaussian integral turns each power of the odds into an average of products with one factor per member. A lattice rule replaces the average by a weighted sum over a finite set of nodes.
+3. At each node, the sum of these products over all sets of m vertices is a coefficient of a polynomial with one linear factor per vertex. A recursion computes the coefficient in time linear in the number of vertices.
+
+SCALE maximizes the resulting likelihood over all orders jointly by L-BFGS-B, with no draws and no pilot fits. The method applies to models whose odds have a product form, among them the inner-product, squared-distance and directed inner-product models. For other models, such as hyperbolic, triadic and tensor models, SCALE sums an inner-product model fitted to the same hypergraph and estimates only the difference between the two models from draws. This step is called difference sampling.
+
+This repository contains the method (`scale/`), the driver of every simulation in the article and its supplement (`experiments/`), the records of the reported runs (`results/`), and the scripts that rebuild the numbers, tables and figures from the records (`paper/`).
 
 ## Installation
 
-Use Python 3.12. The requirements for the data analysis include the simulation dependencies. From the repository root on macOS or Linux, run
+Use Python 3.12. The requirements for the data analysis include those of the simulations. From the repository root on macOS or Linux, run
 
 ```sh
 python3.12 -m venv .venv
@@ -17,96 +25,145 @@ python -m pip install -r experiments/real_data/requirements.txt
 export PYTHONPATH="$PWD"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1
 python -m unittest discover tests
-python data/CSCN-V2/verify.py
 python verify.py
 python paper/build.py --check
 ```
 
-The first two figures also need XeLaTeX with TikZ and the DejaVu Sans files bundled with Matplotlib. Install Poppler for the optional PDF comparison against manuscript sources. Run each command from the repository root with the same environment. The checks read saved results without repeating long fits.
+The tests take one to two minutes and the other two commands a few seconds. They read saved records and repeat no long fits. Run every command from the repository root with the same environment. Figures 1 and 2 also need XeLaTeX with TikZ, and the comparison with the sources of the manuscript needs Poppler.
+
+## A first fit
+
+```python
+from scale.direct import fit
+from scale.generate import generate, rng_for
+from scale.likelihood import spectral
+
+n, orders, seed = 2_000, (2, 3, 4, 5), 1
+graph = generate(n, orders, seed)                     # graph.observed maps each order to an array of present hyperedges
+start = spectral(n, graph.observed[2], 2, rng_for(seed, 20))
+theta, beta, details = fit(graph.observed, n, start)  # degree parameters, then positions, in the columns of theta
+print(details["seconds"], details["converged"])
+```
+
+The first call compiles the numerical kernels, which takes about half a minute. `fit` takes the squared-distance model with `distance=True`. If the starting value has 2n rows, for the tail and head roles, and the orders are pairs of tail and head sizes, it fits the directed model. For the hyperbolic and triadic models, use `scale.difference.fit_difference(graph, seed, gamma)` with `gamma` draws per present hyperedge.
 
 ## Layout
 
 | Path | Content |
 | --- | --- |
-| `scale/` | The method: models and scores (`likelihood.py`, `hyperbolic.py`, `weights.py`, `directed.py`), proposals and thinning (`design.py`, `sampling.py`, `domain.py`), the fitting algorithm (`fit.py`), the data-generating designs (`generate.py`), evaluation (`evaluate.py`, `census.py`), the one-step estimator (`onestep.py`) and the intercept preconditioner (`balanced.py`, `hyper_kernel.py`). |
-| `experiments/<name>/` | One driver per experiment. Each reruns the reported design with the same graphs, seeds, settings and methods and writes one record per graph and method. |
-| `results/<name>/` | The per-graph records of the reported runs (gzipped CSV). |
-| `paper/` | `build.py` runs the summarizers `paper/<name>.py`, which read only `results/` and write the numeric macros `paper/values/<name>.tex` (merged into `paper/values.tex`), the tables `paper/tables/` and the figures `paper/figures/`. |
-| `tests/` | Unit tests of the library and the implementation checks reported in the supplement. |
+| `scale/direct.py` | SCALE (Algorithm 1): the series, the listed hyperedges, the intercepts and the optimizer. |
+| `scale/lattice.py`, `scale/lattice_directed.py`, `scale/heavy.py` | Nodes and polynomial coefficients with their gradients, for undirected and directed models, and the search for possible hyperedges with large odds. |
+| `scale/difference.py`, `scale/difference_tensor.py` | Difference sampling for the hyperbolic and triadic models and for the tensor model. |
+| `scale/information.py` | Full information of every vertex, for the Wald intervals. |
+| `scale/fit.py`, `scale/pairs.py` | The methods SCALE is compared with: order-by-order sampling and its variants, uniform sampling with offsets or inverse probability weighting, CINE and the full likelihood. |
+| `scale/likelihood.py`, `scale/hyperbolic.py`, `scale/tensor.py`, `scale/weights.py`, `scale/kernels.py` | Log odds, likelihoods of listed or sampled hyperedges and starting values. `kernels.py` holds faster loops for the inner-product model. |
+| `scale/design.py`, `scale/directed.py`, `scale/sampling.py`, `scale/domain.py` | Proposals in proportion to the odds, inclusion probabilities, thinning, uniform draws and enumeration. |
+| `scale/balanced.py`, `scale/vertex_units.py`, `scale/hyper_kernel.py` | Coordinates of the optimizer scaled by the degrees or intercepts, and the loss of the hyperbolic model. |
+| `scale/generate.py`, `scale/evaluate.py`, `scale/census.py` | Simulated hypergraphs, errors against the truth and coverage. |
+| `experiments/<name>/` | One driver per experiment, with the design, options and output described at the top of the file. |
+| `results/<name>/` | Records of the reported runs. |
+| `paper/` | `build.py` and the summarizers, `values.tex` with the numbers that the manuscript inputs, `tables/` and `figures/`. |
+| `tests/` | Unit tests, most of them against enumeration on small hypergraphs, and the checks reported in Supplement C.4. |
 
 ## From the paper to the code
 
+### Method and theory
+
+| Paper | Code |
+| --- | --- |
+| Section 2.2: series, Gaussian integral, lattice rule, recursion, gradient, listed set | `scale/direct.py`, `scale/lattice.py`, `scale/heavy.py` |
+| Section 2.3, Algorithm 1, Supplement B.1 | `scale/direct.py` |
+| Section 2.3, directed model | `scale/lattice_directed.py` |
+| Section 2.4, Supplement B.2: difference sampling | `scale/difference.py`, `scale/design.py` |
+| Numbers of nodes and multiplications in Sections 2.2 and 2.3 | `paper/statements.py` |
+| Section 3, Supplement A | Theory without code. The experiments on coverage and the degree model (Supplement D.8) illustrate Theorem 2. |
+| Supplement C, Algorithm C.1: order-by-order sampling, thinning, seed completion | `scale/fit.py`, `scale/design.py` |
+| Supplement C.4: checks against enumeration | `tests/check_implementation.py`, `results/implementation/checks.json` |
+
+### Simulations
+
 | Paper | Driver | Records | Summarizer |
 | --- | --- | --- | --- |
-| Figure 1 | `paper/figures/motivation/` | `results/full_likelihood/`, `results/timing/`, CSCN counts | `paper/figures/motivation/build.sh` |
-| Figure 2 | `paper/figures/pipeline/` | Schematic | `paper/figures/pipeline/build.sh` |
-| Figures 4 and 5, Tables D.1–D.3 | [CSCN workflow](experiments/cscn_v2/README.md) | [CSCN analysis](results/cscn/README.md) | `paper/cscn.py`, `paper/cscn_tables.py`, `experiments/cscn_v2/postprocess.sh` |
-| Section 5, Supplement D.7, Tables D.4–D.5 | [Held-out validation](experiments/cscn_v2/validation/README.md) | [Validation records](results/cscn/validation/) | `python paper/cscn_validation.py` |
-| Figure 3 | `experiments/timing/`, `experiments/full_likelihood/`, `experiments/joint/` | `results/timing/`, `results/full_likelihood/`, `results/joint/` | `paper/simulation.py` |
-| Figure B.1, Table B.2 (timing) | `experiments/timing/` | `results/timing/` | `paper/timing.py` |
-| Table 1 | `experiments/joint/` | `results/joint/` | `paper/joint.py` |
-| Table C.3 (full likelihood) | `experiments/full_likelihood/` | `results/full_likelihood/` | `paper/full_likelihood.py` |
-| Table 2, Tables B.1 (thinning) and C.2 (triadic) | `experiments/targets/` | `results/targets/` | `paper/targets.py` |
-| Table C.13 (comparison with CINE) | `experiments/cine/` | `results/cine/records.csv.gz` | `paper/cine.py` |
-| Table C.14 (CINE with refitted pilots) | `experiments/cine/` | `results/cine/refit.csv.gz`, `results/cine/coefficient.csv.gz` | `paper/cine_refit.py` |
-| Table C.9 (degree model) | `experiments/degree_model/` | `results/degree_model/` | `paper/degree_model.py` |
-| Tables C.4–C.8 (coverage of the one-step intervals) | `experiments/coverage/` | `results/coverage/` | `paper/appendix.py` |
-| Table C.10 (dimension four) | `experiments/rank_four/` | `results/rank_four/` | `paper/appendix.py` |
-| Table C.11 (degree heterogeneity) | `experiments/degree/` | `results/degree/` | `paper/appendix.py` |
-| One-step estimator | `experiments/one_step/` | `results/one_step/` | `paper/appendix.py` |
-| Table C.12 (fixed and refitted pilots) | `experiments/pilots/` | `results/pilots/` | `paper/appendix.py` |
-| Implementation checks | `tests/check_implementation.py` | `results/implementation/` | `paper/implementation.py` |
-| Table C.1 (simulation settings) | | | `paper/tables/settings.tex` (written by hand) |
+| Section 1, counts of the CSCN | | `data/CSCN-V2/` | `paper/figures/motivation/cscn_counts.py` |
+| Figure 1 | `experiments/timing/`, `experiments/full_likelihood/` | `results/timing/`, `results/full_likelihood/` | `paper/figures/motivation/build.sh` |
+| Figure 2 | | Schematic | `paper/figures/pipeline/build.sh` |
+| Figure 3 | `experiments/timing/`, `experiments/full_likelihood/`, `experiments/joint/` | `results/timing/`, `results/full_likelihood/`, `results/joint/regular.csv.gz` | `paper/simulation.py` |
+| Table 1 | `experiments/joint/` | `results/joint/` | `paper/recovery.py` |
+| Table 2 | `experiments/other_models/` | `results/other_models/` | `paper/other_models.py` |
+| Table D.1 | | Settings of the drivers | `paper/settings.py` |
+| Table D.2 | `experiments/timing/` | `results/timing/` | `paper/timing.py` |
+| Table D.3 | `experiments/full_likelihood/` | `results/full_likelihood/` | `paper/recovery.py` |
+| Table D.4 | `experiments/joint/` | `results/joint/regular.csv.gz` | `paper/recovery.py` |
+| Table D.5, weighting check in Supplement D.4 | `experiments/other_models/`, `experiments/other_models/ipw_check.py` | `results/other_models/` | `paper/other_models.py` |
+| Table D.6 | `experiments/joint/`, `experiments/other_models/` with `--thinning` | `results/joint/`, `results/other_models/thinning.csv.gz` | `paper/other_models.py` |
+| Table D.7, vertices with few hyperedges in Supplement D.6 | `experiments/robustness/`, `experiments/robustness/low_degree.py` | `results/robustness/` | `paper/robustness.py` |
+| Table D.8 | `experiments/cine/` | `results/cine/` | `paper/cine.py` |
+| Table D.9, Newton step in Supplement D.8 | `experiments/coverage/`, `experiments/coverage/newton_step.py` | `results/coverage/` | `paper/inference.py` |
+| Table D.10 | `experiments/degree_model/` | `results/degree_model/` | `paper/inference.py` |
+| Numbers and comparisons written out in the text | | The records above | `paper/statements.py` |
 
-Each driver documents its design, options and output at the top of the file.
+### Data analysis
+
+<!-- SECTION 5 AND SUPPLEMENT E: the only place of this file to update for the data analysis -->
+
+| Paper | Driver | Records | Summarizer |
+| --- | --- | --- | --- |
+| Section 5, Figures 4 and 5, Tables E.1–E.3 | [CSCN workflow](experiments/cscn_v2/README.md) | [CSCN analysis](results/cscn/README.md) | `paper/cscn.py`, `paper/cscn_tables.py`, `experiments/cscn_v2/postprocess.sh` |
+| Supplement E.7, Tables E.4 and E.5 | [Held-out validation](experiments/cscn_v2/validation/README.md) | [Validation records](results/cscn/validation/) | `paper/cscn_validation.py` |
+
+`python paper/section5.py MANUSCRIPT_DIR` compares these tables and figures with the sources of the manuscript.
+
+<!-- END OF SECTION 5 AND SUPPLEMENT E -->
 
 ## Reproducing the paper
 
-Regenerate the simulation macros, tables and figures from the records. For the data analysis, follow the [CSCN instructions](experiments/cscn_v2/README.md).
+Rebuild the numbers, the tables and Figure 3 of Sections 1 to 4 and Supplement D from the records:
 
-```bash
-PYTHONPATH=. python paper/build.py
+```sh
+python paper/build.py
 ```
 
-```bash
+Rebuild Figures 1 and 2:
+
+```sh
 sh paper/figures/motivation/build.sh
-```
-
-```bash
 sh paper/figures/pipeline/build.sh
 ```
 
-Rerun an experiment, here one graph of the joint-recovery design:
+`python paper/build.py --check` compares the rebuilt numbers and tables with `paper/SHA256SUMS` and tests the statements in `paper/statements.py`. With the folder that holds `JASA_preparing`, `Tables` and `Figures` as an argument, it compares the files with the sources of the manuscript instead. A figure matches if its pixels at 180 dpi are equal.
 
-```bash
-PYTHONPATH=. python experiments/joint/run.py regular --graphs 1 --out ../joint.csv.gz
-```
-
-Run the tests:
-
-```bash
-PYTHONPATH=. python -m unittest discover tests
-```
-
-Every fit runs on one thread, and the drivers fix the random streams by graph number and stage, so a graph can be rerun on its own. Floating-point differences and stopping decisions can change individual fits. Use the supplied records for the reported errors. Fitting times depend on the host. The timing study and the comparison with CINE in `results/cine/records.csv.gz` ran on an Apple M1 laptop; on other processors the last bits of the generated graphs differ and the fits differ in about the sixth significant digit. The other experiments ran on Linux hosts with one numerical thread per fit.
-
-For a comparison against the manuscript, run `python paper/build.py --check "$MANUSCRIPT_DIR"` with the folder containing `JASA_preparing`, `Tables` and `Figures`. It compares every numerical macro the paper uses, the separate tables, the five embedded tables in Supplement D including both parts of Table D.3, and all included figures. PDF files that differ in bytes must render identically at 180 dpi. Without manuscript sources, `--check` verifies the regenerated numerical files against `paper/SHA256SUMS`.
-
-To replay the information column of Table C.9 without fitting the last order or overwriting any record, use the command below. The program searches all possible hyperedges by bounding the minimum over subsets with a supporting plane. The uniform component enters the Poisson intensity before conversion to inclusion probabilities. To check one replication add `--stop 1`. The archived Uniform records use the rare-event approximation. Its difference from the exact fraction is below 0.000000001 at every size and leaves the displayed values unchanged.
+Rerun an experiment, here all methods on the first graph of Table 1:
 
 ```sh
-for n in 500 1000 2000 4000; do
-    python -m experiments.degree_model.recompute "$n" > "../fractions-$n.csv"
-done
+python -m experiments.joint.run regular --graphs 1
 ```
 
-Run `python -m experiments.targets.ipw_check` to reproduce the directed inverse-probability check in Supplement C. It checks the weights and the loss against direct summation, then compares the sampled absent teams to a fresh uniform draw. See `results/targets/ipw-directed.csv`.
+New records go to `output/`, with the same columns as those in `results/`. Every driver takes `--graphs`, for example `1-100`, and `--out`, and most take `--methods`. The saved fitting times alone add up to more than three days.
+
+Every fit runs on one thread. The random numbers depend only on the graph and the stage of the fit, so every graph can be rerun on its own. The drivers restrict the numerical libraries to code paths that give the same results on all x86-64 processors, and the reported errors then repeat to about nine digits. The saved fits of CINE used AVX-512 code paths, as `experiments/cine/run.py` explains. Fitting times depend on the machine. The times in the article come from one cloud machine with four cores (Intel Xeon, 2.10 GHz), with up to four fits at a time. In `experiments/joint/`, `experiments/robustness/` and `experiments/timing/`, order-by-order and uniform sampling use the loops of `scale/kernels.py`. All other sampled likelihoods, CINE and the full likelihood use the general loss of `scale/likelihood.py`, which took 2.5 to 3.5 times as long per evaluation at orders three to five. The times of SCALE in `results/joint/`, `results/robustness/` and `results/other_models/` include the computation of the diagnostics in `details`.
+
+### Records
+
+Each row describes one fit. `method` and `gamma` name the method and its budget ratio. `rrmse`, `rrmse_<order>` and `position_rmse` are the errors of Section 4.1, and `alpha_rmse` is the root mean squared error of the degree parameters. `seconds` is the fitting time, `iterations` counts the L-BFGS-B iterations of the final fit, and `converged` is 1 if it met the tolerances. `details` is a JSON object. For SCALE it holds the numbers of nodes by order and term, where a number after a plus sign counts listed hyperedges, and `neglected`, the relative size of the first neglected term of the series. The names of the methods are
+
+| Name | Method |
+| --- | --- |
+| `scale` | SCALE |
+| `difference` | SCALE with difference sampling |
+| `difference_offsets` | Likelihood with offsets on the draws of difference sampling |
+| `working` | The inner-product model alone, fitted by SCALE to data from another model |
+| `orderwise` | Order-by-order sampling |
+| `orderwise_pairs`, `orderwise_fixed`, `orderwise_unthinned` | The same with every pair, with fixed pilots and without thinning |
+| `seed` | Seed completion |
+| `uniform`, `ipw` | Uniform sampling with offsets and with inverse probability weighting |
+| `cine`, `cine_refit`, `cine_refit_cm` | CINE, CINE with refitted pilots, and the latter with the coefficient c_m in the seed weight |
+| `full` | Full likelihood |
 
 ## Data
 
 The [Cross-Statistics Citation Network (CSCN V2)](data/CSCN-V2/README.md) was frozen on 29 December 2026 with 30,045 author records and 43,950 papers. The registry is selective. Team sizes count authors linked to a paper. The coverage tables document which bylines can be compared and how many individual signatures remain unresolved. This edition revises the [original CSCN](https://github.com/zgj19stat/FOLD/tree/2c71e264ca75b8ed959039b5f687b05bf357871c/data) by Guojun Zhu, Haofei Wang and Mingyang Ren. The [data license](data/CSCN-V2/LICENSE) applies to the tables.
 
-Explore [CSCN Atlas](https://cscn-atlas.github.io/) in English or [Chinese](https://cscn-atlas.github.io/cn/). To check the counts in Figure 1 and the introduction, run `python paper/figures/motivation/cscn_counts.py data/CSCN-V2/data`.
+Explore [CSCN Atlas](https://cscn-atlas.github.io/) in English or [Chinese](https://cscn-atlas.github.io/cn/). To check the counts in Figure 1 and the introduction, run `python paper/figures/motivation/cscn_counts.py`.
 
 ## Licenses and citation
 

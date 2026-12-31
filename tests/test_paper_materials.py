@@ -1,6 +1,6 @@
 import unittest
 import pandas as pd
-from paper.build import embedded_tables, ROOT
+from paper.section5 import embedded_tables, ROOT
 
 
 class PaperMaterials(unittest.TestCase):
@@ -36,6 +36,10 @@ class PaperMaterials(unittest.TestCase):
         seeds = pd.read_csv(root/'partition-seeds.csv')
         self.assertEqual(len(seeds), 780)
         self.assertAlmostEqual(seeds.ari.median(), .52, places=2)
-        row = pd.read_csv(root.parent/'targets'/'ipw-directed.csv').iloc[0]
-        self.assertLess(row.sampled_absent, 1e-18)
-        self.assertGreater(row.fresh_uniform, 1e-3)
+
+
+class Statements(unittest.TestCase):
+    def test_statements(self):
+        """The numbers written out in the text of Sections 1, 2 and 4 follow from the records."""
+        import statements
+        self.assertEqual(statements.main(), [])

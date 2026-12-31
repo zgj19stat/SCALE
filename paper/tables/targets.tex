@@ -1,28 +1,18 @@
 \begin{table}[!tbp]
-\centering\small\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{6pt}
-\caption[Pooled rRMSE and fitting time for four additional models at $n=10^4$.]{Pooled rRMSE and fitting time for four additional models at $n=10^4$. Means use final iterates on 100 paired graphs per target at $B_m^{\mathrm{nom}}/\mu_m=4$ unless indicated. Uniform uses offsets and IPW uses inverse probability weights, both with uniform draws. Ratios divide each mean error by that of Uniform. Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks the smallest mean error and time for each target.}
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2pt}
+\caption[Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$.]{Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$. SCALE uses Algorithm~\ref{alg:scale} for models (i)--(iii) and difference sampling with $\gamma_m=4$ for models (iv) and (v). The working model is an inner-product model fitted alone. The three sampled likelihoods use $\gamma_m=4$. Medians over 100 graphs, or over graphs 1--20 for IPW. SCALE had the smallest error on every graph. Bold marks the smallest value in each column.}
 \label{tab:targets}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{}}
 \toprule
-Target & Method & Pooled rRMSE & Ratio & Time (s)\\
+ & \multicolumn{2}{c}{(i) Distance} & \multicolumn{2}{c}{(ii) Directed} & \multicolumn{2}{c}{(iii) Two-part} & \multicolumn{2}{c}{(iv) Hyperbolic} & \multicolumn{2}{c}{(v) Triadic}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Method & Error & Time & Error & Time & Error & Time & Error & Time & Error & Time\\
 \midrule
-(i) Squared distance & SCALE & $\mathbf{\Vsim{OT/distance/scale/error}}\,(\Vsim{OT/distance/scale/errorSE})$ & $\Vsim{OT/distance/scale/ratio}$ & $\Vsim{OT/distance/scale/time}\,(\Vsim{OT/distance/scale/timeSE})$\\
- & Uniform & $\Vsim{OT/distance/uniform/error}\,(\Vsim{OT/distance/uniform/errorSE})$ & $\Vsim{OT/distance/uniform/ratio}$ & $\mathbf{\Vsim{OT/distance/uniform/time}}\,(\Vsim{OT/distance/uniform/timeSE})$\\
- & IPW & $\Vsim{OT/distance/uniform_ipw/error}\,(\Vsim{OT/distance/uniform_ipw/errorSE})$ & $\Vsim{OT/distance/uniform_ipw/ratio}$ & $\Vsim{OT/distance/uniform_ipw/time}\,(\Vsim{OT/distance/uniform_ipw/timeSE})$\\
-\addlinespace[3pt]
-(ii) Hyperbolic & SCALE & $\Vsim{OT/hyperbolic/scale/error}\,(\Vsim{OT/hyperbolic/scale/errorSE})$ & $\Vsim{OT/hyperbolic/scale/ratio}$ & $\Vsim{OT/hyperbolic/scale/time}\,(\Vsim{OT/hyperbolic/scale/timeSE})$\\
- & Uniform & $\Vsim{OT/hyperbolic/uniform/error}\,(\Vsim{OT/hyperbolic/uniform/errorSE})$ & $\Vsim{OT/hyperbolic/uniform/ratio}$ & $\Vsim{OT/hyperbolic/uniform/time}\,(\Vsim{OT/hyperbolic/uniform/timeSE})$\\
- & IPW & $\Vsim{OT/hyperbolic/uniform_ipw/error}\,(\Vsim{OT/hyperbolic/uniform_ipw/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw/ratio}$ & $\mathbf{\Vsim{OT/hyperbolic/uniform_ipw/time}}\,(\Vsim{OT/hyperbolic/uniform_ipw/timeSE})$\\
- & IPW, $\gamma_m=8$ & $\Vsim{OT/hyperbolic/uniform_ipw8/error}\,(\Vsim{OT/hyperbolic/uniform_ipw8/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw8/ratio}$ & $\Vsim{OT/hyperbolic/uniform_ipw8/time}\,(\Vsim{OT/hyperbolic/uniform_ipw8/timeSE})$\\
- & IPW, $\gamma_m=16$ & $\mathbf{\Vsim{OT/hyperbolic/uniform_ipw16/error}}\,(\Vsim{OT/hyperbolic/uniform_ipw16/errorSE})$ & $\Vsim{OT/hyperbolic/uniform_ipw16/ratio}$ & $\Vsim{OT/hyperbolic/uniform_ipw16/time}\,(\Vsim{OT/hyperbolic/uniform_ipw16/timeSE})$\\
-\addlinespace[3pt]
-(iii) Directed & SCALE & $\mathbf{\Vsim{OT/directed/scale/error}}\,(\Vsim{OT/directed/scale/errorSE})$ & $\Vsim{OT/directed/scale/ratio}$ & $\Vsim{OT/directed/scale/time}\,(\Vsim{OT/directed/scale/timeSE})$\\
- & Uniform & $\Vsim{OT/directed/uniform/error}\,(\Vsim{OT/directed/uniform/errorSE})$ & $\Vsim{OT/directed/uniform/ratio}$ & $\mathbf{\Vsim{OT/directed/uniform/time}}\,(\Vsim{OT/directed/uniform/timeSE})$\\
- & IPW & $\Vsim{OT/directed/uniform_ipw/error}\,(\Vsim{OT/directed/uniform_ipw/errorSE})$ & $\Vsim{OT/directed/uniform_ipw/ratio}$ & $\Vsim{OT/directed/uniform_ipw/time}\,(\Vsim{OT/directed/uniform_ipw/timeSE})$\\
-\addlinespace[3pt]
-(iv) Two-part & SCALE & $\mathbf{\Vsim{OT/weighted/scale/error}}\,(\Vsim{OT/weighted/scale/errorSE})$ & $\Vsim{OT/weighted/scale/ratio}$ & $\Vsim{OT/weighted/scale/time}\,(\Vsim{OT/weighted/scale/timeSE})$\\
- & Uniform & $\Vsim{OT/weighted/uniform/error}\,(\Vsim{OT/weighted/uniform/errorSE})$ & $\Vsim{OT/weighted/uniform/ratio}$ & $\mathbf{\Vsim{OT/weighted/uniform/time}}\,(\Vsim{OT/weighted/uniform/timeSE})$\\
- & IPW & $\Vsim{OT/weighted/uniform_ipw/error}\,(\Vsim{OT/weighted/uniform_ipw/errorSE})$ & $\Vsim{OT/weighted/uniform_ipw/ratio}$ & $\Vsim{OT/weighted/uniform_ipw/time}\,(\Vsim{OT/weighted/uniform_ipw/timeSE})$\\
+SCALE & $\mathbf{0.229}$ & $\mathbf{2.17}$ & $\mathbf{0.354}$ & $18.60$ & $\mathbf{0.196}$ & $\mathbf{9.61}$ & $\mathbf{0.291}$ & $67.55$ & $\mathbf{0.372}$ & $76.11$\\
+Working model & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & \multicolumn{1}{c}{---} & $0.384$ & $\mathbf{3.12}$ & $1.465$ & $\mathbf{13.26}$\\
+Order-by-order & $0.287$ & $17.65$ & $0.519$ & $13.57$ & $0.238$ & $19.53$ & $0.372$ & $158.95$ & $0.672$ & $60.71$\\
+Uniform & $0.474$ & $6.77$ & $1.349$ & $\mathbf{8.13}$ & $0.468$ & $12.36$ & $0.377$ & $139.42$ & $11.219$ & $17.91$\\
+IPW & $6.1\times10^{3}$ & $94.34$ & $9.4\times10^{8}$ & $67.67$ & $2.2\times10^{5}$ & $98.75$ & $0.428$ & $154.37$ & $1.1\times10^{6}$ & $159.33$\\
 \bottomrule
 \end{tabular*}
 \end{table}

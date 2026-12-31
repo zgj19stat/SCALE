@@ -1,129 +1,64 @@
-"""Timing study: fitting time of SCALE, uniform sampling with offsets, CINE and the full likelihood.
+"""Fitting times under the inner-product model.
 
-Panel A uses orders two through five and n = 32, ..., 100,000; panel B uses n = 500 and orders two through M,
-M = 3, ..., 9. Each configuration has two batches of five graphs: the first batch (graphs 6-10) and the second
-batch (graphs 1-5), with seed 20261211 + graph. Up to four single-thread fits run at a time, the method order
-is randomized within each graph, and each fit stops at two hours of wall time or 10 GiB of resident memory.
-Once a CINE or full-likelihood fit reaches a limit at some configuration of a panel, in either batch, the method
-is not started at larger configurations of that panel. Run the first batch before the second.
+    python -m experiments.timing.run CONFIG [--graphs 1-5] [--methods scale orderwise4 uniform4 cine4 full] [--out output]
 
-    python experiments/timing/run.py first
-    python experiments/timing/run.py second [--configs A32 B3] [--workers 4] [--out FILE]
-
-Writes one row per graph and method to results/timing/records.csv.gz (or --out).
+CONFIG is A<n>, orders two through five on n vertices (32 to 100,000 in the article), or B<M>, orders two through M (3 to 9) on
+500 vertices. A fit stops after two hours or at 10 GiB of memory. In the article a method that reached a limit was not run at
+larger configurations of the same series: the full likelihood was run up to A128 and B3, and CINE up to A1024 and B6. Order-by-order
+sampling and uniform sampling use the compiled kernels of scale/kernels.py. Records go to OUT/timing/records.csv.gz.
 """
-import argparse
-from concurrent.futures import ProcessPoolExecutor
-import csv
-import gzip
-import multiprocessing
-import os
-from pathlib import Path
-import sys
+from experiments.common import SEED, fit_all, fit_sampled, fit_scale, generate, parser, split, warm_up, write
+from experiments.timing.limits import LimitReached, limits
+import json
 from time import perf_counter
 
-for variable in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
-                 "VECLIB_MAXIMUM_THREADS", "NUMEXPR_NUM_THREADS", "NUMBA_NUM_THREADS"):
-    os.environ[variable] = "1"
+from scale.kernels import compile_kernels, rank_two
 
-ROOT = Path(__file__).resolve().parents[2]
-sys.path[:0] = [str(ROOT), str(Path(__file__).resolve().parent)]
-
-from threadpoolctl import threadpool_limits  # noqa: E402
-
-from limits import LimitReached, limits  # noqa: E402
-from scale.fit import fit  # noqa: E402
-from scale.generate import generate, rng_for  # noqa: E402
-
-SEED = 20261211
-GRAPHS = {"first": range(6, 11), "second": range(1, 6)}
-CONFIGS = ([(f"A{n}", n, 5) for n in (32, 64, 128, 256, 512, 1024, 2048, 4096, 10000, 30000, 100000)]
-           + [(f"B{m}", 500, m) for m in range(3, 10)])
-METHODS = ("scale", "cine", "uniform", "full")
-STOPPABLE = ("cine", "full")
-TIME_LIMIT, MEMORY_GIB = 7200, 10
-FIELDS = ("batch", "config", "n", "highest", "graph", "seed", "method", "status", "seconds",
-          "converged", "iteration_limit", "iterations", "objective")
+SECONDS, GIB = 7200, 10
 
 
-def warm_up():
-    """Compile the numerical kernels outside the measured fits."""
-    with threadpool_limits(limits=1):
-        graph = generate(18, (2, 3, 4), SEED)
-        for method in ("scale", "uniform_ipw", "cine", "full"):
-            fit(graph, SEED, method=method, steps=2)
+def run(graph, seed, label, *, steps=520):
+    method, gamma = split(label)
+    if method == "scale":
+        return fit_scale(graph, seed, steps=steps)
+    options = {} if gamma is None else dict(gamma=gamma)
+    if method in ("orderwise", "uniform"):
+        options["loss"] = rank_two
+    return fit_sampled(graph, seed, method, steps=steps, **options)
 
 
-def run_graph(batch, config, n, highest, g, stopped):
-    seed = SEED + g
-    with threadpool_limits(limits=1):
-        graph = generate(n, tuple(range(2, highest + 1)), seed)
-        rows = []
-        for method in map(str, rng_for(seed, 51).permutation(METHODS)):
-            row = dict(batch=batch, config=config, n=n, highest=highest, graph=g, seed=seed, method=method)
-            if method in stopped:
-                rows.append(dict(row, status="not_started"))
-                continue
-            started = perf_counter()
-            try:
-                with limits(TIME_LIMIT, MEMORY_GIB):
-                    _, details, _, _ = fit(graph, seed, method=method)
-            except LimitReached as reason:
-                rows.append(dict(row, status=str(reason), seconds=perf_counter() - started))
-                continue
-            opt = details["optimizer"]
-            rows.append(dict(row, status="returned", seconds=details["seconds"], converged=opt["converged"],
-                             iteration_limit="ITERATIONS REACHED LIMIT" in opt["message"].upper(),
-                             iterations=opt["iterations"], objective=opt["objective"]))
-    return rows
-
-
-def text(value):
-    if value is None:
-        return ""
-    return str(int(value)) if isinstance(value, bool) else repr(value) if isinstance(value, float) else str(value)
+def limited(graph, seed, label):
+    start = perf_counter()
+    try:
+        with limits(SECONDS, GIB):
+            estimate, details = run(graph, seed, label)
+        return estimate, dict(details, status="returned")
+    except LimitReached as reason:
+        return None, dict(seconds=perf_counter() - start, iterations=None, converged=None, status=str(reason))
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("batch", choices=("first", "second"))
-    parser.add_argument("--configs", nargs="*", help="subset of configurations, e.g. A32 B3 (default: all)")
-    parser.add_argument("--graphs", nargs="*", type=int, help="subset of the batch's graph numbers")
-    parser.add_argument("--workers", type=int, default=4)
-    parser.add_argument("--out", type=Path, default=ROOT / "results" / "timing" / "records.csv.gz")
-    args = parser.parse_args()
-
-    # Methods stopped by a limit in either batch, by panel: the configuration where the limit was reached.
-    reached = {}
-    if args.out.exists():
-        with gzip.open(args.out, "rt") as stream:
-            for r in csv.DictReader(stream):
-                if r["status"] in ("time_limit", "memory_limit") and r["method"] in STOPPABLE:
-                    index = [c[0] for c in CONFIGS].index(r["config"])
-                    key = (r["config"][0], r["method"])
-                    reached[key] = min(reached.get(key, index), index)
-    new = not args.out.exists()
-    with ProcessPoolExecutor(args.workers, mp_context=multiprocessing.get_context("spawn"),
-                             initializer=warm_up) as pool:
-        for index, (config, n, highest) in enumerate(CONFIGS):
-            if args.configs and config not in args.configs:
-                continue
-            stopped = {m for m in STOPPABLE if reached.get((config[0], m), index) < index}
-            graphs = [g for g in GRAPHS[args.batch] if not args.graphs or g in args.graphs]
-            jobs = [pool.submit(run_graph, args.batch, config, n, highest, g, stopped) for g in graphs]
-            rows = sorted((row for job in jobs for row in job.result()), key=lambda r: (r["graph"], r["method"]))
-            for row in rows:
-                if row["status"] in ("time_limit", "memory_limit") and row["method"] in STOPPABLE:
-                    reached.setdefault((config[0], row["method"]), index)
-            args.out.parent.mkdir(parents=True, exist_ok=True)
-            with gzip.open(args.out, "at", newline="") as stream:
-                writer = csv.DictWriter(stream, FIELDS, lineterminator="\n")
-                if new:
-                    writer.writeheader()
-                    new = False
-                writer.writerows({k: text(row.get(k)) for k in FIELDS} for row in rows)
-            for row in rows:
-                print(config, row["graph"], row["method"], row["status"], text(row.get("seconds")), flush=True)
+    p = parser(__doc__, graphs="1-5")
+    p.add_argument("config")
+    p.add_argument("--methods", nargs="+", default=("scale", "orderwise4", "uniform4"))
+    a = p.parse_args()
+    n, highest = (int(a.config[1:]), 5) if a.config[0] == "A" else (500, int(a.config[1:]))
+    compile_kernels(2)
+    warm_up(run, a.methods)
+    for g in a.graphs:
+        seed = SEED + g
+        graph = generate(n, tuple(range(2, highest + 1)), seed)
+        _, details = fit_all(graph, seed, a.methods, limited)
+        records = []
+        for label in a.methods:
+            (method, gamma), d = split(label), details[label]
+            nodes = json.dumps(dict(nodes={str(m): v for m, v in d["nodes"].items()}), separators=(",", ":")) \
+                if "nodes" in d else None
+            records.append(dict(config=a.config, n=n, highest=highest, graph=g, seed=seed, method=method, gamma=gamma,
+                                seconds=d["seconds"], iterations=d["iterations"],
+                                converged=None if d["converged"] is None else int(d["converged"]), status=d["status"],
+                                details=nodes))
+        write(a.out / "timing" / "records.csv.gz", records, ("config", "graph", "method"))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Minimum information fraction with the complete Poisson intensity."""
+"""Smallest retention over all possible hyperedges of one order under the proposal of the degree model."""
 from math import comb, exp, expm1, log, log1p
 import numpy as np
 
