@@ -34,7 +34,7 @@ assert all(ys < y for y in yu) and abs(ys - yf) < 1e-3
 fig = plt.figure(figsize=(4.45 / 2.54, 3.75 / 2.54))
 ax = fig.add_axes([.2, .19, .77, .76])
 ax.set_facecolor("none")
-ax.set(xscale="log", yscale="log", xlim=(.04, 4500), ylim=(.186, .45))
+ax.set(xscale="log", yscale="log", xlim=(.03, 2000), ylim=(.186, .45))
 x1, y1 = ax.get_xlim()[1], ax.get_ylim()[1]
 ax.fill_between([*xu, xf, x1], [*yu, yf, yf], y1, step="post", color=RUST, alpha=.12, lw=0, zorder=0)
 ax.plot(xu, yu, color=RUST, lw=1, marker="s", ms=2.4, zorder=3)
@@ -44,9 +44,9 @@ ax.annotate("full\nlikelihood", (xf, yf), xytext=(0, 4), textcoords="offset poin
             fontsize=5.8, color=BROWN, linespacing=.9)
 for b, x, y in zip(budgets, xu, yu):
     ax.annotate(f"{b}", (x, y), xytext=(3, 1.5), textcoords="offset points", ha="left", va="bottom", fontsize=5.3, color=RUST)
-ax.text(3.2, .375, "uniform sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
-ax.text(3.2, .328, "more draws,\nsame frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
-ax.annotate("SCALE", (xs, ys), xytext=(1.5, 3.2), textcoords="offset points", ha="right", va="bottom", fontsize=6.5, color=TEAL,
+ax.text(2, .375, "uniform sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
+ax.text(2, .328, "more draws,\nsame frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
+ax.annotate("SCALE", (xs, ys), xytext=(-4, -.2), textcoords="offset points", ha="right", va="center", fontsize=6.5, color=TEAL,
             fontweight="bold")
 ax.annotate("", xy=(xs * 1.5, ys), xytext=(xf / 1.45, ys),
             arrowprops=dict(arrowstyle="-|>,head_width=.2,head_length=.4", color=TEAL, lw=.9, shrinkA=0, shrinkB=0), zorder=2)

@@ -14,7 +14,7 @@ def main():
     done = data[data.status == "returned"]
     mean = done.groupby(["config", "fit"]).seconds.mean()
     stopped = set(zip(data[data.status != "returned"].config, data[data.status != "returned"].fit))
-    if stopped != {("B6", "cine4")}:
+    if stopped != {("B4", "full"), ("B6", "cine4")}:
         raise ValueError(f"unexpected limits: {stopped}")
     configs = [(f"A{n}", size(n)) for n in SIZES] + [(f"B{m}", str(m)) for m in ORDERS]
     cells = {}
@@ -36,9 +36,10 @@ def main():
         lines.append(row(label, select(data, config=config).graph.nunique(), *line))
     write("timing", "tab:timing", "Mean fitting times in seconds.",
           "Times average over the graphs in the second column, with $\\gamma_m=4$ for the sampled fits. Full denotes "
-          "the full likelihood. CINE reached the limit of two hours at $M=6$ on the first graph. A dash marks a "
-          "configuration that was not run because the time extrapolated from smaller ones exceeds five hours or "
-          "because the method had reached the limit at a smaller one. Bold marks the shortest time in each row.",
+          "the full likelihood. The full likelihood at $M=4$ and CINE at $M=6$ reached the limit of two hours on the "
+          "first graph. A dash marks a configuration that was not run because the time extrapolated from smaller ones "
+          "exceeds five hours or because the method had reached the limit at a smaller one. Bold marks the shortest "
+          "time in each row.",
           "rrrrrrr", row("$n$ or $M$", "Graphs", *(label for _, label in FITS)), lines)
 
     large = done[done.config.str.startswith("A") & (done.n >= 512)].groupby(["fit", "n"]).seconds.mean()

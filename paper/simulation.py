@@ -80,7 +80,7 @@ def errors(fig, corner, letter, title, data, name, xlim, ylim, xticks, yticks, p
         ax.plot(x[group], y[group], color=STYLE[method][0], marker=STYLE[method][1], lw=1.15, markersize=3.2, zorder=3)
     if full:
         ax.plot(x[full], y[full], color=STYLE["full"][0], marker="D", lw=0, markersize=3.8, zorder=4)
-    ax.plot(x[["scale"]], y[["scale"]], color=STYLE["scale"][0], marker="o", lw=0, markersize=6, zorder=5,
+    ax.plot(x[["scale"]], y[["scale"]], color=STYLE["scale"][0], marker="o", lw=0, markersize=6, zorder=2.5,
             markeredgecolor="white", markeredgewidth=.6)
     labels = [(f, f[7:], ((3, 2.2), "left", "bottom")) for f in uniform if f[7:] in ("4", "16", "64", "256")]
     labels += [(f, f[9:], places[f[9:]]) for f in orderwise]
@@ -102,7 +102,7 @@ def main(output):
     times(fig, read("timing/records"))
     small, joint = read("full_likelihood/records"), read("joint/regular")
     joint = joint[joint.method.isin(("scale", "orderwise", "uniform"))]
-    few = dict(xlim=(.07, 1500), xticks=(.1, 1, 10, 100, 1000),
+    few = dict(xlim=(.03, 700), xticks=(.1, 1, 10, 100),
                places={"4": ((-3, -1.5), "right", "top"), "16": ((-3.5, -2.2), "right", "top"),
                        "64": ((3, -1.5), "left", "top")})
     many = dict(xlim=(5.2, 420), xticks=(10, 30, 100, 300),

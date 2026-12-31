@@ -66,10 +66,8 @@ def losses():
             + [relative(d[d.order.isin(g)]) for _, g in groups]
             + [t.mean() if method != "degree" else np.nan]
         )
-        key = f"S5/co/{method}{gamma or ''}"
-        out |= {f"{key}/loss": f"{relative(d):.1f}"} | (
-            {} if method == "degree" else {f"{key}/seconds": f"{t.mean():.0f}"}
-        )
+        if method in ("scale", "degree") or gamma == 4 or (method, gamma) == ("orderwise", 64):
+            out[f"S5/co/{method}{gamma or ''}/loss"] = f"{relative(d):.1f}"
     columns = [bold(c, 1 if i < 10 else 2) for i, c in enumerate(zip(*cells))]
     body += [panel("Coauthorship", 13)] + [
         row(name, label, *(c[i] for c in columns)) for i, (_, _, name, label) in enumerate(METHODS)
@@ -78,7 +76,8 @@ def losses():
     for method in ("scale", "uniform"):
         d = pick(ci, method, 4.0)
         cells.append([relative(d[d.split == s]) for s in SPLITS] + [relative(d)])
-        out[f"S5/ci/{method}/loss"] = f"{relative(d):.1f}"
+        if method == "scale":
+            out["S5/ci/scale/loss"] = f"{relative(d):.1f}"
     columns = [bold(c, 1) for c in zip(*cells)]
     body += [GAP, panel("Citations", 13)] + [
         row(name, "4", *(c[i] for c in columns), *["---"] * 5) for i, name in enumerate(("SCALE", "Uniform"))
@@ -125,8 +124,6 @@ def fits():
         best = f.objective.idxmin()
         out |= {
             f"S5/{short}/minutes": f"{t[0] / 60:.1f}",
-            f"S5/{short}/minutelo": f"{t.min() / 60:.1f}",
-            f"S5/{short}/minutehi": f"{t.max() / 60:.1f}",
             f"S5/{short}/best": str(best + 1),
             f"S5/{short}/spread": f"{100 * (f.objective.max() / f.objective.min() - 1):.{3 if short == 'co' else 2}f}",
         }
@@ -175,21 +172,15 @@ def nested():
         sep="5pt",
         place="!htbp",
     )
-    for k, _ in names:
-        out |= {
-            f"S5/nested/{k}": f"{cells[k][3]:.1f}",
-            f"S5/nested/{k}/pairs": f"{cells[k][4]:.1f}",
-            f"S5/nested/{k}/pairs400": f"{cells[k][0]:.1f}",
-        }
+    out |= {f"S5/nested/{k}": f"{cells[k][3]:.1f}" for k in ("small", "authors", "orders")}
+    out |= {f"S5/nested/{k}/pairs": f"{cells[k][4]:.1f}" for k in ("pairs", "authors")}
     e = d[d.network == "D"]
     if sorted(e.split.unique()) != SPLITS:
         raise ValueError("nested citations: incomplete splits")
     out |= {
         f"S5/nested/ci/{k}": f"{100 * e[k].sum() / e.constant.sum():.1f}" for k in ("small", "authors", "orders")
     }
-    return {k: v for k, v in out.items() if "nan" not in v} | {
-        "S5/nested/test": str(int(c[c.target == "small"].groupby("split").test.sum().mean().round()))
-    }
+    return out | {"S5/nested/test": str(int(c[c.target == "small"].groupby("split").test.sum().mean().round()))}
 
 
 def small():
@@ -215,8 +206,6 @@ def small():
             f"S5/small/{short}/gap": f"${scientific((a.loss[starts] / b.loss - 1).abs().max())}$",
             f"S5/small/{short}/scale": f"{a.seconds[starts].mean():.1f}",
             f"S5/small/{short}/full": f"{b.seconds.mean() / 60:.0f}",
-            f"S5/small/{short}/starts": str(len(starts)),
-            f"S5/small/{short}/ratio": integer(int(round((b.seconds / a.seconds[starts]).mean(), -2))),
         }
     write(
         "cscn-small",
@@ -251,9 +240,9 @@ def shared():
                 f"{larger:.1f}\\%",
             )
         )
-        out |= {f"S5/shared/{role}/{k}": f"{v:.1f}" for k, v in zip(("small", "authors", "orders"), shares)} | {
-            f"S5/shared/{role}/larger": f"{larger:.1f}"
-        }
+        out |= {f"S5/shared/{role}/{k}": f"{v:.1f}" for k, v in zip(("small", "authors", "orders"), shares)}
+        if role != "Z":  # the text gives the smallest and the largest share
+            out[f"S5/shared/{role}/larger"] = f"{larger:.1f}"
     write(
         "cscn-shared",
         "tab:cs-shared",
@@ -276,7 +265,6 @@ def draws():
     return {
         "S5/ci/plainlo": f"{100 * d.plain.min():.0f}",
         "S5/ci/plainhi": f"{100 * d.plain.max():.0f}",
-        "S5/ci/known": f"{100 * d.known.max():.3f}",
         "S5/frequent/absent": integer(int(f.absent_likely)),
         "S5/frequent/present": integer(int(f.present)),
         "S5/frequent/share": f"{100 * float(f.frequent_share):.0f}",
@@ -401,7 +389,7 @@ def authors():
         "hubs in a role; in all:",
         a.display[hub.all(axis=1)].tolist(),
     )
-    return {"S5/authors/hubs": str(int(hub.any(axis=1).sum())), "S5/authors/count": str(len(a))}
+    return {"S5/authors/hubs": str(int(hub.any(axis=1).sum()))}
 
 
 def main():

@@ -77,7 +77,8 @@ def limits():
     ratio = sum(comb(256, m) for m in range(2, 6)) / sum(comb(128, m) for m in range(2, 6))
     return (largest == {"full": (128, 3), "cine": (1024, 5), "scale": (100000, 9), "orderwise": (100000, 9),
                         "uniform": (100000, 9)}
-            and set(zip(stopped.method, stopped.config)) == {("cine", "B6")} and (stopped.seconds >= 7200).all()
+            and set(zip(stopped.method, stopped.config)) == {("cine", "B6"), ("full", "B4")}
+            and (stopped.seconds >= 7200).all()
             and close(ratio, 33, 0))
 
 
@@ -96,17 +97,17 @@ def nodes():
 
 # ---------------------------------------------------------------- Section 4
 @statement("The time of SCALE stayed near one second up to $n=1{,}024$", "faster up to $n=512$ and slower from $n=1{,}024$ on",
-           "the time of SCALE also stayed near one second as the highest order rose from three to nine",
-           "Below $n=10^3$ the sampled likelihoods were faster", "raising the highest order from three to nine")
+           "SCALE took between one and two seconds for every highest order from three to nine",
+           "Below $n=10^3$ the sampled likelihoods were faster")
 def times():
     data = read("timing/records")
     data["series"] = data.config.str[0]
     mean = data.groupby(["series", "n", "highest", "method"]).seconds.mean()
     a = mean["A"].droplevel("highest").unstack()
     small, large = a[a.index <= 512], a[a.index >= 1024]
-    near = pd.concat([a.scale[a.index <= 1024], mean["B"].xs("scale", level="method")])
     return ((small[["orderwise", "uniform"]].max(axis=1) < small.scale).all()
-            and (large[["orderwise", "uniform"]].min(axis=1) > large.scale).all() and near.between(.5, 1.7).all())
+            and (large[["orderwise", "uniform"]].min(axis=1) > large.scale).all() and a.scale[a.index <= 1024].between(.5, 1.5).all()
+            and mean["B"].xs("scale", level="method").between(1, 2).all())
 
 
 @statement("SCALE was faster and more accurate than both sampled likelihoods at every budget",
@@ -120,7 +121,7 @@ def budgets():
     return len(sampled) == 13 and mean[sampled].min() > mean["scale"]
 
 
-@statement("was the fastest method for models (i) and (iii)", "fitting the working model alone was faster but less accurate",
+@statement("was the fastest method for model (i)", "fitting the working model alone was faster but less accurate",
            "The error of IPW exceeded $10^3$ in four of the five models", "At equal budget ratios, difference sampling had the smaller")
 def models():
     fastest, large, good = [], 0, True
@@ -134,7 +135,7 @@ def models():
                 good &= median[f"difference{g}"] < median[f"difference_offsets{g}"]
         elif time.idxmin() == "scale":
             fastest.append(model)
-    return good and fastest == ["distance", "two_part"] and large == 4
+    return good and fastest == ["distance"] and large == 4
 
 
 @statement("by less than 1\\% for SCALE and by 8--12\\% for the sampled likelihoods", "Every final fit had a finite maximizer",
