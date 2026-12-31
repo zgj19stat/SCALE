@@ -4,11 +4,12 @@
 
 SCALE, order-by-order sampling, uniform sampling with offsets at several budget ratios, and the full likelihood, all with the
 penalty (1/2) sum_i ||z_i||^2. The errors are exact sums over all possible hyperedges. All
-likelihoods except that of SCALE use the general loss of scale/likelihood.py. One fit of the full likelihood takes several
+likelihoods except that of SCALE use the compiled kernels of scale/kernels.py. One fit of the full likelihood takes a few
 minutes. Records go to OUT/full_likelihood/records.csv.gz.
 """
 from experiments.common import (DRAWS, SEED, evaluate, fit_all, fit_sampled, fit_scale, generate, parser, rows, split,
                                 warm_up, write)
+from scale.kernels import compile_kernels, fast_loss
 
 N = 200
 ORDERS = (2, 3, 4)
@@ -21,7 +22,7 @@ def run(graph, seed, label, *, steps=520):
     if method == "scale":
         return fit_scale(graph, seed, steps=steps, ridge=RIDGE, certify=True, time_diagnostics=False)
     options = {} if gamma is None else dict(gamma=gamma)
-    return fit_sampled(graph, seed, method, ridge=RIDGE, final_steps=steps, **options)
+    return fit_sampled(graph, seed, method, ridge=RIDGE, final_steps=steps, loss=fast_loss, **options)
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
     p.add_argument("--methods", nargs="+", default=METHODS)
     p.add_argument("--vertices", type=int, default=N, help="another number of vertices, for a quick trial")
     a = p.parse_args()
+    compile_kernels()
     warm_up(run, a.methods)
     for g in a.graphs:
         seed = SEED + g

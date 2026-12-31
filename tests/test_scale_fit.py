@@ -10,7 +10,7 @@ from scale.fit import fit
 from scale.generate import generate, rng_for
 from scale.heavy import above, edge_gradients, edge_scores
 from scale.information import full_information
-from scale.kernels import rank_four, rank_two
+from scale.kernels import fast_loss
 from scale.lattice import Layer
 from scale.lattice_directed import DirectedLayer
 from scale.likelihood import DISTANCE, INNER, layer_loss, scores, spectral
@@ -97,14 +97,21 @@ class FitTests(unittest.TestCase):
 
 class KernelTests(unittest.TestCase):
     def test_same_loss(self):
+        """Bit for bit with rank two, for both models and weighted hyperedges."""
         rng = np.random.default_rng(6)
-        for rank, kernel in ((2, rank_two), (4, rank_four)):
+        for rank, target, weighted in ((2, INNER, False), (2, INNER, True), (2, DISTANCE, False), (2, DISTANCE, True),
+                                       (4, INNER, False)):
             theta = rng.normal(0, .6, (15, rank + 1))
-            for m in (2, 3, 5):
-                edges = every(15, m)[::3].astype(np.int32)
+            for m in (2, 3, 5, 10):
+                edges = every(15, m)[::1 + m].astype(np.int32)
                 y, offset = rng.random(len(edges)) < .3, rng.normal(size=len(edges))
+                weight = rng.exponential(size=len(edges)) if weighted else None
                 gradients = np.zeros((2, *theta.shape))
-                pairs = [f(theta, -1., edges, y, offset, None, INNER, g) for f, g in zip((kernel, layer_loss), gradients)]
+                pairs = [f(theta, -1., edges, y, offset, weight, target, g)
+                         for f, g in zip((fast_loss, layer_loss), gradients)]
+                if rank == 2:
+                    np.testing.assert_array_equal(*pairs)
+                    np.testing.assert_array_equal(*gradients)
                 np.testing.assert_allclose(*pairs, rtol=1e-12)
                 np.testing.assert_allclose(*gradients, rtol=1e-9, atol=1e-12)
 

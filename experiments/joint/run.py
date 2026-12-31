@@ -12,7 +12,7 @@ every method is fitted to the graphs reported in the article. Records go to OUT/
 """
 from experiments.common import (DRAWS, INNER, SEED, evaluate, fit_all, fit_sampled, fit_scale, generate, parser, rows, split,
                                 warm_up, write)
-from scale.kernels import compile_kernels, rank_four, rank_two
+from scale.kernels import compile_kernels, fast_loss
 from scale.likelihood import Estimate
 from scale.pairs import fit_pairs
 
@@ -30,14 +30,13 @@ METHODS = dict(
 def run(graph, seed, label, *, steps=520, **options):
     """One fit of the inner-product model."""
     method, gamma = split(label)
-    kernel = rank_two if graph.truth.shape[1] == 3 else rank_four
     if method == "scale":
         return fit_scale(graph, seed, steps=steps, **options)
     if method == "orderwise_pairs":
-        theta, beta, info = fit_pairs(graph, seed, kernel, gamma, steps=steps)
+        theta, beta, info = fit_pairs(graph, seed, fast_loss, gamma, steps=steps)
         return Estimate(theta, beta, {}, INNER), info
     return fit_sampled(graph, seed, method.removesuffix("_fixed"), gamma=gamma, gamma_dyad=4, final_steps=steps,
-                       update=method != "orderwise_fixed", loss=kernel)
+                       update=method != "orderwise_fixed", loss=fast_loss)
 
 
 def main():
@@ -47,7 +46,7 @@ def main():
     p.add_argument("--vertices", type=int, help="another number of vertices, for a quick trial")
     a = p.parse_args()
     design, reported = SETTINGS[a.setting], METHODS[a.setting]
-    compile_kernels(2)
+    compile_kernels()
     warm_up(run, a.methods or reported)
     for g in a.graphs:
         labels = a.methods or [label for label, last in reported.items() if g <= last]

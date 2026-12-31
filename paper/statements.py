@@ -14,7 +14,7 @@ import pandas as pd
 from common import RESULTS, ROOT, always, read, select, wins
 
 sys.path.insert(0, str(ROOT / "paper" / "figures" / "motivation"))
-from cscn_counts import counts  # noqa: E402
+from cscn_counts import DATA, counts  # noqa: E402
 
 UNDIRECTED = ("distance", "hyperbolic", "triadic", "two_part")
 STATEMENTS = []

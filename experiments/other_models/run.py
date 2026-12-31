@@ -23,12 +23,14 @@ from dataclasses import replace
 from itertools import product
 
 from scale.difference import fit_difference
-from scale.likelihood import DISTANCE, HYPERBOLIC, TRIADIC
+from scale.kernels import compile_kernels, fast_loss
+from scale.likelihood import DISTANCE, HYPERBOLIC, TRIADIC, layer_loss
 
 ORDERS = (2, 3, 4, 5)
 SIZES = tuple(product((1, 2, 3), repeat=2))
 MODELS = dict(distance=dict(target=DISTANCE), directed=dict(directed=True), two_part=dict(weighted=True),
               hyperbolic=dict(target=HYPERBOLIC), triadic=dict(target=TRIADIC))
+PRODUCT_FORM = ("distance", "directed", "two_part")
 PRODUCT = {"scale": 100, "orderwise4": 100, "uniform4": 100, "ipw4": 20}
 SAMPLED = {"difference4": 100, "difference16": 10, "difference_offsets4": 100, "difference_offsets16": 10, "working": 100,
            "orderwise4": 100, "orderwise16": 10, "uniform4": 100, "uniform16": 10, "ipw4": 20}
@@ -49,7 +51,8 @@ def run(graph, seed, label, *, steps=520, **options):
     if method == "difference":
         return fit_difference(graph, seed, gamma, ridge=RIDGE, **(dict(start=3, inner=3) if steps < 100 else {}))
     return fit_sampled(graph, seed, method.removesuffix("_unthinned"), gamma=gamma, ridge=RIDGE, final_steps=steps,
-                       apply_thinning=method != "orderwise_unthinned")
+                       apply_thinning=method != "orderwise_unthinned",
+                       loss=fast_loss if graph.target in (INNER, DISTANCE) else layer_loss)
 
 
 def main():
@@ -63,6 +66,8 @@ def main():
     if a.thinning and a.model not in ("distance", "hyperbolic", "triadic"):
         p.error("the proposal of this model is not thinned")
     reported = THINNING if a.thinning else METHODS[a.model]
+    for target, weighted in product((INNER, DISTANCE), (False, True)) if a.model in PRODUCT_FORM else ():
+        compile_kernels(target=target, weighted=weighted)
     warm_up(run, a.methods or reported, orders=((1, 1), (1, 2), (2, 2)) if a.model == "directed" else ORDERS, **design)
     for g in a.graphs:
         labels = a.methods or [label for label, last in reported.items() if g <= last]

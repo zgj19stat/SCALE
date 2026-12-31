@@ -22,5 +22,5 @@ def verify(folder):
 
 
 if __name__ == "__main__":
-    for directory in ("data/CSCN-V2", "results/cscn/validation", "results/cscn", "results", "paper"):
+    for directory in ("data/CSCN-V2", "results/cscn", "results", "paper"):
         verify(directory)

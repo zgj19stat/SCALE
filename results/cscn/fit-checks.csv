@@ -1,7 +1,0 @@
-network,method,degree_at_bound,position_at_bound,start,replayed_pg
-C,scale,50.0,0.0,,
-C,uniform,1367.0,0.0,,
-C,Full,,,6101.0,2.209650935120498e-06
-C,Full,,,6102.0,1.5403287085494472e-06
-D,Full,,,6101.0,2.3844097139238618e-06
-D,Full,,,6102.0,2.6107021660611192e-06

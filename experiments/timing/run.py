@@ -4,15 +4,15 @@
 
 CONFIG is A<n>, orders two through five on n vertices (32 to 100,000 in the article), or B<M>, orders two through M (3 to 9) on
 500 vertices. A fit stops after two hours or at 10 GiB of memory. In the article a method that reached a limit was not run at
-larger configurations of the same series: the full likelihood was run up to A128 and B3, and CINE up to A1024 and B6. Order-by-order
-sampling and uniform sampling use the compiled kernels of scale/kernels.py. Records go to OUT/timing/records.csv.gz.
+larger configurations of the same series: the full likelihood was run up to A128 and B3, and CINE up to A1024 and B6. All
+methods other than SCALE use the compiled kernels of scale/kernels.py. Records go to OUT/timing/records.csv.gz.
 """
 from experiments.common import SEED, fit_all, fit_sampled, fit_scale, generate, parser, split, warm_up, write
 from experiments.timing.limits import LimitReached, limits
 import json
 from time import perf_counter
 
-from scale.kernels import compile_kernels, rank_two
+from scale.kernels import compile_kernels, fast_loss
 
 SECONDS, GIB = 7200, 10
 
@@ -22,9 +22,7 @@ def run(graph, seed, label, *, steps=520):
     if method == "scale":
         return fit_scale(graph, seed, steps=steps)
     options = {} if gamma is None else dict(gamma=gamma)
-    if method in ("orderwise", "uniform"):
-        options["loss"] = rank_two
-    return fit_sampled(graph, seed, method, steps=steps, **options)
+    return fit_sampled(graph, seed, method, steps=steps, loss=fast_loss, **options)
 
 
 def limited(graph, seed, label):
@@ -43,7 +41,7 @@ def main():
     p.add_argument("--methods", nargs="+", default=("scale", "orderwise4", "uniform4"))
     a = p.parse_args()
     n, highest = (int(a.config[1:]), 5) if a.config[0] == "A" else (500, int(a.config[1:]))
-    compile_kernels(2)
+    compile_kernels()
     warm_up(run, a.methods)
     for g in a.graphs:
         seed = SEED + g

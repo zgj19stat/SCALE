@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption[SCALE fits to all 30,045 authors from three starts.]{SCALE fits to all 30,045 authors from three starts. The objective is the penalized negative log likelihood, and smaller is better. Times are in seconds. Bold marks the smallest objective for each hypergraph.}
+\label{tab:cs-time}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Hypergraph & Start & Iterations & Objective & Time\\
+\midrule
+Coauthorship & 1 & 298 & $467{,}289.4$ & $440.30$\\
+ & 2 & 256 & $467{,}293.2$ & $497.61$\\
+ & 3 & 279 & $\mathbf{467{,}287.2}$ & $580.18$\\
+\addlinespace[3pt]
+Citations & 1 & 782 & $\mathbf{6{,}724{,}108.2}$ & $485.57$\\
+ & 2 & 1{,}470 & $6{,}725{,}839.1$ & $735.60$\\
+ & 3 & 1{,}307 & $6{,}725{,}554.5$ & $617.22$\\
+\bottomrule
+\end{tabular*}
+\end{table}

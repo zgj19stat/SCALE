@@ -32,7 +32,7 @@ threadpool_limits(1)
 SEED = 20261211                 # graph g has seed SEED + g
 DRAWS = 1_000_000               # evaluation draws per order
 OUTPUT = Path("output")
-DETAILS = ("drift", "evaluations", "objective", "distant_trials", "nodes", "neglected", "trace", "ratio")
+DETAILS = ("diagnostic_seconds", "drift", "evaluations", "objective", "distant_trials", "nodes", "neglected", "trace", "ratio")
 
 
 # ---------------------------------------------------------------- fits
@@ -57,7 +57,8 @@ def fit_scale(graph, seed, *, steps=520, ridge=0., time_diagnostics=True, **opti
     if graph.weights is not None:
         fit_weights(n, graph.observed, graph.weights)
     end = perf_counter()
-    info["seconds"] = end - start if time_diagnostics else before + info["seconds"] + end - fitted
+    info["diagnostic_seconds"] = fitted - start - before - info["seconds"]
+    info["seconds"] = end - start - (0. if time_diagnostics else info["diagnostic_seconds"])
     return Estimate(theta, beta, {}, graph.target), info
 
 

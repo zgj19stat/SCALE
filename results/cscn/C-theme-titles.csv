@@ -1,0 +1,1193 @@
+group,hub,author_id,paper,doi,title,matches
+Z1,1,author_5063f9cdd9cfe3ff,paper_00684b8a3ab03cfb,10.1016/j.jmva.2018.12.012,Semiparametric regression for measurement error model with heteroscedastic error,
+Z1,1,author_5063f9cdd9cfe3ff,paper_01e9f806715e97b5,10.1214/13-aos1159,Calibrating Nonconvex Penalized Regression In Ultra-high Dimension,ultra high
+Z1,1,author_5063f9cdd9cfe3ff,paper_0381060e79581144,10.1016/j.jeconom.2021.05.004,Inference on covariance-mean regression,
+Z1,1,author_5063f9cdd9cfe3ff,paper_080253f026e790df,10.1111/j.1541-0420.2007.00937.x,Efficient Statistical Inference Procedures For Partially Nonlinear Models And Their Applications,
+Z1,1,author_5063f9cdd9cfe3ff,paper_083d616dba672dc6,10.1016/j.jmva.2018.06.005,Variable selection for partially linear models via partial correlation,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_0fcd65f8a7a8a4ec,,Homogeneity Structure Learning in Large-scale Panel Data with Heavy-tailed Errors,
+Z1,1,author_5063f9cdd9cfe3ff,paper_11b185b5a30e529d,10.1214/20-aos2013,Central limit theorem for linear spectral statistics of large dimensional Kendall’s rank correlation matrices and its applications,
+Z1,1,author_5063f9cdd9cfe3ff,paper_122299ad3ad5f7b3,10.1016/j.jeconom.2023.01.028,Feature-splitting algorithms for ultrahigh dimensional quantile regression,ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_12425a7e757ed838,10.1002/cjs.11268,Variable Selection And Inference Procedures For Marginal Analysis Of Longitudinal Data With Missing Observations And Covariate Measurement Error,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_164e7de7d2a31d5b,10.1111/j.1467-9868.2012.01038.x,New Local Estimation Procedure For A Non-parametric Regression Function For Longitudinal Data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_181599ae28b5b663,10.1214/16-aoas912,Feature screening for time-varying coefficient models with ultrahigh-dimensional longitudinal data,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_1b61fe2deabed477,10.5705/ss.2012.075,Semiparametric Estimation Of Conditional Heteroscedasticity Via Single-index Modeling,
+Z1,1,author_5063f9cdd9cfe3ff,paper_1d6fdafbc3232aa2,10.1080/01621459.2016.1156545,Variable Screening via Quantile Partial Correlation,
+Z1,1,author_5063f9cdd9cfe3ff,paper_2013ce4b023b3fdf,10.1198/jasa.2009.tm08013,Regularization Parameter Selections Via Generalized Information Criterion,
+Z1,1,author_5063f9cdd9cfe3ff,paper_20dba3710e067dfd,10.1198/jasa.2009.0127,Variable Selection For Partially Linear Models With Measurement Errors,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_217bed427af91e06,10.1080/01621459.2024.2310314,Model-Free Statistical Inference on High-Dimensional Data,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_25382bd296c2afd6,10.1080/01621459.2020.1840989,A Tuning-free Robust and Efficient Approach to High-dimensional Regression,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_266a730df47d1057,10.1080/10618600.2022.2143785,Regularized Linear Programming Discriminant Rule with Folded Concave Penalty for Ultrahigh-Dimensional Data,ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_26aa1d5063d5b423,10.1093/biomet/92.2.303,Vairiable Selection For Multivariate Failure Time Data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_2a456b4a20196ba1,10.1016/j.jeconom.2023.105650,Reprint: Statistical inference for linear mediation models with high-dimensional mediators and application to studying stock reaction to COVID-19 pandemic,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_2bbdff7728f0e30e,10.1080/01621459.2020.1819295,Large-Scale Datastreams Surveillance via Pattern-Oriented-Sampling,
+Z1,1,author_5063f9cdd9cfe3ff,paper_2bf3e17661778ea1,10.1214/19-aoas1310,Feature selection for generalized varying coefficient mixed-effect models with application to obesity GWAS,
+Z1,1,author_5063f9cdd9cfe3ff,paper_2d8951ad10c7cf78,10.1080/01621459.2014.998760,Ultrahigh-Dimensional Multiclass Linear Discriminant Analysis by Pairwise Sure Independence Screening,ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_2e8f6c6530f21c51,10.1080/01621459.2019.1632078,Model-Free Forward Screening Via Cumulative Divergence,
+Z1,1,author_5063f9cdd9cfe3ff,paper_34ef3deecc5bd7ac,10.5705/ss.202022.0008,Propensity Score Regression for Causal Inference With Treatment Heterogeneity,
+Z1,1,author_5063f9cdd9cfe3ff,paper_39dd0534978a0fa4,10.5705/ss.2010.199,Semiparametric Quantile Regression With High-dimensional Covariates,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_3da09258b9c6cfb9,10.1214/12-aos1045,Multivariate Varying Coefficient Model For Functional Responses,
+Z1,1,author_5063f9cdd9cfe3ff,paper_3e11378caa288388,10.1016/j.jmva.2021.104759,Inference in high dimensional linear measurement error models,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_4124d51c0fcc4929,10.1214/009053607000000802,One-step Sparse Estimates In Nonconcave Penalized Likelihood Models,sparse
+Z1,1,author_5063f9cdd9cfe3ff,paper_460e32490019917d,10.5705/ss.202017.0362,Feature Screening in Ultrahigh Dimensional Generalized Varying-coefficient Models,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_4a70e23d0578f33d,10.5705/ss.2014.171,Feature screening in ultrahigh dimensional cox's model,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_4c6cec3ff84ac96d,10.1080/01621459.2023.2187815,Variable Selection for High-Dimensional Nodal Attributes in Social Networks with Degree Heterogeneity,high dimensional | variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_4cd6fbf0fc4bb435,10.1214/23-aos2339,Rank-based indices for testing independence between two high-dimensional vectors,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_4cebd32e081e6664,10.3150/09-bej205,Variable Selection In Measurement Error Models,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_4e092ad84aa62585,10.1016/j.jeconom.2016.04.002,Local composite quantile regression smoothing for Harris recurrent Markov processes,
+Z1,1,author_5063f9cdd9cfe3ff,paper_4fc5c35afc570432,10.1214/009053607000000604,Variable Selection In Semiparametric Regression Modeling,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_50184561ad4a15c6,10.1080/01621459.2022.2142592,Projection Test for Mean Vector in High Dimensions,high dimensions
+Z1,1,author_5063f9cdd9cfe3ff,paper_53b52d58cf77f55f,10.1016/j.jeconom.2019.08.004,Ultrahigh dimensional precision matrix estimation via refitted cross validation,precision matrix | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_53f6c266380af0fc,10.1214/18-aos1761,Linear hypothesis testing for high dimensional generalized linear models,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_545a12ed7638680e,10.1080/07350015.2023.2174548,Estimations and Tests for Generalized Mediation Models with High-Dimensional Potential Mediators,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_56300b49be6d551e,10.1080/01621459.2020.1864380,Covariate Information Number for Feature Screening in Ultrahigh-Dimensional Supervised Problems,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_56f188ee8fd8895a,10.1080/01621459.2012.695654,Feature Screening Via Distance Correlation Learning,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_591b9bdd38a437db,10.1002/cjs.5550350305,A New Estimation Procedure For A Partially Nonlinear Model Via A Mixed-effects Approach,
+Z1,1,author_5063f9cdd9cfe3ff,paper_5bd842faefd038bf,10.5705/ss.2012.301,Varying Coefficient Models For Data With Auto-correlated Error Process,
+Z1,1,author_5063f9cdd9cfe3ff,paper_5fdc5ed7915a436f,10.1214/009053605000000679,Majorization Framework For Balanced Lattice Designs,
+Z1,1,author_5063f9cdd9cfe3ff,paper_6209fd651cbdf1b2,10.1214/24-aos2433,A new test for high-dimensional two-sample mean problems with consideration of correlation structure,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_63e620b534dcbd2c,10.1093/biomet/asx043,Projection correlation between two random vectors,
+Z1,1,author_5063f9cdd9cfe3ff,paper_695de53f11e1726d,10.1214/24-aos2420,Testing high-dimensional regression coefficients in linear models,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_6dedd3aa5e2a99d1,10.5705/ss.2014.049,Regularized quantile regression and robust feature screening for single index models,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_6f8da3bda3059468,10.1080/01621459.2013.850086,Feature Selection For Varying Coefficient Models With Ultrahigh-dimensional Covariates,ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_6fbc9d415754106c,10.1111/rssb.12100,Variable Selection for Support Vector Machines in Moderately High Dimensions,high dimensions | variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_71c91612c47536de,10.1080/01621459.2016.1251440,Error Variance Estimation in Ultrahigh-Dimensional Additive Models,ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_7575c31a87b763c3,10.5705/ss.2014.213,Time-varying coefficient models for joint modeling binary and continuous outcomes in longitudinal data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_7bf448ed8ae0e98a,10.1214/15-aoas808,Bayesian Group Lasso For Nonparametric Varying-coefficient Models With Application To Functional Genome-wide Association Studies,lasso
+Z1,1,author_5063f9cdd9cfe3ff,paper_7c68231595120fd5,10.1080/01621459.2022.2053136,High-Dimensional Mediation Analysis for Selecting DNA Methylation Loci Mediating Childhood Trauma and Cortisol Stress Reactivity,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_7d325cebfc6ac932,10.1080/07350015.2013.863158,Feature Screening for Ultrahigh Dimensional Categorical Data With Applications,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_7dfbe55a0f33a2fa,10.1080/01621459.2012.656014,Quantile Regression For Analyzing Heterogeneity In Ultra-high Dimension,ultra high
+Z1,1,author_5063f9cdd9cfe3ff,paper_84213beaa0f4341c,10.1016/j.jmva.2021.104733,Variable selection for partially linear models via Bayesian subset modeling with diffusing prior,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_84366ec486612f1d,10.1214/10-aos842,New Efficient Estimation And Variable Selection Methods For Semiparametric Varying-coefficient Partially Linear Models,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_84ad2f32d20c788b,10.1080/01621459.2014.905399,Comment,
+Z1,1,author_5063f9cdd9cfe3ff,paper_8b52430eedb007bf,10.1111/rssc.12123,Two-Stage Model for Time Varying Effects of Zero-Inflated Count Longitudinal Covariates with Applications in Health Behaviour Research,
+Z1,1,author_5063f9cdd9cfe3ff,paper_8d8c8a941e8c26bd,10.1080/01621459.2019.1710154,Statistical Inference for High-Dimensional Models via Recursive Online-Score Estimation,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_8d9f2125267cd0fa,10.1214/22-aoas1618,Probabilistic HIV recency classification—a logistic regression without labeled individual level training data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_8f06e3edc2ae5a94,10.1111/j.1467-9876.2011.01016.x,Flexible Semiparametric Analysis Of Longitudinal Genetic Studies By Reduced Rank Smoothing,
+Z1,1,author_5063f9cdd9cfe3ff,paper_90149766262567ff,10.1111/j.1541-0420.2008.01099.x,Weighted Wilcoxon-type Smoothly Clipped Absolute Deviation Method,
+Z1,1,author_5063f9cdd9cfe3ff,paper_91f376e329a6e1c7,10.1080/01621459.2021.2011735,Threshold Selection in Feature Screening for Error Rate Control,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_94d3fe634ea7c34c,10.1198/jasa.2009.tm09055,Local Rank Inference For Varying Coefficient Models,
+Z1,1,author_5063f9cdd9cfe3ff,paper_95d8125b171cda8f,10.1080/01621459.2014.920256,Model-free Feature Screening For Ultrahigh Dimenssional Discriminant Analysis,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_97573927cfdf97c7,10.1016/j.jeconom.2018.12.021,Portal nodes screening for large scale social networks,
+Z1,1,author_5063f9cdd9cfe3ff,paper_9a4badd01cc42fd1,10.1111/j.1467-9868.2009.00725.x,Local Composite Quantile Regression Smoothing: An Efficient And Safe Alternative To Local Polynomial Regression,
+Z1,1,author_5063f9cdd9cfe3ff,paper_9a6d9a7288f869a1,10.5705/ss.202018.0400,Feature Screening for Network Autoregression Model,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_9c1cea487d42b1b0,10.1080/07350015.2021.1971089,Varying Coefficient Mediation Model and Application to Analysis of Behavioral Economics Data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_a01ae506a6c50bad,10.1080/01621459.2022.2044334,Testing the Effects of High-Dimensional Covariates via Aggregating Cumulative Covariances,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_a15924a07ecb9c44,10.1093/biomet/asz011,Homogeneity tests of covariance matrices with high-dimensional longitudinal data,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_a171e659dc7eab09,10.1080/01621459.2021.1884561,Linear Hypothesis Testing in Linear Models With High-Dimensional Responses,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_a5ab2dc2ef22ac3f,10.1111/j.1541-0420.2010.01533.x,Prediction-based Structured Variable Selection Through The Receiver Operating Characteristic Curves,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_a673fa05ae85f383,10.1080/01621459.2014.988215,A High-dimensional Nonparametric Multivariate Test For Mean Vector,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_ae29e8e3a8ae8f4a,10.1080/01621459.2013.772897,Nonparametric Mixture Of Regression Models,
+Z1,1,author_5063f9cdd9cfe3ff,paper_b13eca6430ffd083,10.1016/j.jeconom.2022.03.001,Statistical inference for linear mediation models with high-dimensional mediators and application to studying stock reaction to COVID-19 pandemic,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_b18e64823ac09b02,10.1080/01621459.2022.2108816,Nearly Dimension-Independent Sparse Linear Bandit over Small Action Spaces via Best Subset Selection,sparse
+Z1,1,author_5063f9cdd9cfe3ff,paper_b6863c8cfbd39a64,10.1080/01621459.2020.1783274,Model-Free Feature Screening and FDR Control With Knockoff Features,feature screening | knockoff
+Z1,1,author_5063f9cdd9cfe3ff,paper_b76e8fc38f577d15,10.1214/19-aos1814,Consistent selection of the number of change-points via sample-splitting,
+Z1,1,author_5063f9cdd9cfe3ff,paper_ba8f384ba7fd378e,10.1198/016214507000000095,Analysis Of Longitudinal Data With Semiparametric Estimation Of Covariance Function,
+Z1,1,author_5063f9cdd9cfe3ff,paper_bee808f363a8339d,10.1002/cjs.11273,A semivarying joint model for longitudinal binary and continuous outcomes,
+Z1,1,author_5063f9cdd9cfe3ff,paper_c2a6ffff38a6651e,10.1080/01621459.2022.2061354,Power-Enhanced Simultaneous Test of High-Dimensional Mean Vectors and Covariance Matrices with Application to Gene-Set Testing,high dimensional | simultaneous test
+Z1,1,author_5063f9cdd9cfe3ff,paper_c44a4a3e06420247,10.1080/07350015.2023.2277172,Functional-Coefficient Quantile Regression for Panel Data with Latent Group Structure,
+Z1,1,author_5063f9cdd9cfe3ff,paper_c7e330f6972f4311,10.1214/12-aos1028,Variable Selection In Linear Mixed Effects Models,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_c848223a0d537900,10.1214/24-aos2414,Detection and estimation of structural breaks in high-dimensional functional time series,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_d51ada66f5fe0da9,10.1016/j.jeconom.2016.05.016,Testing a single regression coefficient in high dimensional linear models,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_d7333eba1a734d2f,10.1214/14-aoas771,A Fast Algorithm For Detecting Gene-gene Interactions In Genome-wide Association Studies,
+Z1,1,author_5063f9cdd9cfe3ff,paper_da1e277977c1e049,10.1093/biomet/asaa005,Empirical likelihood test for a large-dimensional mean vector,
+Z1,1,author_5063f9cdd9cfe3ff,paper_dab594b17d1ace78,10.5705/ss.202015.0473,Variable Selection via Partial Correlation,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_dacfacfdbfc608a3,10.1093/biomtc/ujae147,A likelihood approach to incorporating self-report data in HIV recency classification,
+Z1,1,author_5063f9cdd9cfe3ff,paper_def1f448d878d0fc,10.1080/01621459.2022.2077209,Causal Structural Learning on MPHIA Individual Dataset,
+Z1,1,author_5063f9cdd9cfe3ff,paper_e0aeb66d04a2e6c2,10.1214/19-aos1900,Test of significance for high-dimensional longitudinal data,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_e16db6b41ae64cb0,10.1016/j.jmva.2021.104813,An overview of tests on high-dimensional means,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_e2aaf7d1011f0a61,10.1214/15-aos1380,Global solutions to folded concave penalized nonconvex learning,
+Z1,1,author_5063f9cdd9cfe3ff,paper_e4a6c3b15bfb0318,10.1016/j.jmva.2018.12.009,Feature screening in ultrahigh-dimensional varying-coefficient Cox model,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_e68f057e9bbaab61,10.1093/biomet/asm053,Tuning Parameter Selectors For The Smoothly Clipped Absolute Deviation Method,
+Z1,1,author_5063f9cdd9cfe3ff,paper_e744c3833ade0d31,10.1080/01621459.2024.2350573,Tests for Large-Dimensional Shape Matrices via Tyler’s M Estimators,
+Z1,1,author_5063f9cdd9cfe3ff,paper_e947d7aa9c9eff7e,10.5705/ss.202015.0114,Partial linear varying multi-index coefficient model for integrative gene-environment interactions,
+Z1,1,author_5063f9cdd9cfe3ff,paper_eaf16137bbb7cb12,10.5705/ss.202014.0068,Prediction-based Termination Rule for Greedy Learning with Massive Data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_eb9e00a42ca32616,10.1080/07350015.2013.868084,Estimating Mixture of Gaussian Processes by Kernel Smoothing,
+Z1,1,author_5063f9cdd9cfe3ff,paper_ece0126455d7d1e9,10.1080/01621459.2022.2152342,Feature Screening for Interval-Valued Response with Application to Study Association between Posted Salary and Required Skills,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_eede0dc7b38d072e,10.1214/009053605000000200,Variable Selection Using Mm Algorithms,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_f4384e0df4b3b493,10.1198/jasa.2011.tm10563,Model-free Feature Screening For Ultrahigh-dimensional Data,feature screening | ultrahigh
+Z1,1,author_5063f9cdd9cfe3ff,paper_f46bc1deac632064,10.1111/j.1541-0420.2005.00490.x,Quadratic Inference Functions For Varying-coefficient Models With Longitudinal Data,
+Z1,1,author_5063f9cdd9cfe3ff,paper_f7f7543c2af526c7,10.1214/18-aos1779,Hypothesis testing on linear structures of high-dimensional covariance matrix,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_f82e100b0d86ecb9,10.5705/ss.202016.0401,Asymptotic Behavior of Cox's Partial Likelihood and its Application to Variable Selection,variable selection
+Z1,1,author_5063f9cdd9cfe3ff,paper_f9ff77b50e8f9dd5,10.1080/01621459.2022.2063130,Model-Free Conditional Feature Screening with FDR Control,feature screening
+Z1,1,author_5063f9cdd9cfe3ff,paper_fbb296af216a373a,10.1080/01621459.2024.2428467,A Novel Approach of High Dimensional Linear Hypothesis Testing Problem,high dimensional
+Z1,1,author_5063f9cdd9cfe3ff,paper_fcf690047397f452,10.1214/10-aos835,Estimation And Testing For Partially Linear Single-index Models,
+Z1,1,author_5063f9cdd9cfe3ff,paper_fd75c7c2fa647f0b,10.5705/ss.202022.0377,Invariance Principle and Clt for the Spiked Eigenvalues of Large-dimensional Fisher Matrices and Applications,
+Z1,1,author_5063f9cdd9cfe3ff,paper_fdee27c455a5ff50,10.5705/ss.2012.230,A Note On A Nonparametric Regression Test Through Penalized Splines,
+Z1,1,author_5063f9cdd9cfe3ff,paper_final_d378352c87733805,10.5705/ss.202020.0254,A ROBUST CONSISTENT INFORMATION CRITERION FOR MODEL SELECTION BASED ON EMPIRICAL LIKELIHOOD,
+Z1,1,author_5063f9cdd9cfe3ff,paper_wosx_03c6e4527fff457b,,NONPARAMETRIC COVARIANCE MODEL,
+Z1,1,author_5063f9cdd9cfe3ff,paper_wosx_585e9785cc564d4a,10.1016/j.jmva.2004.01.010,Evaluation of reproducibility for paired functional data,
+Z1,2,author_b2cbffd57da15b74,paper_013ecdefbe3a4728,10.1016/j.jeconom.2020.06.012,Bayesian factor-adjusted sparse regression,sparse
+Z1,2,author_b2cbffd57da15b74,paper_04f4c3d3e39ea2ea,10.1198/016214507000001067,Multi-scale Jump And Volatility Analysis For High-frequency Financial Data,
+Z1,2,author_b2cbffd57da15b74,paper_0566426ba46a69df,10.1198/016214504000001439,Nonparametric Inferences For Additive Models,
+Z1,2,author_b2cbffd57da15b74,paper_06520609f8c01c13,10.1214/009053605000000796,Local Partial-likelihood Estimation For Lifetime Data,
+Z1,2,author_b2cbffd57da15b74,paper_067273d979997b70,10.1214/23-aos2304,Bridging factor and sparse models,sparse
+Z1,2,author_b2cbffd57da15b74,paper_07782240633b2981,10.1111/rssb.12204,Estimation of the False Discovery Proportion with Unknown Dependence,false discovery
+Z1,2,author_b2cbffd57da15b74,paper_0847fefdf8eb94fc,10.1287/opre.2022.0342,Model-Based Reinforcement Learning for Offline Zero-Sum Markov Games,
+Z1,2,author_b2cbffd57da15b74,paper_0b0bc8326adb9341,10.1080/07350015.2015.1052458,Incorporating Global Industrial Classification Standard Into Portfolio Allocation: A Simple Factor-Based Large Covariance Matrix Estimator With High-Frequency Data,
+Z1,2,author_b2cbffd57da15b74,paper_0d83c6454860030c,10.1287/mnsc.2022.01468,How Much Can Machines Learn Finance from Chinese Text Data?,
+Z1,2,author_b2cbffd57da15b74,paper_0e0eb1c155241c33,10.1214/11-aos944,High-dimensional Covariance Matrix Estimation In Approximate Factor Models,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_12021431e80a0ac3,10.1198/016214504000001781,Semilinear High-dimensional Model For Normalization Of Microarray Data: A Theoretical Analysis And Partial Consistency,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_13fc092c9619d7e3,10.1080/01621459.2016.1256815,Embracing the Blessing of Dimensionality in Factor Models,
+Z1,2,author_b2cbffd57da15b74,paper_13fcc4ef1ecdbd91,10.1214/13-aos1198,Strong Oracle Optimality Of Folded Concave Penalized Estimation,
+Z1,2,author_b2cbffd57da15b74,paper_14b02683fb1bcf42,10.1214/10-aos848,Multiple Testing Via Fdrl For Large-scale Imaging Data,multiple testing
+Z1,2,author_b2cbffd57da15b74,paper_1571938d2021ade6,10.1214/21-aos2116,Canonical thresholding for nonsparse high-dimensional linear regression,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_183294c2d6323f82,10.1080/01621459.2021.2004895,Do We Exploit all Information for Counterfactual Analysis? Benefits of Factor Models and Idiosyncratic Correction,
+Z1,2,author_b2cbffd57da15b74,paper_1adf6c03b0ae0457,10.1214/18-aos1713,Distributed estimation of principal eigenspaces,
+Z1,2,author_b2cbffd57da15b74,paper_1bb458f1b7c8bcbb,10.1214/09-aos720,Sparsistency And Rates Of Convergence In Large Covariance Matrix Estimation,sparsistency
+Z1,2,author_b2cbffd57da15b74,paper_1ce9fc095e2c71ec,10.1111/j.1467-9868.2008.00654.x,Modelling Multivariate Volatilities Via Conditionally Uncorrelated Components,
+Z1,2,author_b2cbffd57da15b74,paper_1f662a7f783c7a27,10.1214/09-aos713,Local Quasi-likelihood With A Parametric Guide,
+Z1,2,author_b2cbffd57da15b74,paper_2009ebca1d9730a9,10.1080/01621459.2024.2316364,Ranking Inferences Based on the Top Choice of Multiway Comparisons,
+Z1,2,author_b2cbffd57da15b74,paper_26aa1d5063d5b423,10.1093/biomet/92.2.303,Vairiable Selection For Multivariate Failure Time Data,
+Z1,2,author_b2cbffd57da15b74,paper_2720b8eee45a7fc5,10.1214/16-aos1490,Peter Hall’s contributions to nonparametric function estimation and modeling,
+Z1,2,author_b2cbffd57da15b74,paper_278bb226609ce09b,10.1093/jrsssb/qkae001,Semi-parametric tensor factor analysis by iteratively projected singular value decomposition,
+Z1,2,author_b2cbffd57da15b74,paper_27d8a9a9aa46a1d5,10.1214/07-aos504,High-dimensional Classification Using Features Annealed Independence Rules,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_287be5d8061536c6,10.1214/24-aos2428,How do noise tails impact on deep ReLU networks?,
+Z1,2,author_b2cbffd57da15b74,paper_28f871628d529893,10.1214/15-aos1364,Projected principal component analysis in factor models,
+Z1,2,author_b2cbffd57da15b74,paper_295ab9eeb3fe51a1,10.1016/j.jeconom.2019.04.026,Generalized high-dimensional trace regression via nuclear norm regularization,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_29edce7369bbfabb,10.1214/15-aos1357,Estimation Of Functionals Of Sparse Covariance Matrices,sparse
+Z1,2,author_b2cbffd57da15b74,paper_2a2b709e51a3460f,10.1080/01621459.2020.1840990,Asymptotic Theory of Eigenvectors for Random Matrices With Diverging Spikes,
+Z1,2,author_b2cbffd57da15b74,paper_2acb1af472142ce8,10.1214/20-aos1963,Asymmetry helps: Eigenvalue and eigenvector analyses of asymmetrically perturbed low-rank matrices,
+Z1,2,author_b2cbffd57da15b74,paper_2eb84c891ba30198,10.1198/016214506000001374,Partially Linear Hazard Regression For Multivariate Survival Data,
+Z1,2,author_b2cbffd57da15b74,paper_2fc619e66e7fecde,10.1214/12-aoas609,Multiscale Adaptive Smoothing Models For The Hemodynamic Response Function In Fmri,
+Z1,2,author_b2cbffd57da15b74,paper_319c1c9f16231b06,10.1080/01621459.2022.2096038,Measuring Housing Vitality from Multi-Source Big Data and Machine Learning,
+Z1,2,author_b2cbffd57da15b74,paper_320a5704e4853a25,10.1198/jasa.2009.0114,A Design-adaptive Local Polynomial Estimator For The Errors-in-variables Problem,
+Z1,2,author_b2cbffd57da15b74,paper_32220b6e57c6663c,10.1214/23-aos2322,Robust high-dimensional tuning free multiple testing,high dimensional | multiple testing
+Z1,2,author_b2cbffd57da15b74,paper_34be0860c11d27d5,10.1080/01621459.2024.2375037,Robust Matrix Completion with Heavy-Tailed Noise,
+Z1,2,author_b2cbffd57da15b74,paper_3607623f4f99b1e4,10.5705/ss.202018.0230,Structured Correlation Detection with Application to Colocalization Analysis in Dual-Channel Fluorescence Microscopic Imaging,
+Z1,2,author_b2cbffd57da15b74,paper_37a9b854b00cb191,10.1214/14-aos1243,Covariate Assisted Screening And Estimation,
+Z1,2,author_b2cbffd57da15b74,paper_3903c80401ebd922,10.1016/j.jeconom.2022.10.005,Community network auto-regression for high-dimensional time series,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_39dc9efbf890f4e0,10.1214/13-aos1202,Endogeneity In High Dimensions,high dimensions
+Z1,2,author_b2cbffd57da15b74,paper_3e3ae5dfd69aa2fe,10.1214/20-aos1980,A shrinkage principle for heavy-tailed data: High-dimensional robust low-rank matrix recovery,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_3f43e418beac8235,10.1080/01621459.2020.1831927,Learning Latent Factors From Diversified Projections and Its Applications to Over-Estimated and Weak Factors,
+Z1,2,author_b2cbffd57da15b74,paper_4192c3b392ab35f7,10.1080/01621459.2012.656041,Vast Volatility Matrix Estimation Using High-frequency Data For Portfolio Selection,
+Z1,2,author_b2cbffd57da15b74,paper_43c63dc1d779d63e,10.5705/ss.202017.0027,Partial Consistency with Sparse Incidental Parameters,sparse
+Z1,2,author_b2cbffd57da15b74,paper_46248ef2fe510bca,10.1214/13-aos1191,Adaptive Robust Variable Selection,variable selection
+Z1,2,author_b2cbffd57da15b74,paper_468f87f24c2153e7,10.1016/j.jeconom.2023.105514,Adaptive robust large volatility matrix estimation based on high-frequency financial data,
+Z1,2,author_b2cbffd57da15b74,paper_48d7db03d24ce7d7,10.1016/j.jeconom.2018.12.019,Structured volatility matrix estimation for non-synchronized high-frequency financial data,
+Z1,2,author_b2cbffd57da15b74,paper_48fc288352a1a8a5,10.1214/19-aos1854,Entrywise eigenvector analysis of random matrices with low expected rank,
+Z1,2,author_b2cbffd57da15b74,paper_498725ebcc68c00c,10.1080/01621459.2021.1969238,Communication-Efficient Accurate Statistical Estimation,
+Z1,2,author_b2cbffd57da15b74,paper_49ff9ecbfee8fc93,10.1080/01621459.2022.2044824,Understanding Implicit Regularization in Over-Parameterized Single Index Model,
+Z1,2,author_b2cbffd57da15b74,paper_525960fe7bd9b81b,10.1080/01621459.2022.2128359,Policy Optimization Using Semiparametric Models for Dynamic Pricing,
+Z1,2,author_b2cbffd57da15b74,paper_5861064b03bd1510,10.1080/01621459.2021.1970569,Statistical Inference for High-Dimensional Matrix-Variate Factor Models,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_58d3df94259c1077,10.1016/j.jeconom.2011.06.014,Testing and detecting jumps based on a discretely observed process,
+Z1,2,author_b2cbffd57da15b74,paper_599bc74e9db8463a,10.1080/01621459.2018.1527700,Farm Test: Factor-Adjusted Robust Multiple Testing With Approximate False Discovery Control,false discovery | multiple testing
+Z1,2,author_b2cbffd57da15b74,paper_5b194fcd7e21163a,10.1214/16-aos1487,Asymptotics of empirical eigenstructure for high dimensional spiked covariance,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_5b2712ecd76be383,10.1016/j.jeconom.2019.12.016,A projection-based conditional dependence measure with applications to high-dimensional undirected graphical models,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_5d2b40e7e653f289,10.1214/09-aos753,Estimation In Additive Models With Highly Or Nonhighly Correlated Covariates,
+Z1,2,author_b2cbffd57da15b74,paper_5d54d07111dd5264,10.1080/07350015.2016.1152968,What Does the Volatility Risk Premium Say About Liquidity Provision and Demand for Hedging Tail Risk?,
+Z1,2,author_b2cbffd57da15b74,paper_62b9be97d8e58dac,10.1214/17-aos1568,I-LAMM for sparse learning: Simultaneous control of algorithmic complexity and statistical error,sparse
+Z1,2,author_b2cbffd57da15b74,paper_664446a86af1ebab,10.1214/17-aos1587,Distributed testing and estimation under sparse high dimensional models,high dimensional | sparse
+Z1,2,author_b2cbffd57da15b74,paper_671e7c1cbae1b239,10.1080/01621459.2016.1240082,Estimation of the Continuous and Discontinuous Leverage Effects,
+Z1,2,author_b2cbffd57da15b74,paper_68b1e835e12e91e2,10.1198/jasa.2009.tm08198,Nonparametric Transition-based Tests For Jump Diffusions,
+Z1,2,author_b2cbffd57da15b74,paper_6a6c1fd0fe3baae2,10.1214/22-aos2196,An ℓp theory of PCA and spectral clustering,
+Z1,2,author_b2cbffd57da15b74,paper_6be2f8677373b7fd,10.1111/j.1467-9868.2008.00674.x,Sure Independence Screening For Ultrahigh Dimensional Feature Space,ultrahigh
+Z1,2,author_b2cbffd57da15b74,paper_6d11f25540b9c8cf,10.1016/j.jeconom.2008.09.017,High dimensional covariance matrix estimation using a factor model,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_71c91612c47536de,10.1080/01621459.2016.1251440,Error Variance Estimation in Ultrahigh-Dimensional Additive Models,ultrahigh
+Z1,2,author_b2cbffd57da15b74,paper_73bf1366551649c3,10.1111/rssb.12505,Simple: Statistical Inference on Membership Profiles in Large Networks,
+Z1,2,author_b2cbffd57da15b74,paper_7775aee8101ceb27,10.1080/07350015.2022.2099871,Can a Machine Correct Option Pricing Models?,
+Z1,2,author_b2cbffd57da15b74,paper_78efc463a9ffb1fd,10.1214/009053606000001145,Hazard Models With Varying Coefficients For Multivariate Failure Time Data,
+Z1,2,author_b2cbffd57da15b74,paper_7907fcbdd3a6829e,10.1214/08-aos662,A Semiparametric Model For Cluster Data,
+Z1,2,author_b2cbffd57da15b74,paper_7b2d7cb256b58694,10.1214/14-aos1307,Quadro: A Supervised Dimension Reduction Method Via Rayleigh Quotient Optimization,
+Z1,2,author_b2cbffd57da15b74,paper_7db5b431c5e2cabb,10.1016/j.jeconom.2018.09.003,Robust covariance estimation for approximate factor models,
+Z1,2,author_b2cbffd57da15b74,paper_7e119cea6207f1d1,10.1198/016214508000000742,Semiparametric Estimation Of Covariance Matrixes For Longitudinal Data,
+Z1,2,author_b2cbffd57da15b74,paper_80112d6906b431a4,10.1080/07350015.2021.2002159,Optimal Covariate Balancing Conditions in Propensity Score Estimation,
+Z1,2,author_b2cbffd57da15b74,paper_803dfa4ce21e16c3,10.1214/07-aos544,Profile-kernel Likelihood Inference With Diverging Number Of Parameters,
+Z1,2,author_b2cbffd57da15b74,paper_828e7e4ea49e0d22,10.1111/j.1467-9868.2011.01005.x,Variance Estimation Using Refitted Cross-validation In Ultrahigh Dimensional Regression,ultrahigh
+Z1,2,author_b2cbffd57da15b74,paper_834e6cee0de3eb99,10.1016/j.jeconom.2017.08.009,Sufficient forecasting using factor models,
+Z1,2,author_b2cbffd57da15b74,paper_8375c343ab44fe13,10.1080/01621459.2014.892882,Homogeneity Pursuit,
+Z1,2,author_b2cbffd57da15b74,paper_83d83e7c399b1f61,10.1016/j.jeconom.2020.07.002,Augmented factor models with applications to validating market risk factors and forecasting bond risk premia,
+Z1,2,author_b2cbffd57da15b74,paper_83fdfd896700bdf3,10.1080/01621459.2012.720478,Estimating False Discovery Proportion Under Arbitrary Covariance Dependence,false discovery
+Z1,2,author_b2cbffd57da15b74,paper_87f31fc32dc7f49f,10.1214/10-aos798,Sure Independence Screening In Generalized Linear Models With Np-dimensionality,
+Z1,2,author_b2cbffd57da15b74,paper_880285d1d9d5f2e0,10.1111/j.1541-0420.2009.01222.x,Nonparametric Modeling Of Longitudinal Covariance Structure In Functional Mapping Of Quantitative Trait Loci,
+Z1,2,author_b2cbffd57da15b74,paper_892b6b018dfbdbe5,10.1080/01621459.2014.893885,Multi-agent Inference In Social Networks: A Finite Population Learning Approach,
+Z1,2,author_b2cbffd57da15b74,paper_8bae1bb90dcde737,10.1111/rssb.12168,High Dimensional Semiparametric Latent Graphical Model for Mixed Data,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_8dce8e48b26bef93,10.1198/016214507000000969,"To How Many Simultaneous Hypothesis Tests Can Normal, Student's T Or Bootstrap Calibration Be Applied?",
+Z1,2,author_b2cbffd57da15b74,paper_8f976c0361d704ec,10.1016/j.jeconom.2018.10.003,Factor GARCH-Itô models for high-frequency data with application to large volatility matrix prediction,
+Z1,2,author_b2cbffd57da15b74,paper_905b5c250aaaa9b1,10.1214/24-aos2366,Inference for heteroskedastic PCA with missing data,
+Z1,2,author_b2cbffd57da15b74,paper_91431d856685029f,10.1111/rssb.12016,Large Covariance Estimation By Thresholding Principal Orthogonal Complements,
+Z1,2,author_b2cbffd57da15b74,paper_944f632bc6d17a03,10.1080/01621459.2020.1825448,Estimating Number of Factors by Adjusted Eigenvalues Thresholding,
+Z1,2,author_b2cbffd57da15b74,paper_984ec565cf3c38b1,10.1080/01621459.2023.2271605,Factor Augmented Sparse Throughput Deep ReLU Neural Networks for High Dimensional Regression,high dimensional | sparse
+Z1,2,author_b2cbffd57da15b74,paper_987b60725dda899e,10.1214/11-aos911,Regularization For Cox's Proportional Hazards Model With Np-dimensionality,
+Z1,2,author_b2cbffd57da15b74,paper_99d253b41a8d2981,10.1080/01621459.2023.2169700,Are Latent Factor Regression and Sparse Regression Adequate?,sparse
+Z1,2,author_b2cbffd57da15b74,paper_9a532670a4e74b26,10.1080/01621459.2014.881742,Spatially Varying Coefficient Model For Neuroimaging Data With Jump Discontinuities,
+Z1,2,author_b2cbffd57da15b74,paper_9b60a97955cdcfbc,10.1080/01621459.2021.1901717,The Interplay of Demographic Variables and Social Distancing Scores in Deep Prediction of U.S. COVID-19 Cases,
+Z1,2,author_b2cbffd57da15b74,paper_9ce53de1bbc7a907,10.1093/biomet/asy011,Robust estimation of high-dimensional covariance and precision matrices,high dimensional | precision matrices
+Z1,2,author_b2cbffd57da15b74,paper_9f71371105e407bc,10.1198/jasa.2009.ap08171,Option Pricing With Model-guided Nonparametric Methods,
+Z1,2,author_b2cbffd57da15b74,paper_a383b04096ac8abe,10.1214/24-aos2435,Environment invariant linear least squares,
+Z1,2,author_b2cbffd57da15b74,paper_a53732c8e0dd8584,10.1080/07350015.2013.840239,Quasi-Maximum Likelihood Estimation of GARCH Models With Heavy-Tailed Likelihoods,
+Z1,2,author_b2cbffd57da15b74,paper_a77d6a886d64a384,10.1080/01621459.2013.879828,Nonparametric Independence Screening In Sparse Ultra-high-dimensional Varying Coefficient Models,sparse | ultra high
+Z1,2,author_b2cbffd57da15b74,paper_a87606af15405d2f,10.1111/j.1467-9868.2010.00764.x,Penalized Composite Quasi-likelihood For Ultrahigh Dimensional Variable Selection,ultrahigh | variable selection
+Z1,2,author_b2cbffd57da15b74,paper_ab1a26ee181af239,10.1111/j.1467-9868.2007.00630.x,Partially Linear Hazard Regression With Varying Coefficients For Multivariate Survival Data,
+Z1,2,author_b2cbffd57da15b74,paper_ae5775b2c84c7d84,10.1080/01621459.2018.1543124,Adaptive Huber Regression,
+Z1,2,author_b2cbffd57da15b74,paper_b55397d2caaefffb,10.3150/09-bej231,Varying-coefficient Functional Linear Regression,
+Z1,2,author_b2cbffd57da15b74,paper_b65ee3068516b131,10.1111/rssb.12166,Estimation of High Dimensional Mean Regression in the Absence of Symmetry and Light Tail Assumptions,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_b7dd682a457a3708,10.1080/01621459.2021.1956501,Convex and Nonconvex Optimization Are Both Minimax-Optimal for Noisy Blind Deconvolution Under Random Designs,
+Z1,2,author_b2cbffd57da15b74,paper_ba8f384ba7fd378e,10.1198/016214507000000095,Analysis Of Longitudinal Data With Semiparametric Estimation Of Covariance Function,
+Z1,2,author_b2cbffd57da15b74,paper_bd76c26646a4f070,10.1111/rssb.12092,Sparsifying The Fisher Linear Discriminant By Rotation,sparsifying
+Z1,2,author_b2cbffd57da15b74,paper_bfd6d6e850ea53c6,10.1214/17-aos1575,Are discoveries spurious? Distributions of maximum spurious correlations and their applications,
+Z1,2,author_b2cbffd57da15b74,paper_c4f9b93026869051,10.1214/09-aos763,Nonparametric Tests Of The Markov Hypothesis In Continuous-time Models,
+Z1,2,author_b2cbffd57da15b74,paper_c864a786eebf464c,10.1016/j.jeconom.2015.02.015,Risks of large portfolios,
+Z1,2,author_b2cbffd57da15b74,paper_cfebf363b7eb4669,10.1080/01621459.2015.1005212,Feature Augmentation via Nonparametrics and Selection (FANS) in High-Dimensional Classification,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_d10c61740dbf9f94,10.1198/016214507000000176,Dynamic Integration Of Time- And State-domain Methods For Volatility Estimation,
+Z1,2,author_b2cbffd57da15b74,paper_d149e42705583077,10.3150/bj/1137421639,Profile Likelihood Inferences On Semiparametric Varying-coefficient Partially Linear Models,
+Z1,2,author_b2cbffd57da15b74,paper_d153a37112725dca,10.1198/016214506000000681,Comment,
+Z1,2,author_b2cbffd57da15b74,paper_d499231748418f32,10.1198/jasa.2011.tm09779,Nonparametric Independence Screening In Sparse Ultra-high-dimensional Additive Models,sparse | ultra high
+Z1,2,author_b2cbffd57da15b74,paper_d6ba632876c1c91a,10.1214/21-aos2066,"Bridging convex and nonconvex optimization in robust PCA: Noise, outliers and missing data",
+Z1,2,author_b2cbffd57da15b74,paper_d963fdcab430412d,10.1080/01621459.2012.682825,Vast Portfolio Selection With Gross-exposure Constraints,
+Z1,2,author_b2cbffd57da15b74,paper_dc50621ba7cbba13,10.1080/01621459.2015.1092974,Conditional Sure Independence Screening,
+Z1,2,author_b2cbffd57da15b74,paper_e1844d122db1f727,10.1214/19-aos1932,Testability of high-dimensional linear models with nonsparse structures,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_e4a32d9be5a3acdf,10.1214/18-aos1745,Spectral method and regularized MLE are both optimal for top-$K$ ranking,
+Z1,2,author_b2cbffd57da15b74,paper_e4d775195316b957,10.1214/17-aos1606,A new perspective on robust $M$-estimation: Finite sample theory and applications to dependence-adjusted multiple testing,multiple testing
+Z1,2,author_b2cbffd57da15b74,paper_e7218b06037f5a9c,10.3982/ecta12749,Power Enhancement in High-Dimensional Cross-Sectional Tests,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_e83c24a9d13a5483,10.1016/j.jeconom.2020.01.006,Factor-adjusted regularized model selection,
+Z1,2,author_b2cbffd57da15b74,paper_ec47e9a5d1c1b584,10.1214/17-aos1588,Large covariance estimation through elliptical factor models,
+Z1,2,author_b2cbffd57da15b74,paper_f0c334d53035aa7f,10.1111/j.1467-9868.2012.01029.x,A Road To Classification In High Dimensional Space: The Regularized Optimal Affine Discriminant,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_f20ec797c4edd13d,10.1214/08-aoas215,Network Exploration Via The Adaptive Lasso And Scad Penalties,lasso
+Z1,2,author_b2cbffd57da15b74,paper_f2424686dacadd07,10.1198/jasa.2010.tm10163,High-frequency Covariance Estimates With Noisy And Asynchronous Financial Data,
+Z1,2,author_b2cbffd57da15b74,paper_f50d921dff8d59e7,10.1016/j.jeconom.2023.105564,Simultaneous estimation and group identification for network vector autoregressive model with heterogeneous nodes,
+Z1,2,author_b2cbffd57da15b74,paper_f5b5b8a3c14c7c85,10.1080/01621459.2017.1340888,Robust High-Dimensional Volatility Matrix Estimation for High-Frequency Factor Model,high dimensional
+Z1,2,author_b2cbffd57da15b74,paper_f6965c11426ffe34,10.1214/24-aos2442,Deep neural networks for nonparametric interaction models with diverging dimension,
+Z1,2,author_b2cbffd57da15b74,paper_f9ca26ac9b5ab343,10.1080/01621459.2015.1113973,Multitask Quantile Regression Under the Transnormal Model,
+Z1,2,author_b2cbffd57da15b74,paper_fdad9624e75a99df,10.1016/j.jeconom.2016.05.008,Robust inference of risks of large portfolios,
+Z1,2,author_b2cbffd57da15b74,paper_fede0ffb3b07a047,10.1214/10-aos802,Nonparametric Estimation Of Genewise Variance For Microarray Data,
+Z1,2,author_b2cbffd57da15b74,paper_ffe892a3b7819727,10.1214/18-ejs1466,Heterogeneity adjustment with applications to graphical model inference,
+Z1,2,author_b2cbffd57da15b74,paper_wosx_63434eebe8729250,10.5705/ss.202021.0031,DISTRIBUTED SUFFICIENT DIMENSION REDUCTION FOR HETEROGENEOUS MASSIVE DATA,
+Z1,2,author_b2cbffd57da15b74,paper_wosx_d071cb4fcf037e4a,,A SELECTIVE OVERVIEW OF VARIABLE SELECTION IN HIGH DIMENSIONAL FEATURE SPACE,high dimensional | variable selection
+Z1,2,author_b2cbffd57da15b74,paper_wosx_e099fc7e035e2bb4,,Local quasi-likelihood estimation with data missing at random,
+Z1,2,author_b2cbffd57da15b74,paper_wosx_fa3533783f9515ee,,Design-adaptive minimax local linear regression for longitudinal/clustered data,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_0777d128aab633b4,,Convex Neural Networks,neural
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_0c4b8207a1f68fc6,,Revisiting Natural Gradient for Deep Networks,deep
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_21457b4e6443a2e1,,A Closer Look at Memorization in Deep Networks,deep
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_244108d8405be2d9,,Noisy Activation Functions,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_426f050467485e23,,On the difficulty of training recurrent neural networks,neural
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_4a8a8e8e8c6cef2b,,Wasserstein Dependency Measure for Representation Learning,learning
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_57c99c8351fb5317,,Identifying and attacking the saddle point problem in high-dimensional non-convex optimization,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_5f595a311dff681b,,An Infinite Factor Model Hierarchy Via a Noisy-Or Mechanism,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_6cc4c082a7ea3930,,On the Number of Linear Regions of Deep Neural Networks,deep | neural
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_850a90af2d92d6a9,,Neural Machine Translation by Jointly Learning to Align and Translate,learning | neural
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_90c485538b97b025,,Learning deep representations by mutual information estimation and maximization,deep | learning
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_9396659b6a6606c7,,The Curse of Highly Variable Functions for Local Kernel Machines,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_94e719763dcdeed7,,Reweighted Wake-Sleep,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_a9b4fd783ec59492,,Greedy Layer-Wise Training of Deep Networks,deep
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_aca9ed0a6062667c,,Zoneout: Regularizing RNNs by Randomly Preserving Hidden Activations,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_ae767fe152900107,,Bayesian Model-Agnostic Meta-Learning,learning
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_b259873d92e2ae5a,,Manifold Mixup: Better Representations by Interpolating Hidden States,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_c0306c34b8d784db,,Mutual Information Neural Estimation,neural
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_c202571c946d7e65,,A Recurrent Latent Variable Model for Sequential Data,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_c21084ff5d0587d9,10.1109/tpami.2013.50,Representation Learning: A Review and New Perspectives,learning
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_cdd91f7f84cdf5af,,Algorithms for Hyper-Parameter Optimization,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_d7048ce8ddbe6cbb,,Your GAN is Secretly an Energy-based Model and You Should Use Discriminator Driven Latent Sampling,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_e8bfc6eecae539ae,,Generative Adversarial Nets,adversarial
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_ee08421a751ddaea,,Topmoumoute Online Natural Gradient Algorithm,
+Z2,1,author_cs_official_eae9f33b23fb4894,paper_f8ff8692261672bd,,Attention-Based Models for Speech Recognition,
+Z2,2,author_c598800082013e37,paper_00f5bd9ad7aa3aa3,,"On Separability of Loss Functions, and Revisiting Discriminative Vs Generative Models",
+Z2,2,author_c598800082013e37,paper_04729b72c7781fe7,,Sparse Inverse Covariance Matrix Estimation Using Quadratic Approximation,
+Z2,2,author_c598800082013e37,paper_2176a7cb2f9d6ffb,,Dirty Statistical Models,
+Z2,2,author_c598800082013e37,paper_22754d81a1af4337,,On Poisson Graphical Models,
+Z2,2,author_c598800082013e37,paper_2798619d5704a0b7,,On Learning Discrete Graphical Models using Greedy Methods,learning
+Z2,2,author_c598800082013e37,paper_2817da8398acc722,,The Expxorcist: Nonparametric Graphical Models Via Conditional Exponential Densities,
+Z2,2,author_c598800082013e37,paper_2d07669b38e503fa,,Learning latent causal graphs via mixture oracles,learning
+Z2,2,author_c598800082013e37,paper_368a4adee236d155,,Conditional Random Fields via Univariate Exponential Families,
+Z2,2,author_c598800082013e37,paper_3ae50029fee24dc5,,Exponential Family Matrix Completion under Structural Constraints,
+Z2,2,author_c598800082013e37,paper_3f723c0eddd428b8,10.1214/11-aoas476,Encoding And Decoding V1 Fmri Responses To Natural Images With Sparse Nonparametric Models,
+Z2,2,author_c598800082013e37,paper_4dc384973ead922a,,Vector-Space Markov Random Fields via Exponential Families,
+Z2,2,author_c598800082013e37,paper_4e14b900c05181de,,Identifiability of deep generative models without auxiliary information,deep
+Z2,2,author_c598800082013e37,paper_5155d1f257856acd,,Elementary Estimators for High-Dimensional Linear Regression,
+Z2,2,author_c598800082013e37,paper_5c6033c9cbc64286,10.1111/j.1467-9868.2009.00718.x,Sparse Additive Models,
+Z2,2,author_c598800082013e37,paper_5dc9fba33ac94b82,,The Sample Complexity of Semi-Supervised Learning with Nonparametric Mixture Models,learning
+Z2,2,author_c598800082013e37,paper_5dee169727259539,,Collaborative Filtering with Graph Information: Consistency and Scalable Methods,
+Z2,2,author_c598800082013e37,paper_60b4e6d9fbd96a9f,10.1111/rssb.12364,Robust Estimation via Robust Gradient Estimation,
+Z2,2,author_c598800082013e37,paper_6c36172829fb221a,,High-Dimensional Graphical Model Selection Using ell_1-Regularized Logistic Regression,
+Z2,2,author_c598800082013e37,paper_71ec5412000e6ae7,,Graphical Models via Generalized Linear Models,
+Z2,2,author_c598800082013e37,paper_771a0afeede5cad0,,DAGs with NO TEARS: Continuous Optimization for Structure Learning,learning
+Z2,2,author_c598800082013e37,paper_7896b18b6d41b963,,Square Root Graphical Models: Multivariate Generalizations of Univariate Exponential Families that Permit Positive Dependencies,
+Z2,2,author_c598800082013e37,paper_7c815b0896410732,,Class-Weighted Classification: Trade-offs and Robust Approaches,
+Z2,2,author_c598800082013e37,paper_825e7d0403083d3f,,Large Scale Distributed Sparse Precision Estimation,
+Z2,2,author_c598800082013e37,paper_85670d5c829467b6,,SpAM: Sparse Additive Models,
+Z2,2,author_c598800082013e37,paper_87db5225b101731f,,Proximal Quasi-Newton for Computationally Intensive L1-regularized M-estimators,
+Z2,2,author_c598800082013e37,paper_8b9d4df25538c4a2,,BIG & QUIC: Sparse Inverse Covariance Estimation for a Million Variables,
+Z2,2,author_c598800082013e37,paper_8f6d90659192d024,,Nonparametric sparse hierarchical models describe V1 fMRI responses to natural images,
+Z2,2,author_c598800082013e37,paper_920a2904f7755eac,,A Dirty Model for Multi-task Learning,learning
+Z2,2,author_c598800082013e37,paper_9498f9ded1812a46,10.5555/3122009.3242012,Cost-sensitive learning with noisy labels,learning
+Z2,2,author_c598800082013e37,paper_94ed8dd2077b7e66,,On Completeness-aware Concept-Based Explanations in Deep Neural Networks,deep | neural
+Z2,2,author_c598800082013e37,paper_995d08380519877e,,Deep Density Destructors,deep
+Z2,2,author_c598800082013e37,paper_9d7d58ad6cee671f,,Greedy Algorithms for Structurally Constrained High Dimensional Problems,
+Z2,2,author_c598800082013e37,paper_9d96d978498705d5,,Learning Graphs with a Few Hubs,learning
+Z2,2,author_c598800082013e37,paper_ab0c0bdf9db21fcb,,Model Selection in Gaussian Graphical Models: High-Dimensional Consistency of boldmathell_1-regularized MLE,
+Z2,2,author_c598800082013e37,paper_ac589b57ab46cd0f,,Beyond Sub-Gaussian Measurements: High-Dimensional Structured Estimation with Sub-Exponential Designs,
+Z2,2,author_c598800082013e37,paper_b14fb5e3718d9420,10.1214/09-aos691,High-dimensional Ising Model Selection Using L(1)-regularized Logistic Regression,
+Z2,2,author_c598800082013e37,paper_b28165fd2e4b07b2,10.1214/19-aos1887,Identifiability of nonparametric mixture models and Bayes optimal clustering,
+Z2,2,author_c598800082013e37,paper_bb51ef301faf515d,10.1214/11-ejs631,High-dimensional Covariance Estimation By Minimizing L(1)-penalized Log-determinant Divergence,
+Z2,2,author_c598800082013e37,paper_c4518d496f58034f,,Mix Lasso: Generalized Mixed Regression via Convex Atomic-Norm Regularization,
+Z2,2,author_c598800082013e37,paper_cc58e2b6595b68f0,,A Divide-and-Conquer Method for Sparse Inverse Covariance Estimation,
+Z2,2,author_c598800082013e37,paper_d671d8ad9a3ff49c,,PD-sparse: a primal and dual sparse approach to extreme multiclass and multilabel classification,
+Z2,2,author_c598800082013e37,paper_d8e2d88933a9927b,,On the Information Theoretic Limits of Learning Ising Models,learning
+Z2,2,author_c598800082013e37,paper_db6b1acae2e1c062,,Learning with Noisy Labels,learning
+Z2,2,author_c598800082013e37,paper_de98648a36b1ea8a,,Consistent Binary Classification with Generalized Performance Metrics,
+Z2,2,author_c598800082013e37,paper_df38b1e4c91263fa,,On the Use of Variational Inference for Learning Discrete Graphical Model,learning
+Z2,2,author_c598800082013e37,paper_e2bc986bb54a9025,,QUIC & DIRTY: A Quadratic Approximation Approach for Dirty Statistical Models,
+Z2,2,author_c598800082013e37,paper_e44a26e01f079c58,,Closed-form estimators for high-dimensional generalized linear models,
+Z2,2,author_c598800082013e37,paper_f49bd46af54081ac,,Information-theoretic lower bounds on the oracle complexity of convex optimization,
+Z2,2,author_c598800082013e37,paper_fd976a96908d3772,,Constant Nullspace Strong Convexity and Fast Convergence of Proximal Methods under High-Dimensional Settings,
+Z2,2,author_c598800082013e37,paper_final_f7b53c3b95affd19,,A unified framework for high-dimensional analysis of M-estimators with decomposable regularizers,
+Z3,1,author_madstat_41029,paper_0e4987c5a6c53669,10.3150/19-bej1180,On estimation of nonsmooth functionals of sparse normal means,
+Z3,1,author_madstat_41029,paper_10f0bdfdbaa35700,10.1214/08-aos611,Nonparametric Estimation Of Composite Functions,nonparametric estimation
+Z3,1,author_madstat_41029,paper_13b4aa329daf9dce,10.1214/16-aos1454,Oracle inequalities for network models and sparse graphon estimation,oracle inequalities
+Z3,1,author_madstat_41029,paper_1fb7d88836287af7,10.1214/09-ejs498,Noisy Independent Factor Analysis Model For Density Estimation And Classification,density estimation
+Z3,1,author_madstat_41029,paper_21ff60297e1ef13e,10.1214/07-aos546,Learning By Mirror Averaging,
+Z3,1,author_madstat_41029,paper_28afa8e304a0641f,10.1214/09-aos790,Spades And Mixture Models,
+Z3,1,author_madstat_41029,paper_41eb6db9cf7566ed,10.1214/07-ejs008,Sparsity Oracle Inequalities For The Lasso,oracle inequalities
+Z3,1,author_madstat_41029,paper_43924e76bd5abe34,10.3150/21-bej1436,Estimation of the ℓ2-norm and testing in sparse linear regression with unknown variance,
+Z3,1,author_madstat_41029,paper_5044de2b1938a7df,10.1214/10-aos854,Exponential Screening And Optimal Rates Of Sparse Estimation,optimal rates
+Z3,1,author_madstat_41029,paper_542f35f12ad5b795,10.1214/15-aos1432,Minimax estimation of linear and quadratic functionals on sparsity classes,minimax
+Z3,1,author_madstat_41029,paper_5d0a148f32e3ca77,10.1111/rssb.12196,Linear and Conic Programming Estimators in High Dimensional Errors-in-variables Models,
+Z3,1,author_madstat_41029,paper_627fd299c58c2956,10.1214/22-aos2251,"Variable selection, monotone likelihood ratio and group sparsity",
+Z3,1,author_madstat_41029,paper_6688be79d0f944ad,10.3150/14-bej679,"Empirical entropy, minimax regret and minimax risk",minimax
+Z3,1,author_madstat_41029,paper_69cf062b5fc5e493,10.1214/009053604000001066,Square Root Penalty: Adaptation To The Margin In Classification And In Edge Estimation,
+Z3,1,author_madstat_41029,paper_6cbca7aa67909f00,10.1214/009053605000000750,Optimal Change-point Estimation From Indirect Observations,
+Z3,1,author_madstat_41029,paper_7ba48545cc8dd7e2,10.1214/11-aos894,Nuclear-norm Penalization And Optimal Rates For Noisy Low-rank Matrix Completion,optimal rates
+Z3,1,author_madstat_41029,paper_7e51b4196ef591e9,10.1214/17-aos1670,Slope meets Lasso: Improved oracle bounds and optimality,
+Z3,1,author_madstat_41029,paper_80519735ad06dc24,10.1214/10-aos793,Sparse Recovery Under Matrix Uncertainty,
+Z3,1,author_madstat_41029,paper_81279a416fb285ef,10.1214/23-aos2316,Assigning topics to documents by successive projections,
+Z3,1,author_madstat_41029,paper_841ea935850d459c,10.1214/17-aos1572,Variable selection with Hamming loss,
+Z3,1,author_madstat_41029,paper_8a259911127d4bec,10.1214/009053605000000895,Penalized Maximum Likelihood And Semiparametric Second-order Efficiency,
+Z3,1,author_madstat_41029,paper_8fdadbd305d584f6,10.1214/10-ejs589,Detection Boundary In Sparse Regression,
+Z3,1,author_madstat_41029,paper_931fae5f091bd9df,10.1214/10-aos860,Estimation Of High-dimensional Low-rank Matrices,
+Z3,1,author_madstat_41029,paper_9d556d8caab46c0e,10.3150/18-bej1040a,Sparse covariance matrix estimation in high-dimensional deconvolution,deconvolution
+Z3,1,author_madstat_41029,paper_a9a3a7073ea7e535,10.1214/08-aos620,Simultaneous Analysis Of Lasso And Dantzig Selector,
+Z3,1,author_madstat_41029,paper_ae9c3af6eb87ab99,10.1214/009053606000001217,Fast Learning Rates For Plug-in Classifiers,
+Z3,1,author_madstat_41029,paper_b418f4ac67f8ad6e,,Exploiting Higher Order Smoothness in Derivative-free Optimization and Continuous Bandits,
+Z3,1,author_madstat_41029,paper_becee9edb1ea961a,10.3150/11-bej361,Mirror Averaging With Sparsity Priors,
+Z3,1,author_madstat_41029,paper_cb34247e42a50cae,10.1214/15-ejs1095,"An $\{\ell_{1},\ell_{2},\ell_{\infty}\}$-regularization approach to high-dimensional errors-in-variables models",
+Z3,1,author_madstat_41029,paper_de86b7a4e77a0799,10.3150/19-bej1114,Structured matrix estimation and completion,
+Z3,1,author_madstat_41029,paper_e119dafcabdb57e7,10.1214/009053606000001587,Aggregation For Gaussian Regression,
+Z3,1,author_madstat_41029,paper_e5b7f0c8553b3e7e,10.1214/17-aos1653,Optimal adaptive estimation of linear functionals under sparsity,adaptive estimation
+Z3,1,author_madstat_41029,paper_ee7252321b6b2e01,10.1214/20-aos2002,Adaptive robust estimation in sparse vector model,robust estimation
+Z3,1,author_madstat_41029,paper_f5a69e39915dde82,10.1214/11-aos896,Oracle Inequalities And Optimal Inference Under Group Sparsity,oracle inequalities
+Z3,2,author_af44766d21aeee27,paper_02a4de6206c11b94,10.1214/009053606000001172,Convergence Rates Of Posterior Distributions For Noniid Observations,convergence rates
+Z3,2,author_af44766d21aeee27,paper_055381e9d8a04623,10.1214/21-ejs1821,On the Bernstein-von Mises theorem for the Dirichlet process,
+Z3,2,author_af44766d21aeee27,paper_0f035ba65f6680a2,10.1214/17-ejs1316,Adaptive posterior contraction rates for the horseshoe,
+Z3,2,author_af44766d21aeee27,paper_1cfbb4c8cfd9d4d5,10.3150/bj/1130077593,Nonparametric Inference For Levy-driven Ornstein-uhlenbeck Processes,nonparametric inference
+Z3,2,author_af44766d21aeee27,paper_1ed8cf2ab3c1e793,10.1214/19-aos1909,A general framework for Bayes structured linear models,
+Z3,2,author_af44766d21aeee27,paper_21b90def058edb95,10.1214/07-ejs090,Nonparametric Bayesian Model Selection And Averaging,
+Z3,2,author_af44766d21aeee27,paper_32dad1e0b9b79542,10.1093/biostatistics/kxz062,Adaptive group-regularized logistic elastic net regression,
+Z3,2,author_af44766d21aeee27,paper_3ad6958b1d1bc18c,10.1214/15-ejs1078,Adaptive Bayesian Credible Sets In Regression With A Gaussian Process Prior,
+Z3,2,author_af44766d21aeee27,paper_4588f65157052998,10.1214/14-aos1270,Frequentist Coverage Of Adaptive Nonparametric Bayesian Credible Sets,
+Z3,2,author_af44766d21aeee27,paper_5bbdc17bbb555e1e,10.1214/09-ejs479,Semiparametric Minimax Rates,minimax
+Z3,2,author_af44766d21aeee27,paper_5e44027fbcca6502,10.1214/22-ejs2077,Bernstein-von Mises theorem for the Pitman-Yor process of nonnegative type,
+Z3,2,author_af44766d21aeee27,paper_62929275d2bcf679,10.1093/biostatistics/kxn027,Gamma Frailty Model For Linkage Analysis With Application To Interval-censored Migraine Data,
+Z3,2,author_af44766d21aeee27,paper_688d9e4a38501db5,10.1214/009053607000000613,Rates Of Contraction Of Posterior Distributions Based On Gaussian Process Priors,
+Z3,2,author_af44766d21aeee27,paper_695a1a86459bc92d,10.1214/16-ejs1119,Posterior contraction rates for deconvolution of Dirichlet-Laplace mixtures,deconvolution
+Z3,2,author_af44766d21aeee27,paper_748db832e9e6e68b,10.1214/16-aos1515,Minimax estimation of a functional on a structured high-dimensional model,minimax
+Z3,2,author_af44766d21aeee27,paper_7a71bbf99ebe715a,10.1214/10-ejs584,Adaptive Bayesian Density Estimation With Location-scale Mixtures,density estimation
+Z3,2,author_af44766d21aeee27,paper_7dc87e7278c3d791,10.1214/13-ejs798,Empirical Bayes Scaling Of Gaussian Priors In The White Noise Model,white noise
+Z3,2,author_af44766d21aeee27,paper_91d6a27b631ebb21,10.1214/19-aos1919,Semiparametric Bayesian causal inference,
+Z3,2,author_af44766d21aeee27,paper_92a568be9a336705,10.3150/bj/1161614950,Convergence Rates Of Posterior Distributions For Brownian Semimartingale Models,convergence rates
+Z3,2,author_af44766d21aeee27,paper_a4ce56299c1194e0,10.1214/12-ejs675,The Bernstein-von-mises Theorem Under Misspecification,
+Z3,2,author_af44766d21aeee27,paper_a5bfad4e0c0b6b2b,10.1093/biostatistics/kxw060,A powerful and efficient two-stage method for detecting gene-to-gene interactions in GWAS,
+Z3,2,author_af44766d21aeee27,paper_a69c00d99cb9cd0b,10.1214/08-aos678,Adaptive Bayesian Estimation Using A Gaussian Random Field With Inverse Gamma Bandwidth,
+Z3,2,author_af44766d21aeee27,paper_a951988fc7ec0118,10.1214/12-aos1029,Needles And Straw In A Haystack: Posterior Concentration For Possibly Sparse Sequences,
+Z3,2,author_af44766d21aeee27,paper_b79af9645e4d5ed3,10.1214/009053606000000029,Misspecification In Infinite-dimensional Bayesian Statistics,
+Z3,2,author_af44766d21aeee27,paper_bb8000edc6daa530,10.1214/14-ejs962,The Horseshoe Estimator: Posterior Concentration Around Nearly Black Vectors,
+Z3,2,author_af44766d21aeee27,paper_c5c42afd14f1befb,10.1214/009053606000001271,Posterior Convergence Rates Of Dirichlet Mixtures At Smooth Densities,convergence rates
+Z3,2,author_af44766d21aeee27,paper_c61aff3a913d8a1f,10.1214/15-aos1334,Bayesian Linear Regression With Sparse Priors,
+Z3,2,author_af44766d21aeee27,paper_c8e36a51f840632c,10.1198/016214507000001319,A Test For Partial Differential Expression,
+Z3,2,author_af44766d21aeee27,paper_e348e9ffdc758ba3,10.1214/11-aos920,Bayesian Inverse Problems With Gaussian Priors,inverse problems
+Z3,2,author_af44766d21aeee27,paper_e7ca205196452d93,10.1093/biostatistics/kxs031,Bayesian Analysis Of Rna Sequencing Data By Estimating Multiple Shrinkage Priors,
+Z3,2,author_af44766d21aeee27,paper_e913dc3279429880,10.1214/009053605000000877,Adaptive Nonparametric Confidence Sets,
+Z3,2,author_af44766d21aeee27,paper_ecf61d54799c1116,10.1214/16-aoas990,Gene network reconstruction using global-local shrinkage priors,
+Z3,2,author_af44766d21aeee27,paper_ed93b5418f9e8d0b,10.1214/11-ejs605,A Local Maximal Inequality Under Uniform Entropy,
+Z3,2,author_af44766d21aeee27,paper_f79f41c67d1ef9db,10.1214/21-aos2056,Stein 1956: Efficient nonparametric testing and estimation,
+Z3,2,author_af44766d21aeee27,paper_f7b35c09b61d9e84,10.1214/12-aoas605,Modeling Association Between Dna Copy Number And Gene Expression With Constrained Piecewise Linear Regression Splines,
+Z3,2,author_af44766d21aeee27,paper_f9b3a420d46f2f04,10.1214/07-ejs098,Bayesian Inference With Rescaled Gaussian Process Priors,
+Z3,2,author_af44766d21aeee27,paper_fe43dddea574fb96,10.1214/17-ejs1356,Consistent estimation in general sublinear preferential attachment trees,
+Z4,1,author_00315c06ac02978c,paper_014bee385b795466,10.1038/s41467-020-17440-w,Multiplexed single-cell transcriptional response profiling to define cancer vulnerabilities and therapeutic mechanism of action,single cell | transcriptional
+Z4,1,author_00315c06ac02978c,paper_026f0a99d4171d9d,10.1126/science.aad7038,Div-Seq: Single-nucleus RNA-Seq reveals dynamics of rare adult newborn neurons,rna
+Z4,1,author_00315c06ac02978c,paper_059d98f9fbc59bd8,10.1016/j.cell.2016.11.038,Perturb-Seq: Dissecting Molecular Circuits with Scalable Single-Cell RNA Profiling of Pooled Genetic Screens,genetic | rna | single cell
+Z4,1,author_00315c06ac02978c,paper_074bacf99e656f27,10.1126/science.1249547,Polarization of the Effects of Autoimmune and Neurodegenerative Risk Alleles in Leukocytes,
+Z4,1,author_00315c06ac02978c,paper_0f9fae7fa94080c6,10.1016/j.cell.2015.06.059,A Genome-wide CRISPR Screen in Primary Immune Cells to Dissect Regulatory Networks,genome
+Z4,1,author_00315c06ac02978c,paper_102e7a79f730e5c3,10.1038/nbt.1633,Ab initio reconstruction of cell type–specific transcriptomes in mouse reveals the conserved multi-exonic structure of lincRNAs,transcriptomes
+Z4,1,author_00315c06ac02978c,paper_138afbcc27ed915d,10.1038/s41587-020-0465-8,Systematic comparison of single-cell and single-nucleus RNA-sequencing methods,rna | sequencing | single cell
+Z4,1,author_00315c06ac02978c,paper_14771d0eb0726912,10.1016/j.cell.2014.11.015,High-Resolution Sequencing and Modeling Identifies Distinct Dynamic RNA Regulatory Strategies,rna | sequencing
+Z4,1,author_00315c06ac02978c,paper_197b6665652cbb73,10.1126/science.1254257,Single-cell RNA-seq highlights intratumoral heterogeneity in primary glioblastoma,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_1a2b7419e9d333c1,10.1038/s41586-019-1289-x,Individual brain organoids reproducibly form cell diversity of the human cerebral cortex,
+Z4,1,author_00315c06ac02978c,paper_1fee8cd72e1c7e32,10.1038/ng.235,Structure and function of a transcriptional network activated by the MAPK Hog1,transcriptional
+Z4,1,author_00315c06ac02978c,paper_25939dd5b9461496,10.1016/j.cell.2017.10.044,Single-Cell Transcriptomic Analysis of Primary and Metastatic Tumor Ecosystems in Head and Neck Cancer,single cell | transcriptomic
+Z4,1,author_00315c06ac02978c,paper_27a2fdeaee2dcc1e,10.1038/s41588-021-00779-1,Multimodal pooled Perturb-CITE-seq screens in patient models define mechanisms of cancer immune evasion,
+Z4,1,author_00315c06ac02978c,paper_27d3e7733eaf559c,10.1038/nature13920,Deconstructing transcriptional heterogeneity in pluripotent stem cells,transcriptional
+Z4,1,author_00315c06ac02978c,paper_2e938833dd79bcac,10.1016/j.cell.2019.01.006,Optimal-Transport Analysis of Single-Cell Gene Expression Identifies Developmental Trajectories in Reprogramming,gene | single cell
+Z4,1,author_00315c06ac02978c,paper_30ee572c49d1c263,10.1016/j.cell.2019.07.048,Ketone Body Signaling Mediates Intestinal Stem Cell Homeostasis and Adaptation to Diet,
+Z4,1,author_00315c06ac02978c,paper_3165549144e471c8,10.1126/science.aad0501,Dissecting the multicellular ecosystem of metastatic melanoma by single-cell RNA-seq,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_32f3e2f07cf4485c,10.1016/j.cell.2014.02.030,Reconstructing and Reprogramming the Tumor-Propagating Potential of Glioblastoma Stem-like Cells,
+Z4,1,author_00315c06ac02978c,paper_390128a5990602e8,10.1038/nature12172,Single-cell transcriptomics reveals bimodality in expression and splicing in immune cells,single cell | transcriptomics
+Z4,1,author_00315c06ac02978c,paper_3b2e7c60c56d1eb5,10.1038/ng1561,From signatures to models: understanding cancer using microarrays,microarrays
+Z4,1,author_00315c06ac02978c,paper_3c4a97e19fc35a06,10.1126/science.aau5324,"Molecular, spatial, and functional single-cell profiling of the hypothalamic preoptic region",single cell
+Z4,1,author_00315c06ac02978c,paper_403f8987fa77ea65,10.1038/s41587-021-00927-2,"Scalable, multimodal profiling of chromatin accessibility, gene expression and protein levels in single cells",chromatin | gene
+Z4,1,author_00315c06ac02978c,paper_40ceeaab872ecf11,10.1038/s41586-021-03465-8,"Comparative cellular analysis of motor cortex in human, marmoset and mouse",
+Z4,1,author_00315c06ac02978c,paper_4527210822667144,10.1038/s41591-024-03215-z,A multi-modal single-cell and spatial expression map of metastatic breast cancer biopsies across clinicopathological features,single cell
+Z4,1,author_00315c06ac02978c,paper_4596fa5efc7e94c8,10.1038/s41591-020-0844-1,A single-cell and single-nucleus RNA-Seq toolbox for fresh and frozen human tumors,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_4a4af15618c991ac,10.1038/nature10398,lincRNAs act in the circuitry controlling pluripotency and differentiation,
+Z4,1,author_00315c06ac02978c,paper_4f59db25c2329e61,10.1126/science.abi8175,"Stepwise-edited, human melanoma models reveal mutations’ effect on tumor and microenvironment",
+Z4,1,author_00315c06ac02978c,paper_51fb75c9b76d1fa3,10.1038/s41586-019-1434-6,Resolving medulloblastoma cellular architecture by single-cell genomics,genomics | single cell
+Z4,1,author_00315c06ac02978c,paper_52b37cba5d00e79a,10.1016/j.cell.2020.08.003,The Human and Mouse Enteric Nervous System at Single-Cell Resolution,single cell
+Z4,1,author_00315c06ac02978c,paper_544b2d460021ae34,10.1038/nbt.1861,Metabolic labeling of RNA uncovers principles of RNA production and degradation dynamics in mammalian cells,rna
+Z4,1,author_00315c06ac02978c,paper_64d7d7c37905467e,10.1038/nature13437,Single-cell RNA-seq reveals dynamic paracrine control of cellular variation,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_64ebe68d24eed586,10.1016/j.cell.2020.04.035,SARS-CoV-2 Receptor ACE2 Is an Interferon-Stimulated Gene in Human Airway Epithelial Cells and Is Detected in Specific Cell Subsets across Tissues,gene
+Z4,1,author_00315c06ac02978c,paper_733d949a82b1f575,10.1126/science.abf1970,Single-cell RNA-seq reveals cell type–specific molecular and genetic associations to lupus,genetic | rna | single cell
+Z4,1,author_00315c06ac02978c,paper_778fc7f2ce48a21a,10.1038/s41592-020-0905-x,Cumulus provides cloud-based data analysis for large-scale single-cell and single-nucleus RNA-seq,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_7c47e85d81430db9,10.1038/nature07672,Chromatin signature reveals over a thousand highly conserved large non-coding RNAs in mammals,chromatin
+Z4,1,author_00315c06ac02978c,paper_80597642f8d4ef33,10.1038/s41588-024-01685-y,Cell subtype-specific effects of genetic variation in the Alzheimer’s disease brain,genetic
+Z4,1,author_00315c06ac02978c,paper_84e06f57215de56b,10.1016/j.cell.2011.01.004,Densely Interconnected Transcriptional Circuits Control Cell States in Human Hematopoiesis,transcriptional
+Z4,1,author_00315c06ac02978c,paper_8567c2bedfd0aedb,10.1016/j.cell.2015.12.032,Parsing the Interferon Transcriptional Network and Its Disease Associations,transcriptional
+Z4,1,author_00315c06ac02978c,paper_85dfd5570794638f,10.1038/s41467-020-15022-4,Prioritizing disease and trait causal variants at the TNFAIP3 locus using functional and genomic features,genomic
+Z4,1,author_00315c06ac02978c,paper_8b4c7a5ac3a932c7,10.1126/science.1179050,Unbiased Reconstruction of a Mammalian Transcriptional Network Mediating Pathogen Responses,transcriptional
+Z4,1,author_00315c06ac02978c,paper_8cc0a0000627d933,10.1038/nmeth.4407,Massively parallel single-nucleus RNA-seq with Dro Nc-seq,rna
+Z4,1,author_00315c06ac02978c,paper_9159cde77d16f1a7,10.1038/s41586-018-0792-9,Neoantigen vaccine generates intratumoral T cell responses in phase Ib glioblastoma trial,
+Z4,1,author_00315c06ac02978c,paper_9e83373d7bdb2fdf,10.1038/nature24489,A single-cell survey of the small intestinal epithelium,single cell
+Z4,1,author_00315c06ac02978c,paper_ac175d25419812ed,10.1038/s41592-019-0548-y,High-definition spatial transcriptomics for in situ tissue profiling,transcriptomics
+Z4,1,author_00315c06ac02978c,paper_ae4c3473c661d3e7,10.1038/s41586-018-0206-z,Induction and transcriptional regulation of the co-inhibitory gene module in T cells,gene | transcriptional
+Z4,1,author_00315c06ac02978c,paper_af8cd336936e064f,10.1016/j.cell.2018.10.008,T Helper Cell Cytokines Modulate Intestinal Stem Cell Renewal and Differentiation,
+Z4,1,author_00315c06ac02978c,paper_bfa247d993671ee8,10.1038/s41588-023-01443-6,Leveraging polygenic enrichments of gene features to predict genes underlying complex traits and diseases,gene | genes
+Z4,1,author_00315c06ac02978c,paper_c34e9b1db1725fa4,10.1016/j.cell.2016.07.054,Comprehensive Classification of Retinal Bipolar Neurons by Single-Cell Transcriptomics,single cell | transcriptomics
+Z4,1,author_00315c06ac02978c,paper_c7bc265c9e1e3407,10.1016/j.cell.2019.06.029,Intra- and Inter-cellular Rewiring of the Human Colon during Ulcerative Colitis,
+Z4,1,author_00315c06ac02978c,paper_c8415c2898db57b9,10.1038/nbt.3711,Revealing the vectors of cellular identity with single-cell genomics,genomics | single cell
+Z4,1,author_00315c06ac02978c,paper_c943115c502dbf04,10.1016/j.cell.2021.04.032,B cell genomics behind cross-neutralization of SARS-CoV-2 variants and SARS-CoV,genomics
+Z4,1,author_00315c06ac02978c,paper_cd558ae0f4505655,10.1038/s41588-020-00726-6,Pan-cancer single-cell RNA-seq identifies recurring programs of cellular heterogeneity,rna | single cell
+Z4,1,author_00315c06ac02978c,paper_d25072a087080d9f,10.1016/j.cell.2016.08.052,A Distinct Gene Module for Dysfunction Uncoupled from Activation in Tumor-Infiltrating T Cells,gene
+Z4,1,author_00315c06ac02978c,paper_d3432560f9b66cc7,10.1038/s41587-022-01288-0,DIALOGUE maps multicellular programs in tissue from single-cell or spatial transcriptomics data,single cell | transcriptomics
+Z4,1,author_00315c06ac02978c,paper_d6e8905b07203e28,10.1038/s41586-018-0393-7,A revised airway epithelial hierarchy includes CFTR-expressing ionocytes,
+Z4,1,author_00315c06ac02978c,paper_dad641989b084939,10.1126/science.aaz6063,In vivo Perturb-Seq reveals neuronal and glial abnormalities associated with autism risk genes,genes
+Z4,1,author_00315c06ac02978c,paper_db28f7aa4dd2a876,10.1016/j.cell.2015.05.002,Highly Parallel Genome-wide Expression Profiling of Individual Cells Using Nanoliter Droplets,genome
+Z4,1,author_00315c06ac02978c,paper_dfa187c63e203e04,10.1038/nature21350,Scaling single-cell genomics from phenomenology to mechanism,genomics | single cell
+Z4,1,author_00315c06ac02978c,paper_e60e82d9126efa51,10.1038/nbt.3192,Spatial reconstruction of single-cell gene expression data,gene | single cell
+Z4,1,author_00315c06ac02978c,paper_e8e466986df0eddf,10.1016/j.cell.2016.11.048,A Multiplexed Single-Cell CRISPR Screening Platform Enables Systematic Dissection of the Unfolded Protein Response,single cell
+Z4,1,author_00315c06ac02978c,paper_e9d55ce45b180ee4,10.1016/j.cell.2019.06.024,"An Integrative Model of Cellular States, Plasticity, and Genetics for Glioblastoma",genetics
+Z4,1,author_00315c06ac02978c,paper_ea51f95076ec74ac,10.1126/science.aai8478,"Decoupling genetics, lineages, and microenvironment in IDH-mutant gliomas by single-cell RNA-seq",genetics | rna | single cell
+Z4,1,author_00315c06ac02978c,paper_eefb7440a3f4e4f6,10.1038/s41586-021-04358-6,Autism genes converge on asynchronous development of shared neuron classes,genes
+Z4,1,author_00315c06ac02978c,paper_f5562d4efdf788be,10.1126/science.aba8310,γδ T cells regulate the intestinal response to nutrient sensing,
+Z4,1,author_00315c06ac02978c,paper_f7f4be671e7db34b,10.1016/j.cell.2019.11.019,Toward a Common Coordinate Framework for the Human Body,
+Z4,1,author_00315c06ac02978c,paper_f83661bf96ed11f2,10.1038/s41587-021-01182-1,Spatial components of molecular tissue biology,
+Z4,2,author_0b41d8ccd762979f,paper_0597128828fa1a25,10.1016/j.cell.2014.06.037,Conducting a Microbiome Study,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_1dc713ce34d6f038,10.1038/s41592-019-0616-3,Learning representations of microbe–metabolite interactions,
+Z4,2,author_0b41d8ccd762979f,paper_1f8a4ab2f5115fb7,10.1038/nature11053,Human gut microbiome viewed across age and geography,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_2c1d22bd0a6596b0,10.1038/s41592-018-0176-y,Species-level functional profiling of metagenomes and metatranscriptomes,
+Z4,2,author_0b41d8ccd762979f,paper_3017097c12643aed,10.1111/biom.13481,Utilizing stability criteria in choosing feature selection methods yields reproducible results in microbiome data,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_416e14639d6f659e,10.1038/nmeth.1650,Bayesian community-wide culture-independent microbial source tracking,
+Z4,2,author_0b41d8ccd762979f,paper_46f9198f0c428863,10.1038/nm.4517,Current understanding of the human microbiome,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_4a71010f7bdb1614,10.1038/s41587-020-0660-7,Context-aware dimensionality reduction deconvolutes gut microbial community dynamics,
+Z4,2,author_0b41d8ccd762979f,paper_4f12aaf586de42c0,10.1214/21-aoas1587,Bayesian multivariate sparse functional principal components analysis with application to longitudinal microbiome multiomics data,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_4ff93ff2e6dbe358,10.1038/s41467-019-10656-5,Establishing microbial composition measurement standards with reference frames,
+Z4,2,author_0b41d8ccd762979f,paper_515bdc2f1d80579a,10.1038/s41467-022-31369-2,Context-aware deconvolution of cell–cell communication with Tensor-cell2cell,
+Z4,2,author_0b41d8ccd762979f,paper_57ec610306b675f0,10.1126/science.aan4834,Seasonal cycling in the gut microbiome of the Hadza hunter-gatherers of Tanzania,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_584388c9fdf053ca,10.1038/s41467-019-13443-4,"Phylogenomics of 10,575 genomes reveals evolutionary proximity between domains Bacteria and Archaea",genomes
+Z4,2,author_0b41d8ccd762979f,paper_5a6e76421b6b8cef,10.1038/nbt.3981,Assessment of variation in microbial community amplicon sequencing by the Microbiome Quality Control (MBQC) project consortium,microbiome | sequencing
+Z4,2,author_0b41d8ccd762979f,paper_5eea24a82755ba95,10.1038/s41591-018-0164-x,Regional variation limits applications of healthy gut microbiome reference ranges and disease models,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_60c6d47c4942971a,10.1038/nature07540,A core gut microbiome in obese and lean twins,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_7312458481d4fe1a,10.1038/nmeth.1499,Microbial community resemblance methods differ in their ability to detect biologically relevant patterns,
+Z4,2,author_0b41d8ccd762979f,paper_7fff96e86aad25f2,10.1038/nature18850,Microbiome-wide association studies link dynamic microbial consortia to disease,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_80741bfe60a74caa,10.1038/s41467-021-22962-y,Taxonomic signatures of cause-specific mortality risk in human gut microbiome,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_82466b4d3cb5150a,10.1038/s41467-020-16366-7,Precise phylogenetic analysis of microbial isolates and genomes from metagenomes using Phylo Phl An 3.0,genomes
+Z4,2,author_0b41d8ccd762979f,paper_8abd60f0d30fa300,10.1038/nature11550,"Diversity, stability and resilience of the human gut microbiota",microbiota
+Z4,2,author_0b41d8ccd762979f,paper_8d177881f5bdc3a0,10.1038/s41592-018-0141-9,"Qiita: rapid, web-enabled microbiome meta-analysis",microbiome
+Z4,2,author_0b41d8ccd762979f,paper_90cbbea8d485bb34,10.1111/biom.13487,A semiparametric model for between‐subject attributes: Applications to beta‐diversity of microbiome data,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_95b7cf248465c8bd,10.1016/j.cell.2021.03.052,Emergence and rapid transmission of SARS-CoV-2 B.1.1.7 in the United States,
+Z4,2,author_0b41d8ccd762979f,paper_9db3f7f31b56d8dd,10.1016/j.cell.2012.01.035,The Impact of the Gut Microbiota on Human Health: An Integrative View,microbiota
+Z4,2,author_0b41d8ccd762979f,paper_a00b007c3fba9a65,10.1038/nature06244,The Human Microbiome Project,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_a13fe2d05805343b,10.1126/science.1198719,Diet Drives Convergence in Gut Microbiome Functions Across Mammalian Phylogeny and Within Humans,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_a32fc368dadfe3ec,10.1016/j.cell.2021.07.030,Emergence of an early SARS-CoV-2 epidemic in the United States,
+Z4,2,author_0b41d8ccd762979f,paper_a69e7302905673a0,10.1126/science.1208344,Linking Long-Term Dietary Patterns with Gut Microbial Enterotypes,
+Z4,2,author_0b41d8ccd762979f,paper_aa42ac9546a8433e,10.1038/nature23889,"Strains, functions and dynamics in the expanded Human Microbiome Project",microbiome
+Z4,2,author_0b41d8ccd762979f,paper_ab05b407a2a9f322,10.1126/science.1177486,Bacterial Community Variation in Human Body Habitats Across Space and Time,
+Z4,2,author_0b41d8ccd762979f,paper_b242861505d32474,10.1126/science.1241214,Gut Microbiota from Twins Discordant for Obesity Modulate Metabolism in Mice,microbiota
+Z4,2,author_0b41d8ccd762979f,paper_b87af1c12020837e,10.1016/j.cell.2019.05.004,Human Gut Microbiota from Autism Spectrum Disorder Promote Behavioral Symptoms in Mice,microbiota
+Z4,2,author_0b41d8ccd762979f,paper_ba56b899f3d3a5c3,10.1126/science.abc4552,The microbiome and human cancer,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_be79379886ad7827,10.1038/nature11234,"Structure, function and diversity of the healthy human microbiome",microbiome
+Z4,2,author_0b41d8ccd762979f,paper_be8c0d3fb39e4e69,10.1126/science.1237439,The Long-Term Stability of the Human Gut Microbiota,microbiota
+Z4,2,author_0b41d8ccd762979f,paper_c74c75ccbcc7c13b,10.1038/s41467-020-19793-8,Vitamin D metabolites and the gut microbiome in older men,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_cca2ffcf4b9054fd,10.1038/nature24621,A communal catalogue reveals Earth’s multiscale microbial diversity,
+Z4,2,author_0b41d8ccd762979f,paper_d5c72e34d1a9a58a,10.1038/s41591-024-03067-7,"Strain-specific gut microbial signatures in type 2 diabetes identified in a cross-cohort analysis of 8,117 metagenomes",
+Z4,2,author_0b41d8ccd762979f,paper_e5712f74d3750201,10.1126/science.aac8480,A unified initiative to harness Earth's microbiomes,microbiomes
+Z4,2,author_0b41d8ccd762979f,paper_eab8c84509ba5786,10.1038/s41586-020-2095-1,RETRACTED ARTICLE: Microbiome analyses of blood and tissues suggest cancerdiagnostic approach,microbiome
+Z4,2,author_0b41d8ccd762979f,paper_f88f35ec64ad3999,10.1038/s41586-020-2881-9,Host variables confound gut microbiota studies of human disease,microbiota
+Z5,1,author_madstat_10089,paper_05821cda7c96cf50,,Replica Conditional Sequential Monte Carlo,monte carlo
+Z5,1,author_madstat_10089,paper_079a616e79c9345e,10.1214/18-aos1714,Exponential ergodicity of the bouncy particle sampler,particle | sampler
+Z5,1,author_madstat_10089,paper_0d4c8cd65ba5b84e,10.1080/10618600.2020.1826955,Nonreversible Jump Algorithms for Bayesian Nested Model Selection,
+Z5,1,author_madstat_10089,paper_1906e37494dcb07f,10.1111/j.1467-9868.2006.00553.x,Sequential Monte Carlo Samplers,monte carlo | samplers
+Z5,1,author_madstat_10089,paper_1bdfb5a0cafde046,10.1198/jcgs.2010.10039,On The Utility Of Graphics Cards To Perform Massively Parallel Simulation Of Advanced Monte Carlo Methods,monte carlo
+Z5,1,author_madstat_10089,paper_27caab023a121f88,10.1080/10618600.2012.674653,An Online Expectation-maximization Algorithm For Changepoint Models,expectation maximization
+Z5,1,author_madstat_10089,paper_293403582ace9c78,,A Multi-Resolution Framework for U-Nets with Applications to Hierarchical VAEs,
+Z5,1,author_madstat_10089,paper_2c4b4a93f5955b7e,10.1111/j.1467-9868.2009.00736.x,Particle Markov Chain Monte Carlo Methods,markov chain | monte carlo | particle
+Z5,1,author_madstat_10089,paper_2e765be387e93b22,10.1080/01621459.2015.1054487,Bayesian Phylogenetic Inference Using A Combinatorial Sequential Monte Carlo Method,monte carlo
+Z5,1,author_madstat_10089,paper_31f1f633a9c9015d,,Hamiltonian Variational Auto-Encoder,variational
+Z5,1,author_madstat_10089,paper_3a6b1bd1303b062e,10.1111/rssb.12464,Non-Reversible Parallel Tempering: A Scalable Highly Parallel MCMC Scheme,mcmc
+Z5,1,author_madstat_10089,paper_41ead2b9a46beda6,10.1111/rssb.12404,Gibbs Flow for Approximate Transport with Applications to Bayesian Computation,bayesian computation | gibbs
+Z5,1,author_madstat_10089,paper_49fa35d8076fa82e,10.3150/10-bej307,On Nonlinear Markov Chain Monte Carlo,markov chain | monte carlo
+Z5,1,author_madstat_10089,paper_50ace45c2a37ad28,10.1214/20-ejs1727,Unbiased Markov chain Monte Carlo for intractable target distributions,markov chain | monte carlo
+Z5,1,author_madstat_10089,paper_59ed317f08e415b2,,Expectation Particle Belief Propagation,particle
+Z5,1,author_madstat_10089,paper_5b281be9a6180c01,10.1007/s11222-011-9271-y,An Adaptive Sequential Monte Carlo Method For Approximate Bayesian Computation,approximate bayesian computation | monte carlo
+Z5,1,author_madstat_10089,paper_5d5d9314d1b07894,10.1198/106186006x142744,Efficient Block Sampling Strategies For Sequential Monte Carlo Methods,monte carlo
+Z5,1,author_madstat_10089,paper_5f8439ba9387bab8,,Scalable Metropolis-Hastings for Exact Bayesian Inference with Large Datasets,metropolis
+Z5,1,author_madstat_10089,paper_6d5677465de305b6,10.1080/10618600.2012.638220,Efficient Bayesian Inference For Generalized Bradley-terry Models,
+Z5,1,author_madstat_10089,paper_73c3026c81b76a26,,Continual Repeated Annealed Flow Transport Monte Carlo,monte carlo
+Z5,1,author_madstat_10089,paper_763c9b64963e8bf0,,Asynchronous Anytime Sequential Monte Carlo,monte carlo
+Z5,1,author_madstat_10089,paper_7bea3beeafd9db9d,10.1002/cjs.10045,An Efficient Computational Approach For Prior Sensitivity Analysis And Cross-validation,
+Z5,1,author_madstat_10089,paper_7d3a07769cf9364e,10.1093/jrsssb/qkae005,From denoising diffusions to denoising Markov models,
+Z5,1,author_madstat_10089,paper_855b0edd757bb40d,10.1080/10618600.2012.679239,Efficient Bayesian Inference For Multivariate Probit Models With Sparse Inverse Correlation Matrices,
+Z5,1,author_madstat_10089,paper_8ac8a9c034bf9898,,Annealed Flow Transport Monte Carlo,monte carlo
+Z5,1,author_madstat_10089,paper_a21b45ca478a6e29,10.1093/biomet/asaa044,Large-sample asymptotics of the pseudo-marginal method,
+Z5,1,author_madstat_10089,paper_a33a855deb56508d,10.1111/rssb.12280,The Correlated Pseudomarginal Method,
+Z5,1,author_madstat_10089,paper_a4e0d2917aef7f1c,,Fast Computation of Wasserstein Barycenters,
+Z5,1,author_madstat_10089,paper_b0c4e3cbb61c65fa,,Interacting Particle Markov Chain Monte Carlo,markov chain | monte carlo | particle
+Z5,1,author_madstat_10089,paper_b50b703bd92c9804,10.1080/01621459.2021.1962328,A Particle Method for Solving Fredholm Equations of the First Kind,particle
+Z5,1,author_madstat_10089,paper_b55d5c78a2742ce9,10.1214/09-aos747,Sequentially Interacting Markov Chain Monte Carlo Methods,markov chain | monte carlo
+Z5,1,author_madstat_10089,paper_bc52b9e701390d53,,Bayesian Nonparametric Models on Decomposable Graphs,
+Z5,1,author_madstat_10089,paper_c0890b90bd96932a,10.1093/biomet/asu075,Efficient Implementation Of Markov Chain Monte Carlo When Using An Unbiased Likelihood Estimator,markov chain | monte carlo
+Z5,1,author_madstat_10089,paper_c0ce6c5d3a8c4f3e,10.1093/jrsssb/qkae010,Authors’ reply to the Discussion of ‘From denoising diffusions to denoising Markov models’ at the Discussion Meeting on ‘Probabilistic and statistical aspects of machine learning’,
+Z5,1,author_madstat_10089,paper_c8e3e6829e840fbc,10.1080/01621459.2017.1294075,The Bouncy Particle Sampler: A Nonreversible Rejection-Free Markov Chain Monte Carlo Method,markov chain | monte carlo | particle | sampler
+Z5,1,author_madstat_10089,paper_cb3132168b69cb9e,10.1214/19-aos1914,Controlled sequential Monte Carlo,monte carlo
+Z5,1,author_madstat_10089,paper_cff835f353dfd5be,10.1007/s11222-007-9037-8,Particle Methods For Maximum Likelihood Estimation In Latent Variable Models,particle
+Z5,1,author_madstat_10089,paper_d174cd0208538f26,,Differentiable Particle Filtering via Entropy-Regularized Optimal Transport,particle
+Z5,1,author_madstat_10089,paper_d95e353fa0159fa3,,A Continuous Time Framework for Discrete Denoising Models,
+Z5,1,author_madstat_10089,paper_e1f4c44275504074,,A Unified Framework for U-Net Design and Analysis,
+Z5,1,author_madstat_10089,paper_e72cc3436ed25ef4,10.1007/s11222-011-9248-x,On-line Changepoint Detection And Parameter Estimation With Application To Genomic Data,
+Z5,1,author_madstat_10089,paper_edd55b33dbd91e3b,10.1080/10618600.2012.723569,An Adaptive Interacting Wang-landau Algorithm For Automatic Density Exploration,
+Z5,1,author_madstat_10089,paper_f1808ebd10034ace,,Filtering Variational Objectives,variational
+Z5,1,author_madstat_10089,paper_f2af78767ceba4b5,,On the Impact of the Activation function on Deep Neural Networks Training,
+Z5,1,author_madstat_10089,paper_f8694e5b7351b81c,10.1093/biomet/asq062,Particle Approximations Of The Score And Observed Information Matrix In State Space Models With Application To Parameter Estimation,particle
+Z5,1,author_madstat_10089,paper_fe28b1a2d425334f,,Augmented Neural ODEs,
+Z5,1,author_madstat_10089,paper_ff60c4088b17660a,10.3150/10-bej335,On Adaptive Resampling Strategies For Sequential Monte Carlo Methods,monte carlo
+Z5,1,author_madstat_10089,paper_final_78fa918585fbb5cb,,Towards scaling up Markov chain Monte Carlo: an adaptive subsampling approach,markov chain | monte carlo
+Z5,2,author_madstat_33950,paper_09ee459bfeceee02,10.1214/24-aos2426,Stereographic Markov chain Monte Carlo,markov chain | monte carlo
+Z5,2,author_madstat_33950,paper_18d6a0cae63d4cc7,10.3150/09-bej217,Latent Diffusion Models For Survival Analysis,
+Z5,2,author_madstat_33950,paper_1e3076b4544e86d9,10.1093/jrsssb/qkad022,Exact Monte Carlo likelihood-based inference for jump-diffusion processes,monte carlo
+Z5,2,author_madstat_33950,paper_2125acdb3ac34588,10.1007/s11222-015-9604-3,Stability of noisy Metropolis–Hastings,metropolis
+Z5,2,author_madstat_33950,paper_21ce970222c727a9,10.1093/biomet/asz058,Scalable inference for crossed random effects models,
+Z5,2,author_madstat_33950,paper_27c465473271a954,10.1002/cjs.11798,Football group draw probabilities and corrections,
+Z5,2,author_madstat_33950,paper_33581b7e283a96be,10.1111/j.1467-9868.2008.00661.x,Particle Filters For Partially Observed Diffusions,particle
+Z5,2,author_madstat_33950,paper_354e071145152890,,The Boomerang Sampler,sampler
+Z5,2,author_madstat_33950,paper_37ccc0f831fcd3b8,10.1007/s11222-022-10142-x,Automatic Zig-Zag sampling in practice,
+Z5,2,author_madstat_33950,paper_42fa6126ed72fcd7,10.1198/106186006x100470,Robust Markov Chain Monte Carlo Methods For Spatial Generalized Linear Mixed Models,markov chain | monte carlo
+Z5,2,author_madstat_33950,paper_464fc2a2c8034f6a,10.1080/01621459.2023.2223791,Exact Bayesian Inference for Diffusion-Driven Cox Processes,
+Z5,2,author_madstat_33950,paper_46a3bb4f4529cdb5,10.1007/s11222-005-4074-7,A Case Study In Non-centering For Data Augmentation: Stochastic Epidemics,
+Z5,2,author_madstat_33950,paper_4f444c5b288f2872,10.1007/s11222-019-09863-3,Weight-preserving simulated tempering,
+Z5,2,author_madstat_33950,paper_5443400c581fcd28,10.3150/16-bej911,Unbiased Monte Carlo: Posterior estimation for intractable/infinite-dimensional models,monte carlo
+Z5,2,author_madstat_33950,paper_5677c8fea8ba4744,10.1093/jrsssb/qkac007,Bayesian fusion: scalable unification of distributed statistical analyses,
+Z5,2,author_madstat_33950,paper_6514a0e52230a545,10.1198/jcgs.2009.06134,Examples Of Adaptive Mcmc,mcmc
+Z5,2,author_madstat_33950,paper_746e1f86a98d5c99,10.3150/11-bej383,Epsilon-strong Simulation Of The Brownian Path,
+Z5,2,author_madstat_33950,paper_7708a1d5b1bd32ae,10.1214/18-aos1715,The Zig-Zag process and super-efficient sampling for Bayesian analysis of big data,
+Z5,2,author_madstat_33950,paper_7beb51ea2ed352d9,10.1093/biomet/asz013,Kinetic energy choice in Hamiltonian/hybrid Monte Carlo,monte carlo
+Z5,2,author_madstat_33950,paper_890f3bfbcbadd1db,10.3150/12-bej414,Optimal Tuning Of The Hybrid Monte Carlo Algorithm,monte carlo
+Z5,2,author_madstat_33950,paper_8963bc0f33ebd636,10.1214/09-aos702,Inference For Stochastic Volatility Models Using Time Change Transformations,
+Z5,2,author_madstat_33950,paper_8fade4bb85ec0063,10.1111/j.1467-9868.2005.00500.x,Scaling Limits For The Transient Phase Of Local Metropolis-hastings Algorithms,metropolis
+Z5,2,author_madstat_33950,paper_90f995df8614fc24,10.1038/nature13529,A dynamic model of bovine tuberculosis spread and control in Great Britain,
+Z5,2,author_madstat_33950,paper_a242d276f3fecf3f,10.3150/24-bej1737,Sampling using adaptive regenerative processes,
+Z5,2,author_madstat_33950,paper_a64904e367ec6689,10.3150/08-bej176,Optimal Scaling Of The Random Walk Metropolis On Elliptically Symmetric Unimodal Targets,metropolis
+Z5,2,author_madstat_33950,paper_b3e90380287a1121,10.1198/jcgs.2011.203d,"Whether ’tis Nobler in the Mind to Suffer the Slings and Arrows of Outrageous Mixing Problems, or to Take Arms Against a Sea of Troubles, and by Opposing End Them?",
+Z5,2,author_madstat_33950,paper_b6cc2bb7bd424fa2,10.1111/j.1467-9868.2010.00744.x,Random-weight Particle Filtering Of Continuous Time Processes,particle
+Z5,2,author_madstat_33950,paper_b904f979bb179b7d,10.3150/bj/1165269151,Retrospective Exact Simulation Of Diffusion Sample Paths With Applications,
+Z5,2,author_madstat_33950,paper_b940520e65e34547,10.1111/j.1467-9868.2006.00552.x,Exact And Computationally Efficient Likelihood-based Estimation For Discretely Observed Diffusion Processes (with Discussion),
+Z5,2,author_madstat_33950,paper_b9c926fa04598886,10.1111/rssb.12316,Scalable Importance Tempering and Bayesian Variable Selection,
+Z5,2,author_madstat_33950,paper_bb8275702ad17fb7,10.1111/rssb.12365,Quasi-Stationary Monte Carlo and The Scale Algorithm,monte carlo
+Z5,2,author_madstat_33950,paper_bf2698f02d73fb63,10.1214/07-aos550,Monte Carlo Maximum Likelihood Estimation For Discretely Observed Diffusion Processes,monte carlo
+Z5,2,author_madstat_33950,paper_c1c0411da771832d,10.1093/biomet/93.4.809,Bayesian Model Selection For Partially Observed Diffusion Models,
+Z5,2,author_madstat_33950,paper_c265fbc66edb31c4,10.1093/biomet/asab031,Efficient Bernoulli factory Markov chain Monte Carlo for intractable posteriors,markov chain | monte carlo
+Z5,2,author_madstat_33950,paper_c5c6dd71d825539e,10.3150/14-bej676,On the exact and $\varepsilon$-strong simulation of (jump) diffusions,
+Z5,2,author_madstat_33950,paper_c71e4bcfc872e2b4,10.1002/cjs.10096,Likelihood-based Inference For Correlated Diffusions,
+Z5,2,author_madstat_33950,paper_cba718da171dc48c,10.1093/biomet/asm086,Retrospective Markov Chain Monte Carlo Methods For Dirichlet Process Hierarchical Models,markov chain | monte carlo
+Z5,2,author_madstat_33950,paper_d910b24b0b3071ff,10.1214/07-aos574,The Pseudo-marginal Approach For Efficient Monte Carlo Computations,monte carlo
+Z5,2,author_madstat_33950,paper_dacdb772dbdf71b2,10.1111/j.1467-9868.2010.00756.x,Bayesian Non-parametric Hidden Markov Models With Applications In Genomics,
+Z5,2,author_madstat_33950,paper_db7001fc699212e0,10.1007/s11222-011-9276-6,An Adaptive Approach To Langevin Mcmc,langevin | mcmc
+Z5,2,author_madstat_33950,paper_e3d60a058d486c12,10.1214/009053607000000749,Stability Of The Gibbs Sampler For Bayesian Hierarchical Models,gibbs | sampler
+Z5,2,author_madstat_33950,paper_e410d5c9085f51f3,10.1093/biostatistics/kxs012,Enhancing Bayesian Risk Prediction For Epidemics Using Contact Tracing,
+Z5,2,author_madstat_33950,paper_e5215ae3a9fff70c,10.1111/rssb.12546,Dimension-Free Mixing for High-Dimensional Bayesian Variable Selection,
+Z5,2,author_madstat_33950,paper_ea4b84deff54754d,10.1007/s11222-010-9192-1,Towards Optimal Scaling Of Metropolis-coupled Markov Chain Monte Carlo,markov chain | metropolis | monte carlo
+Z5,2,author_madstat_33950,paper_f13df8f0e4e8d9da,10.1093/biomet/ass034,Nonparametric Estimation Of Diffusions: A Differential Equations Approach,
+Z5,2,author_madstat_33950,paper_f394f861ad3606c4,10.1080/10618600.2013.783484,Data Augmentation For Diffusions,
+Z5,2,author_madstat_33950,paper_f9ea282500a7d365,10.1214/19-aoas1278,Efficient real-time monitoring of an emerging influenza pandemic: How feasible?,
+Z5,2,author_madstat_33950,paper_fab844c831837bbd,10.1214/14-aos1278,On The Efficiency Of Pseudo-marginal Random Walk Metropolis Algorithms,metropolis
+Z6,1,author_c3a56be371974cc6,paper_02b53ce2f1b6e76c,10.1111/rssa.12298,Discovering Effect Modification in an Observational Study of Surgical Mortality at Hospitals with Superior Nursing,observational study
+Z6,1,author_c3a56be371974cc6,paper_081240361d25dfd2,10.1198/jasa.2011.ap10604,Using Split Samples And Evidence Factors In An Observational Study Of Neonatal Outcomes,observational study
+Z6,1,author_c3a56be371974cc6,paper_0b8f562558c3eb3c,10.1093/biomet/asae021,Sensitivity analysis for matched observational studies with continuous exposures and binary outcomes,observational studies
+Z6,1,author_c3a56be371974cc6,paper_14bebf32a723f4e8,10.1080/01621459.2020.1736083,Selecting and Ranking Individualized Treatment Rules With Unmeasured Confounding,confounding
+Z6,1,author_c3a56be371974cc6,paper_194d9376c16d7ed7,10.1111/biom.13708,Automated Analysis of Low-Field Brain MRI in Cerebral Malaria,
+Z6,1,author_c3a56be371974cc6,paper_1d6d62b59233f66d,10.1111/rssa.12209,Randomization-based Instrumental Variables methods for Binary outcomes with an Application to the ‘IMPROVE’ trial,instrumental variables | trial
+Z6,1,author_c3a56be371974cc6,paper_1edaf780ef30a272,10.1214/08-aoas233,Error-free Milestones In Error Prone Measurements,
+Z6,1,author_c3a56be371974cc6,paper_23d3c564db9297e6,10.5705/ss.2009.265,Doubly Robust Instrumental Variable Regression,instrumental variable
+Z6,1,author_c3a56be371974cc6,paper_25d3777cad05c58a,10.1111/j.1467-9868.2006.00568.x,Bounds On Causal Effects In Three-arm Trials With Non-compliance,causal | trials
+Z6,1,author_c3a56be371974cc6,paper_2c3d796c0c3c8635,10.1080/01621459.2013.820660,Case Definition And Design Sensitivity,
+Z6,1,author_c3a56be371974cc6,paper_2c4915f539e593ff,10.1214/10-aoas424,The Effect Of Winning An Oscar Award On Survival: Correcting For Healthy Performer Survivor Bias With A Rank Preserving Structural Accelerated Failure Time Model,
+Z6,1,author_c3a56be371974cc6,paper_2d683023d7dec827,10.1214/14-aoas770,Isolation In The Construction Of Natural Experiments,
+Z6,1,author_c3a56be371974cc6,paper_3068daaae4a1b2eb,10.1214/14-aoas763,Equivalence Testing For Functional Data With An Application To Comparing Pulmonary Function Devices,
+Z6,1,author_c3a56be371974cc6,paper_373e664178c8d5b3,10.1111/rssb.12275,Confidence Intervals for Causal Effects with Invalid Instruments by Using Two-Stage Hard Thresholding with Voting,causal
+Z6,1,author_c3a56be371974cc6,paper_3cc3c677a57886d3,10.1214/24-aoas1949,A new design for observational studies applied to the study of the effects of high school football on cognition late in life,observational studies
+Z6,1,author_c3a56be371974cc6,paper_4333b03033eaa5aa,10.1111/biom.12050,Modeling Parasite Infection Dynamics When There Is Heterogeneity And Imperfect Detectability,
+Z6,1,author_c3a56be371974cc6,paper_434ffe2a73fd701d,10.1111/biom.13395,New multivariate tests for assessing covariate balance in matched observational studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_4676b6edd7a65acd,10.1093/jrsssa/qnad075,Instrumental variables: to strengthen or not to strengthen?,instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_47c1c300b04f015d,10.1111/biom.12591,An Adaptive Mantel–Haenszel Test for Sensitivity Analysis in Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_4ed83fab2e53a6ba,10.1093/biomtc/ujae061,Optimal refinement of strata to balance covariates,
+Z6,1,author_c3a56be371974cc6,paper_4f810140e69f6ad8,10.1111/biom.12873,Sensitivity Analysis and Power for Instrumental Variable Studies,instrumental variable
+Z6,1,author_c3a56be371974cc6,paper_51363963a4e8df4f,10.1198/016214507000000897,"Randomization Inference In A Group-randomized Trial Of Treatments For Depression: Covariate Adjustment, Noncompliance, And Quantile Effects",randomized | trial
+Z6,1,author_c3a56be371974cc6,paper_52ae72198acee2e9,10.1214/10-aos830,Causal Inference For Continuous-time Processes When Covariates Are Observed Only At Discrete Times,causal
+Z6,1,author_c3a56be371974cc6,paper_56045c23a4ac1833,10.1080/10618600.2019.1584900,Using Approximation Algorithms to Build Evidence Factors and Related Designs for Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_58d1fe11c3c8e662,10.1111/biom.13368,Semiparametric models and inference for the effect of a treatment when the outcome is nonnegative with clumping at zero,
+Z6,1,author_c3a56be371974cc6,paper_5ad9fee45793353c,10.1198/jasa.2010.ap09260,"Sensitivity Analysis For The Cross-match Test, With Applications In Genomics",
+Z6,1,author_c3a56be371974cc6,paper_5b2ba21b1ee05d48,10.1080/01621459.2015.1112802,Discrete Optimization for Interpretable Study Populations and Randomization Inference in an Observational Study of Severe Sepsis Mortality,observational study
+Z6,1,author_c3a56be371974cc6,paper_5c271d3fa7a949f4,10.1214/12-aoas582,Stronger Instruments Via Integer Programming In An Observational Study Of Late Preterm Birth Outcomes,observational study
+Z6,1,author_c3a56be371974cc6,paper_605c986e59a9a0fa,10.1111/rssa.12848,Using Randomized Rounding of Linear Programs to Obtain Unweighted Natural Strata that Balance Many Covariates,randomized
+Z6,1,author_c3a56be371974cc6,paper_60e07f984eec20f8,10.1093/biomet/asv025,Semiparametric Causal Inference In Matched Cohort Studies,causal
+Z6,1,author_c3a56be371974cc6,paper_6195aea895c010fc,10.1093/biostatistics/kxs019,Efficient Estimation Of The Attributable Fraction When There Are Monotonicity Constraints And Interactions,
+Z6,1,author_c3a56be371974cc6,paper_651ad052db7ea904,10.1214/19-aos1866,Statistical inference in two-sample summary-data Mendelian randomization using robust adjusted profile score,
+Z6,1,author_c3a56be371974cc6,paper_66f56aaa2341a42d,10.1080/01621459.2020.1745811,Reinforced Designs: Multiple Instruments Plus Control Groups as Evidence Factors in an Observational Study of the Effectiveness of Catholic Schools,observational study
+Z6,1,author_c3a56be371974cc6,paper_6c293014499653a6,10.1214/19-aos1929,Assessment of the extent of corroboration of an elaborate theory of a causal hypothesis using partial conjunctions of evidence factors,causal
+Z6,1,author_c3a56be371974cc6,paper_6df23fa93da77805,10.1080/01621459.2018.1497499,"Multiple Testing When Many p-Values are Uniformly Conservative, with Application to Testing Qualitative Interaction in Educational Interventions",
+Z6,1,author_c3a56be371974cc6,paper_726cd1a471c88d24,10.1111/j.1541-0420.2011.01691.x,Optimal Matching With Minimal Deviation From Fine Balance In A Study Of Obesity And Surgical Outcomes,
+Z6,1,author_c3a56be371974cc6,paper_74290d045493f13f,10.1080/01621459.2024.2441519,Combining Broad and Narrow Case Definitions in Matched Case-Control Studies: Firearms in the Home and Suicide Risk,
+Z6,1,author_c3a56be371974cc6,paper_751ed0a55fb39364,10.1111/rssb.12113,Using Post-Outcome Measurement Information in Censoring-by-Death Problems,
+Z6,1,author_c3a56be371974cc6,paper_76be6d1d95061c86,10.1111/rssb.12483,Selective Inference for Effect Modification Via the Lasso,
+Z6,1,author_c3a56be371974cc6,paper_77428e6266f55cc8,10.1111/rssb.12327,Sensitivity Analysis for Inverse Probability Weighting Estimators via the Percentile Bootstrap,
+Z6,1,author_c3a56be371974cc6,paper_7b6ce4369d1c6fa2,10.1214/22-aoas1684,"Randomization inference for cluster-randomized test-negative designs with application to Dengue studies: Unbiased estimation, partial compliance, and stepped-wedge design",randomized
+Z6,1,author_c3a56be371974cc6,paper_7b72c7c5e69e5f11,10.1080/01621459.2020.1863222,Estimating Malaria Vaccine Efficacy in the Absence of a Gold Standard Case Definition: Mendelian Factorial Design,
+Z6,1,author_c3a56be371974cc6,paper_7d8bd3e822d196a7,10.1093/biomet/asz003,Integrating the evidence from evidence factors in observational studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_8030c882a679c34b,10.1080/01621459.2012.655954,Inference With Interference Between Units In An Fmri Experiment Of Motor Inhibition,
+Z6,1,author_c3a56be371974cc6,paper_82b78d56a8a962aa,10.1111/rssc.12443,A Calibrated Sensitivity Analysis for Matched Observational Studies with Application to the Effect of Second-Hand Smoke Exposure on Blood Lead Levels in Children,observational studies
+Z6,1,author_c3a56be371974cc6,paper_846c2e36a6dce585,10.1080/01621459.2023.2289693,Model-Robust and Efficient Covariate Adjustment for Cluster-Randomized Experiments,randomized
+Z6,1,author_c3a56be371974cc6,paper_84d8b407ced32998,10.1080/01621459.2015.1076342,Constructed Second Control Groups and Attenuation of Unmeasured Biases,
+Z6,1,author_c3a56be371974cc6,paper_8552e27513093c28,10.1214/09-aoas282,Hidden Markov Models For Alcoholism Treatment Trial Data,trial
+Z6,1,author_c3a56be371974cc6,paper_8834a305e1530ec8,10.1111/rssa.12559,Finding the Strength in a Weak Instrument in a Study of Cognitive Outcomes Produced by Catholic High Schools,
+Z6,1,author_c3a56be371974cc6,paper_89eef2888f8732cb,10.1198/jasa.2009.tm08338,Split Samples And Design Sensitivity In Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_89fd9d942a59281c,10.1214/21-aoas1448,The information in covariate imbalance in studies of hormone replacement therapy,
+Z6,1,author_c3a56be371974cc6,paper_8b8fe49047bc1f55,10.5705/ss.202020.0207,Nonparametric Maximum Likelihood Estimation Under a Likelihood Ratio Order,
+Z6,1,author_c3a56be371974cc6,paper_8c0489584a327a53,10.1214/18-ejs1476,False discovery rate control for effect modification in observational studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_8d09f02bc76d3788,10.1198/016214507000001247,War And Wages: The Strength Of Instrumental Variables And Their Sensitivity To Unobserved Biases,instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_90efad89c26d5522,10.5705/ss.2011.227,Randomization Inference For The Trimmed Mean Of Effects Attributable To Treatment,
+Z6,1,author_c3a56be371974cc6,paper_923be8a30d054171,10.1111/biom.12688,Sensitivity Analysis for Matched Pair Analysis of Binary Data: From Worst Case to Average Case Analysis,
+Z6,1,author_c3a56be371974cc6,paper_92958321fc2bb865,10.1080/01621459.2020.1863224,Introduction to the Theory and Methods Special Issue on Precision Medicine and Individualized Policy Discovery,
+Z6,1,author_c3a56be371974cc6,paper_93a23206f896cafc,10.1214/22-aoas1613,Social distancing and COVID-19: Randomization inference for a structured dose-response relationship,
+Z6,1,author_c3a56be371974cc6,paper_94acbc9219992157,10.1198/016214507000000608,Sensitivity Analysis For Instrumental Variables Regression With Overidentifying Restrictions,instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_9a4e58ba8ae46fde,10.1111/biom.12101,Calibrating Sensitivity Analyses To Observed Covariates In Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_9c31059172b998dc,10.1111/rssb.12424,Increasing Power for Observational Studies of Aberrant Response: An Adaptive Approach,observational studies
+Z6,1,author_c3a56be371974cc6,paper_a059631a490341e3,10.1080/01621459.2012.742018,Effect Modification And Design Sensitivity In Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_a3bb693c8d235f61,10.1214/24-ejs2313,Structural mean models for instrumented difference-in-differences,
+Z6,1,author_c3a56be371974cc6,paper_a87b3a0b8209c919,10.1111/j.1541-0420.2011.01622.x,A Powerful And Robust Test Statistic For Randomization Inference In Group-randomized Trials With Matched Pairs Of Groups,randomized | trials
+Z6,1,author_c3a56be371974cc6,paper_ab0521baeac5fff8,10.1214/13-aoas699,Estimation Of Causal Effects Using Instrumental Variables With Nonignorable Missing Covariates: Application To Effect Of Type Of Delivery Nicu On Premature Infants,causal | instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_b8adb7ca753c111b,10.1080/01621459.2020.1870476,Discovering Heterogeneous Exposure Effects Using Randomization Inference in Air Pollution Studies,
+Z6,1,author_c3a56be371974cc6,paper_be517e180745929d,10.1214/09-aoas241,Bayesian Testing Of Many Hypotheses X Many Genes: A Study Of Sleep Apnea,
+Z6,1,author_c3a56be371974cc6,paper_bf70e7ce414cdde7,10.1198/jasa.2010.ap09490,Building A Stronger Instrument In An Observational Study Of Perinatal Care For Premature Infants,observational study
+Z6,1,author_c3a56be371974cc6,paper_c3a6a430cb842c57,10.1080/01621459.2014.994705,Instrumental Variables Estimation With Some Invalid Instruments and its Application to Mendelian Randomization,instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_c5afc995323524f4,10.1214/16-aoas969,Randomization inference for stepped-wedge cluster-randomized trials: An application to community-based health insurance,randomized | trials
+Z6,1,author_c3a56be371974cc6,paper_c5bbe4dba653cc06,10.1214/23-aoas1739,Using predictability to improve matching of urban locations in Philadelphia,
+Z6,1,author_c3a56be371974cc6,paper_c91180c7212531bc,10.1111/biom.12039,Shrinkage Empirical Likelihood Estimator In Longitudinal Analysis With Time-dependent Covariates-application To Modeling The Health Of Filipino Children,
+Z6,1,author_c3a56be371974cc6,paper_cf3cf75eb55aa3da,10.1080/01621459.2013.863157,Clustered Treatment Assignments And Sensitivity To Unmeasured Biases In Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_d1df935c59685df2,10.1080/01621459.2016.1138865,Randomization Inference and Sensitivity Analysis for Composite Null Hypotheses With Binary Outcomes in Matched Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_d5d18d20041e1b1f,10.1080/01621459.2015.1120675,Sensitivity Analysis for Multiple Comparisons in Matched Observational Studies Through Quadratically Constrained Linear Programming,observational studies
+Z6,1,author_c3a56be371974cc6,paper_d693dc167803d0b8,10.1080/01621459.2018.1469989,Estimating the Malaria Attributable Fever Fraction Accounting for Parasites Being Killed by Fever and Measurement Error,
+Z6,1,author_c3a56be371974cc6,paper_d70f1402560eeaa7,10.1080/01621459.2017.1305275,Quantitative Evaluation of the Trade-Off of Strengthened Instruments and Sample Size in Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_d80b57b9d6163750,10.1111/biom.13415,Two robust tools for inference about causal effects with invalid instruments,causal
+Z6,1,author_c3a56be371974cc6,paper_d8afb9c45d33121f,10.1111/biom.12307,Bayesian Hierarchical Regression On Clearance Rates In The Presence Of ``lag'' And ``tail'' Phases With An Application To Malaria Parasites,
+Z6,1,author_c3a56be371974cc6,paper_db631563af74891e,10.1093/jrsssc/qlad010,Using natural strata when examining unmeasured biases in an observational study of neurological side effects of antibiotics,observational study
+Z6,1,author_c3a56be371974cc6,paper_db8a3848529ba844,10.5555/2946645.3007053,Control function instrumental variable estimation of nonlinear causal effect models,causal | instrumental variable
+Z6,1,author_c3a56be371974cc6,paper_dc037c43b2dd0753,10.1016/j.jeconom.2018.07.002,Testing endogeneity with high dimensional covariates,
+Z6,1,author_c3a56be371974cc6,paper_dc0ada7033640d1c,10.1093/biomet/asn056,Efficient Nonparametric Estimation Of Causal Effects In Randomized Trials With Noncompliance,causal | randomized | trials
+Z6,1,author_c3a56be371974cc6,paper_de2d727a328e38c7,10.1111/biom.12884,A Powerful Approach to the Study of Moderate Effect Modification in Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_df3b28066e53e0e4,10.1080/01621459.2017.1407770,Cross-Screening in Observational Studies That Test Many Hypotheses,observational studies
+Z6,1,author_c3a56be371974cc6,paper_e1652f9af2f32bc9,10.1111/j.1467-9868.2007.00578.x,Marginal Regression Analysis Of Longitudinal Data With Time-dependent Covariates: A Generalized Method-of-moments Approach,
+Z6,1,author_c3a56be371974cc6,paper_e16fdfab99b8b741,10.1111/rssb.12212,Non-parametric Methods for Doubly Robust Estimation of Continuous Treatment Effects,treatment effects
+Z6,1,author_c3a56be371974cc6,paper_e3443016a648d267,10.1214/21-aos2148,"Evidence factors from multiple, possibly invalid, instrumental variables",instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_e3ca22a1433fe8a4,10.1002/cjs.11161,Effect Of Vitamin A Deficiency On Respiratory Infection: Causal Inference For A Discretely Observed Continuous Time Non-stationary Markov Process,causal
+Z6,1,author_c3a56be371974cc6,paper_e4f5cf6d92759139,10.1111/biom.13783,Instrumented Difference-in-Differences,
+Z6,1,author_c3a56be371974cc6,paper_e6373ea2ed10494f,10.1111/rssa.12077,Mapping The Spatial Distribution Of A Disease-transmitting Insect In The Presence Of Surveillance Error And Missing Data,
+Z6,1,author_c3a56be371974cc6,paper_e658840c1633e6e2,10.1111/rssc.12233,Mediation Analysis for Count and Zero-Inflated Count Data Without Sequential Ignorability and its Application in Dental Studies,mediation
+Z6,1,author_c3a56be371974cc6,paper_eb1b943a135ef055,10.1080/01621459.2021.1981337,Matching One Sample According to Two Criteria in Observational Studies,observational studies
+Z6,1,author_c3a56be371974cc6,paper_ec66ab0e2f78f16d,10.1111/j.1541-0420.2011.01575.x,Inference For The Effect Of Treatment On Survival Probability In Randomized Trials With Noncompliance And Administrative Censoring,randomized | trials
+Z6,1,author_c3a56be371974cc6,paper_ec72594b60769ce0,10.1093/biomet/asv034,Strong Control Of The Familywise Error Rate In Observational Studies That Discover Effect Modification By Exploratory Methods,observational studies
+Z6,1,author_c3a56be371974cc6,paper_ed134f80eee94359,10.1214/15-aoas894,Full matching approach to instrumental variables estimation with application to the effect of malaria on stunting,instrumental variables
+Z6,1,author_c3a56be371974cc6,paper_ede0cd8b3f14a590,10.1080/01621459.2023.2252576,A Negative Correlation Strategy for Bracketing in Difference-in-Differences,
+Z6,1,author_c3a56be371974cc6,paper_f3472efab6828f17,10.1214/20-aoas1329,Evidence factors in a case-control study with application to the effect of flexible sigmoidoscopy screening on colorectal cancer,
+Z6,1,author_c3a56be371974cc6,paper_f85f6605f24f5928,10.1111/rssb.12300,Robust Causal Inference with Continuous Instruments Using the Local Instrumental Variable Curve,causal | instrumental variable
+Z6,1,author_c3a56be371974cc6,paper_f8e2350149a48d49,10.1214/22-aoas1611,"Dimensions, power and factors in an observational study of behavioral problems after physical abuse of children",observational study
+Z6,1,author_c3a56be371974cc6,paper_f9da3c6e20963ecd,10.1111/rssc.12265,Discovering Treatment Effect Heterogeneity Through Post-Treatment Variables with Application to the Effect of Class Size on Mathematics Scores,treatment effect
+Z6,1,author_c3a56be371974cc6,paper_final_e5b68230f23bd2b2,10.5705/ss.202020.0395,SHARPENING THE ROSENBAUM SENSITIVITY BOUNDS TO ADDRESS CONCERNS ABOUT INTERACTIONS BETWEEN OBSERVED AND UNOBSERVED COVARIATES,
+Z6,2,author_8126a823a6623d3b,paper_0af02ad789b7a6fb,10.1080/01621459.2018.1482752,Toward Computerized Efficient Estimation in Infinite-Dimensional Models,
+Z6,2,author_8126a823a6623d3b,paper_1029ba8feb994eda,10.1111/rssb.12213,Robust Estimation of Encouragement Design Intervention Effects Transported Across Sites,
+Z6,2,author_8126a823a6623d3b,paper_10c380177908e4e6,,Post-Contextual-Bandit Inference,
+Z6,2,author_8126a823a6623d3b,paper_13ab899caa348f9f,10.1214/12-ejs703,Estimation Of A Non-parametric Variable Importance Measure Of A Continuous Exposure,
+Z6,2,author_8126a823a6623d3b,paper_143ae4c76f8b3b31,10.1080/01621459.2012.665197,Comment,
+Z6,2,author_8126a823a6623d3b,paper_1892bb553f452118,10.1111/j.1541-0420.2008.01177.x,Using Regression Models To Analyze Randomized Trials: Asymptotically Valid Hypothesis Tests Despite Incorrectly Specified Models,randomized | trials
+Z6,2,author_8126a823a6623d3b,paper_1dc1991f9cd2be7b,10.1093/biostatistics/kxac002,Nonparametric causal mediation analysis for stochastic interventional (in)direct effects,causal | mediation
+Z6,2,author_8126a823a6623d3b,paper_20acfd76f1ad4cab,10.1111/biom.13800,Efficient Targeted Learning of Heterogeneous Treatment Effects for Multiple Subgroups,treatment effects
+Z6,2,author_8126a823a6623d3b,paper_20f7e1318accda13,10.1080/01621459.2022.2131557,Causal Inference for Social Network Data,causal
+Z6,2,author_8126a823a6623d3b,paper_21aaa3f9897a26d5,10.1016/j.jmva.2007.07.004,Cross-validated Bagged Learning,
+Z6,2,author_8126a823a6623d3b,paper_23cc9e896acfda54,10.1214/21-aos2114,Continuous-time targeted minimum loss-based estimation of intervention-specific mean outcomes,
+Z6,2,author_8126a823a6623d3b,paper_2d1e0d25af41d9d4,10.1038/s41586-023-06501-x,Causes and consequences of child growth faltering in low-resource settings,
+Z6,2,author_8126a823a6623d3b,paper_2e2675eca0ddca28,10.1093/biostatistics/kxt042,Analysis Of The Effect Of Occupational Exposure To Asbestos Based On Threshold Regression Modeling Of Case-control Data,
+Z6,2,author_8126a823a6623d3b,paper_2e89cfc301e3d288,10.1111/biom.13121,Robust inference on the average treatment effect using the outcome highly adaptive lasso,treatment effect
+Z6,2,author_8126a823a6623d3b,paper_315536140c4a4c97,10.1080/10618600.2022.2110883,Cross-Validated Loss-based Covariance Matrix Estimator Selection in High Dimensions,
+Z6,2,author_8126a823a6623d3b,paper_39a47337090500b4,10.1111/rssb.12299,An Omnibus Non-Parametric Test of Equality in Distribution for Unknown Functions,
+Z6,2,author_8126a823a6623d3b,paper_3ea5faab3ef53207,10.1214/15-aos1384,Statistical inference for the mean outcome under a possibly non-unique optimal treatment strategy,
+Z6,2,author_8126a823a6623d3b,paper_40c79d6b225e4b66,10.1093/biomtc/ujad007,Adaptive sequential surveillance with network and temporal dependence,
+Z6,2,author_8126a823a6623d3b,paper_4b6f35465f909c4a,10.1111/biom.12022,Identification And Efficient Estimation Of The Natural Direct Effect Among The Untreated,
+Z6,2,author_8126a823a6623d3b,paper_4e65b0073badec74,10.1080/01621459.2016.1242427,Comment,
+Z6,2,author_8126a823a6623d3b,paper_51963b7fe39633a5,10.1111/biom.13274,Transporting stochastic direct and indirect effects to new populations,
+Z6,2,author_8126a823a6623d3b,paper_55d4c2c06f5432c7,10.1093/biomet/asr055,Optimizing Randomized Trial Designs To Distinguish Which Subpopulations Benefit From Treatment,randomized | trial
+Z6,2,author_8126a823a6623d3b,paper_58cc576cbbb80c59,10.1093/biostatistics/kxaf030,Semiparametric efficient estimation of small genetic effects in large-scale population cohorts,
+Z6,2,author_8126a823a6623d3b,paper_5ffbb8f6c6583d44,10.1111/biom.13135,Data‐adaptive longitudinal model selection in causal inference with collaborative targeted minimum loss‐based estimation,causal
+Z6,2,author_8126a823a6623d3b,paper_6861aeab423bce58,10.1038/s41586-023-06418-5,Early-childhood linear growth faltering in low- and middle-income countries,
+Z6,2,author_8126a823a6623d3b,paper_69ef6c5bd2fefc0d,10.1214/14-aoas727,Effect Of Breastfeeding On Gastrointestinal Infection In Infants: A Targeted Maximum Likelihood Approach For Clustered Longitudinal Data,
+Z6,2,author_8126a823a6623d3b,paper_69f2cb205a640641,10.1093/biomet/asm097,Population Intervention Models In Causal Inference,causal
+Z6,2,author_8126a823a6623d3b,paper_6bb0e446d05592e7,10.1111/biom.12879,Estimation of the Optimal Surrogate Based on a Randomized Trial,randomized | trial
+Z6,2,author_8126a823a6623d3b,paper_6f47c3365f1a69c5,10.1080/01621459.2019.1668794,Improved Small-Sample Estimation of Nonlinear Cross-Validated Prediction Metrics,
+Z6,2,author_8126a823a6623d3b,paper_7a06d5897844712d,10.1111/biom.13034,Causal Inference When Counterfactuals Depend on the Proportion of All Subjects Exposed,causal | counterfactuals
+Z6,2,author_8126a823a6623d3b,paper_7c25e23c6b35f6d8,10.1080/01621459.2019.1704292,Complier Stochastic Direct Effects: Identification and Robust Estimation,
+Z6,2,author_8126a823a6623d3b,paper_7cb7bd1fe322026c,10.1111/j.1467-985x.2009.00585.x,Analysing Direct Effects In Randomized Trials With Secondary Interventions: An Application To Human Immunodeficiency Virus Prevention Trials,randomized | trials
+Z6,2,author_8126a823a6623d3b,paper_8080bd35a64fcf90,10.1214/20-ejs1740,Correcting an estimator of a multivariate monotone function with isotonic regression,
+Z6,2,author_8126a823a6623d3b,paper_87578cddb334aed7,10.1093/biomet/asad033,One-step targeted maximum likelihood estimation for targeting cause-specific absolute risks and survival curves,
+Z6,2,author_8126a823a6623d3b,paper_89a60fa436bea652,10.1093/biomet/asaa085,Nonparametric efficient causal mediation with intermediate confounders,causal | confounders | mediation
+Z6,2,author_8126a823a6623d3b,paper_94735b4b7cae9798,10.1109/tpami.2021.3131976,The Conditional Super Learner,
+Z6,2,author_8126a823a6623d3b,paper_a3ae879fa71119eb,10.1126/science.1245317,Promoting Transparency in Social Science Research,
+Z6,2,author_8126a823a6623d3b,paper_a3e540b758cbaab9,10.1111/biom.13375,"Efficient nonparametric inference on the effects of stochastic interventions under two‐phase sampling, with applications to vaccine efficacy trials",trials
+Z6,2,author_8126a823a6623d3b,paper_acd08bc4ec87870f,10.1214/16-aos1534,Targeted sequential design for targeted learning inference of the optimal treatment rule and its mean reward,
+Z6,2,author_8126a823a6623d3b,paper_ad2e8e759ce43a2c,10.1093/biomet/92.4.847,Bivariate Current Status Data With Univariate Monitoring Times,
+Z6,2,author_8126a823a6623d3b,paper_b5cf188e56f1e161,10.1198/016214506000000212,Locally Efficient Estimation With Bivariate Right-censored Data,
+Z6,2,author_8126a823a6623d3b,paper_bdef7f6ae48e16f7,10.1214/15-ejs1035,Computationally Efficient Confidence Intervals For Cross-validated Area Under The Roc Curve Estimates,
+Z6,2,author_8126a823a6623d3b,paper_c456b35fabbb2f6f,10.1111/biom.13172,One‐step targeted maximum likelihood estimation for time‐to‐event outcomes,
+Z6,2,author_8126a823a6623d3b,paper_c6187f7265ba79c0,10.1038/s41586-023-06480-z,Child wasting and concurrent stunting in low- and middle-income countries,
+Z6,2,author_8126a823a6623d3b,paper_c912a8303bd969a6,10.1214/07-ejs050,Causal Inference In Longitudinal Studies With History-restricted Marginal Structural Models,causal
+Z6,2,author_8126a823a6623d3b,paper_cacf5ecb06f1e7fe,10.1111/biom.13719,Nonparametric Inverse-Probability-Weighted Estimators Based on the Highly Adaptive Lasso,
+Z6,2,author_8126a823a6623d3b,paper_cc3dc6df484cc77f,10.1111/j.1541-0420.2012.01829.x,An Application Of Targeted Maximum Likelihood Estimation To The Meta-analysis Of Safety Data,
+Z6,2,author_8126a823a6623d3b,paper_cf1f74c9ef25ff0f,10.1093/biostatistics/kxac029,A flexible approach for predictive biomarker discovery,
+Z6,2,author_8126a823a6623d3b,paper_d32eb3d7b92c4875,10.1111/biom.13856,Estimation of Time-Specific Intervention Effects on Continuously Distributed Time-to-Event Outcomes by Targeted Maximum Likelihood Estimation,
+Z6,2,author_8126a823a6623d3b,paper_d5f12a12510f6d77,10.1038/s41591-024-03134-z,Extension of efficacy range for targeted malaria-elimination interventions due to spillover effects,
+Z6,2,author_8126a823a6623d3b,paper_dc8f03c80cf3b663,10.1093/biomet/asx053,Doubly robust nonparametric inference on the average treatment effect,treatment effect
+Z6,2,author_8126a823a6623d3b,paper_de0106043fc77316,10.1093/biostatistics/kxab043,Two-Stage TMLE to reduce bias and improve efficiency in cluster randomized trials,randomized | trials
+Z6,2,author_8126a823a6623d3b,paper_e4ecfdfe5b4fdc99,10.1111/biom.13271,Exploiting nonsystematic covariate monitoring to broaden the scope of evidence about the causal effects of adaptive treatment strategies,causal
+Z6,2,author_8126a823a6623d3b,paper_e5809a39180e54bb,10.1111/j.1541-0420.2011.01685.x,Population Intervention Causal Effects Based On Stochastic Interventions,causal
+Z6,2,author_8126a823a6623d3b,paper_e814dcca4b5a1c7f,10.1093/jrsssb/qkae084,A nonparametric framework for treatment effect modifier discovery in high dimensions,treatment effect
+Z6,2,author_8126a823a6623d3b,paper_ee1e1acf29582b86,10.1111/rssb.12529,Rachael V. Phillips and Mark J. van der Laan’s Contribution to the Discussion of ‘Assumption-Lean Inference for Generalised Linear Model Parameters’ by Vansteelandt and Dukes,
+Z6,2,author_8126a823a6623d3b,paper_f40fe0bd20f0e699,10.1111/j.1467-9868.2007.00598.x,Estimation Of Treatment Effects In Randomized Trials With Non-compliance And A Dichotomous Outcome,randomized | treatment effects | trials
+Z6,2,author_8126a823a6623d3b,paper_f47fb579940dc49e,,More Efficient Off-Policy Evaluation through Regularized Targeted Learning,
+Z6,2,author_8126a823a6623d3b,paper_fce16a0eb1cb9604,10.1080/01621459.2017.1285777,Parametric-Rate Inference for One-Sided Differentiable Parameters,
+Z6,2,author_8126a823a6623d3b,paper_fcff081cfd040d59,10.1214/07-ejs105,A Practical Illustration Of The Importance Of Realistic Individualized Treatment Rules In Causal Inference,causal
+Z6,2,author_8126a823a6623d3b,paper_ff251e26fa3330d5,10.1111/biom.12105,Modeling The Impact Of Hepatitis C Viral Clearance On End-stage Liver Disease In An Hiv Co-infected Cohort With Targeted Maximum Likelihood Estimation,
+Z6,2,author_8126a823a6623d3b,paper_final_95da83e4be3cc8b0,10.1093/biostatistics/kxj011,Survival ensembles,
+Z6,2,author_8126a823a6623d3b,paper_final_b6048914e027bb71,10.1016/j.jmva.2004.10.008,Locally efficient estimation of regression parameters using current status data,
+Z7,1,author_1e9e6f0d64138454,paper_00ae3cb0946110fa,10.1111/rssb.12320,Intrinsic Gaussian Processes on Complex Constrained Domains,
+Z7,1,author_1e9e6f0d64138454,paper_014e4b7440acce63,10.1093/biomet/asz083,Discontinuous Hamiltonian Monte Carlo for discrete parameters and discontinuous likelihoods,
+Z7,1,author_1e9e6f0d64138454,paper_01960ff0f432b621,10.1080/01621459.2014.899234,Mechanistic Hierarchical Gaussian Processes,
+Z7,1,author_1e9e6f0d64138454,paper_0479a8a73c05f083,10.1080/01621459.2021.2005609,Classification Trees for Imbalanced Data: Surface-to-Volume Regularization,
+Z7,1,author_1e9e6f0d64138454,paper_07183613f2b15735,,No penalty no tears: Least squares in high-dimensional linear models,
+Z7,1,author_1e9e6f0d64138454,paper_09c6e772784bcaa7,10.1198/jasa.2010.tm08241,Latent Stick-breaking Processes,
+Z7,1,author_1e9e6f0d64138454,paper_09f09a4a15fff972,10.1214/21-aoas1461,Bayesian joint modeling of chemical structure and dose response curves,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_0ac79aa612e06f3c,10.1093/biostatistics/kxm008,Fitting Semiparametric Random Effects Models To Large Data Sets,
+Z7,1,author_1e9e6f0d64138454,paper_0bae3bdf64d07ff6,10.1093/biomet/asad004,A generalized Bayes framework for probabilistic clustering,bayes | clustering
+Z7,1,author_1e9e6f0d64138454,paper_0cc6f37cb9c0e27e,10.1093/biomet/ast028,Posterior Consistency In Linear Models Under Shrinkage Priors,posterior | priors
+Z7,1,author_1e9e6f0d64138454,paper_0d882d3f91d88cfc,,Bayesian Closed Surface Fitting Through Tensor Products,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_0dbbfb7ae9fc9a68,10.1111/j.1541-0420.2009.01275.x,Bayesian Semiparametric Multiple Shrinkage,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_11fc361b21c78379,10.1093/biomet/asn043,Bayesian Nonparametric Inference On Stochastic Ordering,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_1216d425abd32a44,10.1214/21-ejs1900,Maximum pairwise Bayes factors for covariance structure testing,bayes
+Z7,1,author_1e9e6f0d64138454,paper_133ce43fd1103ac5,10.1198/jasa.2011.ap10058,Nonparametric Bayes Stochastically Ordered Latent Class Models,bayes | latent class
+Z7,1,author_1e9e6f0d64138454,paper_15b4309f1ceb7f75,10.1111/rssb.12486,Graph Based Gaussian Processes on Restricted Domains,
+Z7,1,author_1e9e6f0d64138454,paper_16ebc4d29d49db7a,10.1111/rssa.12613,Removing the Influence of Group Variables in High-Dimensional Predictive Modelling,
+Z7,1,author_1e9e6f0d64138454,paper_181446cb1b6f968d,10.1080/01621459.2019.1677240,Targeted Random Projection for Prediction From High-Dimensional Features,
+Z7,1,author_1e9e6f0d64138454,paper_186e92b52492eda7,10.1080/01621459.2013.838568,Locally Adaptive Bayes Nonparametric Regression Via Nested Gaussian Processes,bayes
+Z7,1,author_1e9e6f0d64138454,paper_19bdaafd7e39622e,10.1080/01621459.2019.1611140,Comparing and Weighting Imperfect Models Using D-Probabilities,
+Z7,1,author_1e9e6f0d64138454,paper_1b6708ea62f9de81,10.1214/15-aos1390,Bayesian manifold regression,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_1c5bc60173b74843,10.1093/biomet/92.3.703,Estimation Of Order-restricted Means From Correlated Data,
+Z7,1,author_1e9e6f0d64138454,paper_1d86c8731e691741,10.1080/01621459.2011.646934,Simplex Factor Models For Multivariate Unordered Categorical Data,
+Z7,1,author_1e9e6f0d64138454,paper_1ee08d3e71a34110,,DECOrrelated feature space partitioning for distributed sparse regression,
+Z7,1,author_1e9e6f0d64138454,paper_20ab200d3057e859,10.1007/s11222-013-9422-4,Adaptive Sampling For Bayesian Geospatial Models,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_21bdb7170d7ce4a0,10.1198/jasa.2011.tm10552,Bayesian Kernel Mixtures For Counts,bayesian | mixtures
+Z7,1,author_1e9e6f0d64138454,paper_25e2e6e218b5c895,10.1093/biomet/asae029,Radial neighbours for provably accurate scalable approximations of Gaussian processes,
+Z7,1,author_1e9e6f0d64138454,paper_26a6f447b9406b31,10.1111/rssb.12508,Efficient Manifold Approximation with Spherelets,
+Z7,1,author_1e9e6f0d64138454,paper_26e8187a6de569b1,10.1214/16-aoas971,Locally adaptive dynamic networks,
+Z7,1,author_1e9e6f0d64138454,paper_27082390d884f490,10.1198/jasa.2009.tm08302,Nonparametric Bayes Conditional Distribution Modeling With Variable Selection,bayes
+Z7,1,author_1e9e6f0d64138454,paper_2775e3a26a130506,10.1093/biomet/asw005,Data augmentation for models based on rejection sampling,
+Z7,1,author_1e9e6f0d64138454,paper_29e37953bdbe97ef,10.1214/14-aoas751,Functional Clustering In Nested Designs: Modeling Variability In Reproductive Epidemiology Studies,clustering
+Z7,1,author_1e9e6f0d64138454,paper_2ba0afc24973ba92,10.1093/biomet/asr013,Sparse Bayesian Infinite Factor Models,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_2dbbfe10b06336ea,10.1111/rssc.12468,Bayesian Hierarchical Factor Regression Models to Infer Cause of Death from Verbal Autopsy Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_2e95a87c8a4bd899,,Scalable Bayesian Low-Rank Decomposition of Incomplete Multiway Tensors,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_2fb3a4c13f68238d,10.5705/ss.2011.048,Generalized Double Pareto Shrinkage,
+Z7,1,author_1e9e6f0d64138454,paper_2fcf7dfcd3fafd49,10.1093/biostatistics/kxn024,Bayesian Hierarchically Weighted Finite Mixture Models For Samples Of Distributions,bayesian | mixture models
+Z7,1,author_1e9e6f0d64138454,paper_3058bd74cdccbb75,10.1093/biomet/asx033,"Simple, scalable and accurate posterior interval estimation",posterior
+Z7,1,author_1e9e6f0d64138454,paper_30df3f0b9eba205e,10.1198/016214507000000554,Bayesian Selection And Clustering Of Polymorphisms In Functionally Related Genes,bayesian | clustering
+Z7,1,author_1e9e6f0d64138454,paper_31e3560e4dab53e7,10.1093/biomet/asaa035,Efficient posterior sampling for high-dimensional imbalanced logistic regression,posterior
+Z7,1,author_1e9e6f0d64138454,paper_3409619a7ac65431,10.1080/01621459.2018.1469995,Robust Bayesian Inference via Coarsening,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_34f34bf2fb0a909d,10.1080/01621459.2014.960967,Dirichlet-laplace Priors For Optimal Shrinkage,dirichlet | priors
+Z7,1,author_1e9e6f0d64138454,paper_3601eced8e6443b0,10.1093/biomet/asy003,Theoretical limits of microclustering for record linkage,
+Z7,1,author_1e9e6f0d64138454,paper_361e308fa084a327,10.1198/016214506000000942,Bayesian Multivariate Isotonic Regression Splines: Applications To Carcinogenicity Studies,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_37bc143c544ce62c,10.1111/j.0006-341x.2005.031231.x,Bayesian Inferences On Predictors Of Conception Probabilities,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_38d082b23906dc2a,10.1080/01621459.2023.2260053,Bayesian Inference on High-Dimensional Multivariate Binary Responses,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_394644f91285a83e,10.1198/016214507000001364,The Matrix Stick-breaking Process: Flexible Bayes Meta-analysis,bayes
+Z7,1,author_1e9e6f0d64138454,paper_3b792c3da48c6469,10.1111/j.1541-0420.2009.01327.x,Dynamic Model For Multivariate Markers Of Fecundability,
+Z7,1,author_1e9e6f0d64138454,paper_3ebe1b5565dad559,10.1080/01621459.2018.1505626,MCMC for Imbalanced Categorical Data,
+Z7,1,author_1e9e6f0d64138454,paper_3ecbde77f2dbb18f,10.1214/13-aos1192,Anisotropic Function Estimation Using Multi-bandwidth Gaussian Processes,
+Z7,1,author_1e9e6f0d64138454,paper_42cde2b659864777,10.1093/biomet/asaa033,Classification via local manifold approximation,
+Z7,1,author_1e9e6f0d64138454,paper_479a7832736ff0cf,10.1198/jcgs.2010.07081,Fast Bayesian Inference In Dirichlet Process Mixture Models,bayesian | dirichlet | mixture models
+Z7,1,author_1e9e6f0d64138454,paper_48e4c881f9a9ad48,10.1111/j.1541-0420.2010.01466.x,High-dimensional Variable Selection In Meta-analysis For Censored Data,
+Z7,1,author_1e9e6f0d64138454,paper_4f2d132b9e5f695d,10.1016/j.cell.2017.09.027,Genetic and Functional Drivers of Diffuse Large B Cell Lymphoma,
+Z7,1,author_1e9e6f0d64138454,paper_4f7239dd58a92b45,10.1111/biom.13901,Explaining Transmission Rate Variations and Forecasting Epidemic Spread in Multiple Regions with a Semiparametric Mixed Effects SIR Model,
+Z7,1,author_1e9e6f0d64138454,paper_534461eaff1c5bdf,10.1214/21-aoas1595,Extended stochastic block models with application to criminal networks,
+Z7,1,author_1e9e6f0d64138454,paper_534dcb021e850c36,10.1093/jrsssb/qkad010,Bayesian Pyramids: identifiable multilayer discrete latent structure models for discrete data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_53e6fb546fda7341,10.1198/jasa.2009.ap08497,Dynamic Nonparametric Bayesian Models For Analysis Of Music,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_542c42ad458ec540,10.1214/15-aos1414,Tensor decompositions and sparse log-linear models,
+Z7,1,author_1e9e6f0d64138454,paper_54ecf72dae1148f1,10.3150/18-bej1043,On posterior consistency of tail index for Bayesian kernel mixture models,bayesian | mixture models | posterior
+Z7,1,author_1e9e6f0d64138454,paper_55b599c3a937de9a,10.1111/j.1541-0420.2005.00373.x,Bayesian Inferences On Umbrella Orderings,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_56d668570cc0bf68,10.3150/19-bej1176,Random orthogonal matrices and the Cayley transform,
+Z7,1,author_1e9e6f0d64138454,paper_57c587339881983c,10.1080/01621459.2019.1574582,Nonparametric Bayes Models of Fiber Curves Connecting Brain Regions,bayes
+Z7,1,author_1e9e6f0d64138454,paper_591bd442e642a52a,10.1093/biomet/asab056,Generalized infinite factorization models,
+Z7,1,author_1e9e6f0d64138454,paper_598ecb560f73df61,10.1093/biomet/asp021,Nonparametric Bayes Local Partition Models For Random Effects,bayes
+Z7,1,author_1e9e6f0d64138454,paper_5bf282904dad1f16,,Multiscale Dictionary Learning for Estimating Conditional Distributions,
+Z7,1,author_1e9e6f0d64138454,paper_5e7ee5d7c138bf79,10.1080/01621459.2012.762328,Bayesian Gaussian Copula Factor Models For Mixed Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_6149bcefdb2e7d5c,10.1214/14-aos1215,Posterior Contraction In Sparse Bayesian Factor Models For Massive Covariance Matrices,bayesian | posterior
+Z7,1,author_1e9e6f0d64138454,paper_617aa8ed68ac718f,,Parallelizing MCMC with Random Partition Trees,
+Z7,1,author_1e9e6f0d64138454,paper_63dcf67a1943637c,10.1093/biostatistics/kxj025,Bayesian Dynamic Modeling Of Latent Trait Distributions,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_641464318bc0a7b5,10.1080/01621459.2023.2208390,Covariate-Informed Latent Interaction Models: Addressing Geographic & Taxonomic Bias in Predicting Bird–Plant Interactions,
+Z7,1,author_1e9e6f0d64138454,paper_642f5538e64121b6,10.1111/biom.12649,Bayesian Genome- and Epigenome-Wide Association Studies with Gene Level Dependence,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_65a6b503f0a89d8b,10.1111/j.1541-0420.2005.00499.x,Bayesian Covariance Selection In Generalized Linear Mixed Models,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_66794283c5ecd418,10.1111/j.1541-0420.2007.00885.x,Nonparametric Bayes Testing Of Changes In A Response Distribution With An Ordinal Predictor,bayes
+Z7,1,author_1e9e6f0d64138454,paper_687034ba0966378c,10.1093/biomet/asn012,Kernel Stick-breaking Processes,
+Z7,1,author_1e9e6f0d64138454,paper_68faa51a2fc022a9,10.5555/2946645.3007022,Compressed Gaussian process for manifold regression,
+Z7,1,author_1e9e6f0d64138454,paper_6a90fd629df62589,10.1093/biomet/asu040,Nonparametric Bayes Dynamic Modelling Of Relational Data,bayes
+Z7,1,author_1e9e6f0d64138454,paper_6b7348f8dbe800ac,10.1080/01621459.2016.1219260,Nonparametric Bayes Modeling of Populations of Networks,bayes
+Z7,1,author_1e9e6f0d64138454,paper_6cc283875318e45a,,Median Selection Subset Aggregation for Parallel Inference,
+Z7,1,author_1e9e6f0d64138454,paper_6ec18dae015d5851,10.1093/biomet/asx030,Expandable factor analysis,
+Z7,1,author_1e9e6f0d64138454,paper_6f5075e33243ab97,10.1080/01621459.2014.983233,Bayesian Factorizations Of Big Sparse Tensors,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_73c3ec561ed8ee32,10.1080/01621459.2013.763566,Classification Via Bayesian Nonparametric Learning Of Affine Subspaces,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_7b070007227012ad,10.1080/01621459.2013.866564,Enriched Stick-breaking Processes For Functional Data,
+Z7,1,author_1e9e6f0d64138454,paper_7b33b5a4d4eef7bd,10.1214/21-aoas1496,Multivariate mixed membership modeling: Inferring domain-specific risk profiles,
+Z7,1,author_1e9e6f0d64138454,paper_7bd209e4a424a6fd,10.1109/tpami.2013.19,Deep Learning with Hierarchical Convolutional Factor Analysis,
+Z7,1,author_1e9e6f0d64138454,paper_7cf839bd67d282bb,10.1080/01621459.2014.881153,Bayes Variable Selection In Semiparametric Linear Models,bayes
+Z7,1,author_1e9e6f0d64138454,paper_7e2968bcbe9dd27d,10.1111/rssc.12549,Predicting Phenotypes from Brain Connection Structure,
+Z7,1,author_1e9e6f0d64138454,paper_7e9b2517afad1a56,10.1093/biomet/asaa008,Bayesian cumulative shrinkage for infinite factorizations,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_7f3f02e6e4d71cb8,10.1198/jasa.2010.ap09237,Bayesian Spatial Quantile Regression,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_80982df8118fe6f3,10.1214/18-aoas1193,Common and individual structure of brain networks,
+Z7,1,author_1e9e6f0d64138454,paper_846593b29859cc91,10.1093/biomet/asv060,Nonparametric Bayes inference on conditional independence,bayes
+Z7,1,author_1e9e6f0d64138454,paper_84e2dae7ad2ae455,10.5705/ss.202022.0149,Robust Optimization and Inference on Manifolds,
+Z7,1,author_1e9e6f0d64138454,paper_85c53323d7a44adc,10.1093/jrsssc/qlac005,Bayesian matrix completion for hypothesis testing,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_8701a13f556710a0,10.1214/21-aoas1546,Bayesian semiparametric long memory models for discretized event data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_8741a5fae54748f9,10.1080/10618600.2012.729986,Generalized Dynamic Factor Models For Mixed-measurement Time Series,
+Z7,1,author_1e9e6f0d64138454,paper_88678cbfb9e27b73,10.1198/016214507000001436,Comment,
+Z7,1,author_1e9e6f0d64138454,paper_8869a9bb89ffd6ce,10.1198/016214504000001457,Bayesian Semiparametric Isotonic Regression For Count Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_88c9ae3a2220c990,10.1111/j.1541-0420.2009.01301.x,Semiparametric Bayes Multiple Testing: Applications To Tumor Data,bayes
+Z7,1,author_1e9e6f0d64138454,paper_89488c510f5fae11,10.1080/01621459.2020.1745813,Bayesian Factor Analysis for Inference on Interactions,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_8a3efa0219c70e04,10.1111/biom.12917,Convex Mixture Regression for Quantitative Risk Assessment,mixture
+Z7,1,author_1e9e6f0d64138454,paper_8ffd90e5b4785905,10.1093/biomet/asz066,The Hastings algorithm at fifty,
+Z7,1,author_1e9e6f0d64138454,paper_90113d1794bbd4ad,10.1214/20-aoas1363,Identifying main effects and interactions among exposures using Gaussian processes,
+Z7,1,author_1e9e6f0d64138454,paper_909dceffa2a09f20,10.1198/016214508000000553,The Nested Dirichlet Process,dirichlet
+Z7,1,author_1e9e6f0d64138454,paper_90bacae0786b16db,10.1080/01621459.2015.1115763,Bayesian Nonparametric Modeling of Higher Order Markov Chains,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_93f28a0c2414084f,10.1111/j.1541-0420.2012.01788.x,Bayesian Latent Factor Regression For Functional And Longitudinal Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_9bfd01b8e04df554,10.1093/biomet/asq044,Nonparametric Bayesian Density Estimation On Manifolds With Applications To Planar Shapes,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_9c34ebda1e59204c,10.1198/jasa.2009.0001,Bayesian Semiparametric Joint Models For Functional Predictors,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_9f8a07c0e53a9bd6,10.1016/j.jmva.2012.02.020,Nonparametric Bayes Classification And Hypothesis Testing On Manifolds,bayes
+Z7,1,author_1e9e6f0d64138454,paper_9f93b6515e5942a8,10.1080/10618600.2014.998336,Online Variational Bayes Inference for High-Dimensional Correlated Data,bayes
+Z7,1,author_1e9e6f0d64138454,paper_a1383f9476fc1c9f,10.1198/jasa.2009.tm08439,Nonparametric Bayes Modeling Of Multivariate Categorical Data,bayes
+Z7,1,author_1e9e6f0d64138454,paper_a20a4d0820772bab,10.1093/biomet/ast037,Nonparametric Bayes Modelling Of Count Processes,bayes
+Z7,1,author_1e9e6f0d64138454,paper_a2b1f4eef8112714,10.1080/01621459.2014.969425,Bayesian Compressed Regression,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_a4b00dcea03de15c,10.1080/01621459.2022.2060835,Bayesian Modeling of Sequential Discoveries,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_a516b2dca50f00c9,10.1093/biomet/asv032,Shared Kernel Bayesian Screening,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_a55ca895c99d52a3,10.1080/10618600.2017.1422431,Bayesian Conditional Density Filtering,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_a5c1b59c4349f702,10.1080/01621459.2024.2427935,Bayesian Clustering via Fusing of Localized Densities,bayesian | clustering
+Z7,1,author_1e9e6f0d64138454,paper_a8ce6ab45b3a34ad,10.1080/01621459.2014.934825,Bayesian Multiscale Modeling Of Closed Curves In Point Clouds,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_ae3618e9e7dae132,10.1080/01621459.2015.1029129,Bayesian Conditional Tensor Factorizations for High-Dimensional Classification,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_af3c29a920f43d23,10.1111/j.1541-0420.2010.01532.x,Semiparametric Bayes' Proportional Odds Models For Current Status Data With Underreporting,bayes
+Z7,1,author_1e9e6f0d64138454,paper_af67bd427ad2846a,10.1093/jrsssc/qlad035,Estimating a brain network predictive of stress and genotype with supervised autoencoders,
+Z7,1,author_1e9e6f0d64138454,paper_b1a7a18803cac406,10.1198/016214508000001039,Bayesian Inference On Changes In Response Densities Over Predictor Clusters,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_b34f180d2405fd1a,10.1016/j.jmva.2013.01.011,Posterior Consistency In Conditional Distribution Estimation,posterior
+Z7,1,author_1e9e6f0d64138454,paper_b643120c1d5dbb56,10.1093/biomet/ass068,Efficient Gaussian Process Regression For Large Datasets,
+Z7,1,author_1e9e6f0d64138454,paper_b76c10c907334a1d,10.1111/biom.12411,Nonparametric Bayes Modeling for Case Control Studies with Many Predictors,bayes
+Z7,1,author_1e9e6f0d64138454,paper_bb17daefc3c7a5cf,10.1287/opre.2017.1612,Exploiting Big Data in Logistics Risk Assessment via Bayesian Nonparametrics,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_bd598ff562464da9,10.1198/jcgs.2009.07145,Default Prior Distributions And Efficient Posterior Computation In Bayesian Factor Analysis,bayesian | posterior | prior
+Z7,1,author_1e9e6f0d64138454,paper_beeadf2d0110d43e,10.5705/ss.202015.0163,Multiscale Bernstein polynomials for densities,
+Z7,1,author_1e9e6f0d64138454,paper_c5d2a5a81ae3a845,10.1111/rssb.12059,Marginally Specified Priors For Non-parametric Bayesian Estimation,bayesian | priors
+Z7,1,author_1e9e6f0d64138454,paper_c5df8c440d944987,,The Kernel Beta Process,
+Z7,1,author_1e9e6f0d64138454,paper_c622684ce5357720,10.1093/biostatistics/kci020,A Transformation Approach For Incorporating Monotone Or Unimodal Constraints,
+Z7,1,author_1e9e6f0d64138454,paper_c67d50bad86f10f8,10.1111/j.1541-0420.2007.00771.x,Fixed And Random Effects Selection In Linear And Logistic Models,
+Z7,1,author_1e9e6f0d64138454,paper_c7132420174e542b,10.1093/biomet/asx039,Bayesian local extremum splines,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_c78f9d727fba5f35,10.1111/rssc.12168,Bayesian Modelling of Networks in Complex Business Intelligence Problems,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_c8ec1b72f86b5ad7,10.1214/21-aoas1515,Composite mixture of log-linear models with application to psychiatric studies,mixture
+Z7,1,author_1e9e6f0d64138454,paper_c920035276990f64,10.1093/biomet/asn054,Bayesian Nonparametric Functional Data Analysis Through Density Estimation,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_cc1d873826a2794e,10.1080/01621459.2017.1341839,Fast Moment Estimation for Generalized Latent Dirichlet Models,dirichlet
+Z7,1,author_1e9e6f0d64138454,paper_cedbce9c6c43c994,10.1093/biomet/asaa068,Approximating posteriors with high-dimensional nuisance parameters via integrated rotated Gaussian approximation,posteriors
+Z7,1,author_1e9e6f0d64138454,paper_d0ce6d3bdd698895,10.1214/20-aoas1435,Perturbed factor analysis: Accounting for group differences in exposure profiles,
+Z7,1,author_1e9e6f0d64138454,paper_d215015c3feeb43e,10.1214/23-aoas1850,Spatial predictions on physically constrained domains: Applications to Arctic sea salinity data,
+Z7,1,author_1e9e6f0d64138454,paper_d30c9998af03aba8,10.1111/j.1467-9868.2007.00582.x,Bayesian Density Regression,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_d32cf9a4f14d441a,10.1093/biomet/asu019,Latent Factor Models For Density Estimation,
+Z7,1,author_1e9e6f0d64138454,paper_d33a3b211db2fe34,10.1111/j.1541-0420.2007.00761.x,Bayesian Adaptive Regression Splines For Hierarchical Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_d408fa4de7008c19,10.1080/01621459.2013.823866,Bayesian Modeling Of Temporal Dependence In Large Sparse Contingency Tables,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_dbc10233075f3376,10.1080/01621459.2016.1208615,Extrinsic Local Regression on Manifold-Valued Data,
+Z7,1,author_1e9e6f0d64138454,paper_dc417041f4a3826c,10.1111/rssa.12792,Closer than they Appear: A Bayesian Perspective on Individual-Level Heterogeneity in Risk Assessment,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_dc8c5a6d4d9bb6dc,10.1093/biomet/asr025,Bayesian Isotonic Density Regression,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_dd12f74dd56cba67,10.1093/biomet/asq067,Bayesian Geostatistical Modelling With Informative Sampling Locations,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_de178a75185d9d14,10.1080/01621459.2024.2408777,Inferring Covariance Structure from Multiple Data Sources via Subspace Factor Analysis,
+Z7,1,author_1e9e6f0d64138454,paper_dfbd5dd4b25d2456,10.1093/biomet/ast063,Bayesian Monotone Regression Using Gaussian Process Projection,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_e3355347c67daec9,10.1093/biomet/asw053,Bayesian inference on quasi-sparse count data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_e80343f95d4b9110,10.1080/01621459.2024.2319897,Modeling Recurrent Failures on Large Directed Networks,
+Z7,1,author_1e9e6f0d64138454,paper_e82b1a7bcb397531,10.1198/jasa.2011.ap10611,Predicting Viral Infection From High-dimensional Biomarker Trajectories,
+Z7,1,author_1e9e6f0d64138454,paper_e83627d385275467,10.1093/biomet/asz069,Bayesian constraint relaxation,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_e9fe6178885784e3,10.1080/10618600.2020.1859382,Monte Carlo Simulation on the Stiefel Manifold via Polar Expansion,
+Z7,1,author_1e9e6f0d64138454,paper_ec7a3c3602b64719,10.1111/j.1541-0420.2008.01163.x,Bayesian Hierarchical Functional Data Analysis Via Contaminated Informative Priors,bayesian | priors
+Z7,1,author_1e9e6f0d64138454,paper_ef851d99bf06b474,10.1111/j.1541-0420.2006.00571.x,Bayesian Semiparametric Dynamic Frailty Models For Multiple Event Time Data,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_efc593cf70a18ba8,10.1093/biostatistics/kxq001,Stochastically Ordered Multiple Regression,
+Z7,1,author_1e9e6f0d64138454,paper_f26e888d45d29ac8,10.1080/01621459.2018.1423986,Bayesian Semiparametric Mixed Effects Markov Models With Application to Vocalization Syntax,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_f44d8330b3a2ac8a,10.1111/rssb.12390,Estimating Densities with Non-Linear Support by Using Fisher–Gaussian Kernels,
+Z7,1,author_1e9e6f0d64138454,paper_fb33df97c8e86071,,Repulsive Mixtures,mixtures
+Z7,1,author_1e9e6f0d64138454,paper_fed0e8c754e5bc53,10.1080/01621459.2014.955988,Comment,
+Z7,1,author_1e9e6f0d64138454,paper_fed310cfc312fa63,10.1111/rssb.12198,Bayesian Inference for Matérn Repulsive Processes,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_final_2de74b68ea4311d4,10.1093/biostatistics/kxh025,Bayesian latent variable models for mixed discrete outcomes,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_final_3f0d169c7fc69260,10.5705/ss.202016.0017,Bayesian nonparametric inference on the stiefel manifold,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_final_43fd652fb1dbc823,,Scalable and Robust Bayesian Inference via the Median Posterior,bayesian | posterior
+Z7,1,author_1e9e6f0d64138454,paper_final_73cd142f6b104b7f,,On the consistency theory of high dimensional variable screening,
+Z7,1,author_1e9e6f0d64138454,paper_final_bf13a9e0977962c7,,"A Bayesian model for simultaneous image clustering, annotation and object segmentation",bayesian | clustering
+Z7,1,author_1e9e6f0d64138454,paper_final_e749ca8c905ddbeb,,Generalized beta mixtures of Gaussians,mixtures
+Z7,1,author_1e9e6f0d64138454,paper_wosx_1ba3a95af5c98d5f,,MULTIVARIATE KERNEL PARTITION PROCESS MIXTURES,mixtures
+Z7,1,author_1e9e6f0d64138454,paper_wosx_2e5b02ee051582bf,,BAYESIAN GENERALIZED PRODUCT PARTITION MODEL,bayesian
+Z7,1,author_1e9e6f0d64138454,paper_wosx_6a3e7bb089a33559,,Empirical bayes density regression,bayes
+Z7,1,author_1e9e6f0d64138454,paper_wosx_dc4ce0aa8dd18e09,,NONPARAMETRIC BAYES KERNEL-BASED PRIORS FOR FUNCTIONAL DATA ANALYSIS,bayes | priors
+Z7,2,author_665dee511656cd4a,paper_027419494bd2517e,10.1093/biostatistics/kxaa008,A Bayesian nonparametric approach for evaluating the causal effect of treatment in randomized trials with semi-competing risks,bayesian
+Z7,2,author_665dee511656cd4a,paper_05697fb7d368464c,10.1002/cjs.11305,Bayesian multiplicity control for multiple graphs,bayesian
+Z7,2,author_665dee511656cd4a,paper_0f0f355bd81accd7,10.1080/10618600.2020.1737085,Consensus Monte Carlo for Random Subsets Using Shared Anchors,
+Z7,2,author_665dee511656cd4a,paper_0f3b22c5328c0e0b,10.1198/016214507000000356,Modeling Disease Progression With Longitudinal Markers,
+Z7,2,author_665dee511656cd4a,paper_12265bdfcb1280ac,10.1111/j.1541-0420.2008.01166.x,Bayesian Nonparametric Nonproportional Hazards Survival Modeling,bayesian
+Z7,2,author_665dee511656cd4a,paper_138cd6f861fce2ab,10.1007/s11222-018-9803-9,Bayesian nonparametric clustering for large data sets,bayesian | clustering
+Z7,2,author_665dee511656cd4a,paper_143b5e975a65bb85,10.1111/j.1541-0420.2007.00951.x,Bayesian Optimal Design For Phase Ii Screening Trials,bayesian
+Z7,2,author_665dee511656cd4a,paper_152aa4193cf84366,10.1111/j.1467-9876.2007.00569.x,Semiparametric Bayesian Classification With Longitudinal Markers,bayesian
+Z7,2,author_665dee511656cd4a,paper_1aefc2ed70df6ae5,10.1093/biostatistics/kxu054,Detecting Differential Patterns Of Interaction In Molecular Pathways,
+Z7,2,author_665dee511656cd4a,paper_1d5e8441bb44618b,10.1198/106186005x63185,Nonparametric Bayesian Modeling For Multivariate Ordinal Data,bayesian
+Z7,2,author_665dee511656cd4a,paper_1e434c6516234d1a,10.1111/j.1467-9868.2007.00642.x,Practical Filtering With Sequential Parameter Learning,
+Z7,2,author_665dee511656cd4a,paper_2676e4ffd2ecdff8,10.1111/biom.12482,Bayesian Inference for Latent Biologic Structure With Determinantal Point Processes (DPP),bayesian
+Z7,2,author_665dee511656cd4a,paper_269807eb8e8c7e71,10.1080/10618600.2022.2069779,Search Algorithms and Loss Functions for Bayesian Clustering,bayesian | clustering
+Z7,2,author_665dee511656cd4a,paper_29b344f58c90e9e5,10.1080/01621459.2014.926815,Bayesian Dose-finding In Two Treatment Cycles Based On The Joint Utility Of Efficacy And Toxicity,bayesian
+Z7,2,author_665dee511656cd4a,paper_2a9489c8e7e0a48c,10.1080/01621459.2012.746058,A Bayesian Graphical Model For Chip-seq Data On Histone Modifications,bayesian
+Z7,2,author_665dee511656cd4a,paper_2c474a5ff87d45a7,10.1093/biomtc/ujae136,A multivariate Polya tree model for meta-analysis with event-time distributions,
+Z7,2,author_665dee511656cd4a,paper_2f0776c8c2fa67e3,10.1111/biom.12791,Heterogeneous Reciprocal Graphical Models,
+Z7,2,author_665dee511656cd4a,paper_35a5797864c9bbd0,10.1111/biom.13047,A Bayesian Random Partition Model For Sequential Refinement and Coagulation,bayesian
+Z7,2,author_665dee511656cd4a,paper_3808a2a038d4a9f4,10.1080/10618600.2019.1624366,Scalable Bayesian Nonparametric Clustering and Classification,bayesian | clustering
+Z7,2,author_665dee511656cd4a,paper_3ac0595edbbd9868,10.1080/01621459.2015.1086353,Bayesian Nonparametric Estimation for Dynamic Treatment Regimes With Sequential Transition Times,bayesian
+Z7,2,author_665dee511656cd4a,paper_4737d5a09d89c8e0,10.1080/01621459.2014.995794,Mad Bayes For Tumor Heterogeneity-feature Allocation With Exponential Family Sampling,bayes
+Z7,2,author_665dee511656cd4a,paper_54ae7f1a8908a6fa,10.1111/j.1541-0420.2009.01359.x,Assessing Toxicities In A Clinical Trial: Bayesian Inference For Ordinal Data Nested Within Categories,bayesian
+Z7,2,author_665dee511656cd4a,paper_550e41612dc0f959,10.1111/j.1541-0420.2012.01817.x,Semiparametric Bayesian Inference For Phage Display Data,bayesian
+Z7,2,author_665dee511656cd4a,paper_55e424263bda0ac9,10.1111/j.1467-9876.2008.00619.x,A Semiparametric Bayesian Model For Repeatedly Repeated Binary Outcomes,bayesian
+Z7,2,author_665dee511656cd4a,paper_5e816eaa8af1aa0a,10.1080/10618600.2019.1617159,A Semiparametric Bayesian Approach to Dropout in Longitudinal Studies With Auxiliary Covariates,bayesian
+Z7,2,author_665dee511656cd4a,paper_63b5c434a9490e19,10.1111/j.1541-0420.2011.01693.x,Borrowing Strength With Nonexchangeable Priors Over Subpopulations,priors
+Z7,2,author_665dee511656cd4a,paper_6c24d04b63f07041,10.1080/01621459.2014.955987,Comment,
+Z7,2,author_665dee511656cd4a,paper_71b58a5078d66620,10.1111/j.1467-9876.2005.05593.x,A Bayesian Mixture Model For Differential Gene Expression,bayesian | mixture model
+Z7,2,author_665dee511656cd4a,paper_797fff5f6177fb0c,10.1080/10618600.2021.1999824,Clustering and Prediction With Variable Dimension Covariates,clustering
+Z7,2,author_665dee511656cd4a,paper_79d7c232341d8cb6,10.1198/jcgs.2011.09066,A Product Partition Model With Regression On Covariates,
+Z7,2,author_665dee511656cd4a,paper_7ad32c662ea61249,10.1214/17-aoas1024,Subgroup inference for multiple treatments and multiple endpoints in an Alzheimer’s disease treatment trial,
+Z7,2,author_665dee511656cd4a,paper_7ce12a681a037cb6,10.1111/j.1541-0420.2005.00451.x,Stochastic Search Gene Suggestion: A Bayesian Hierarchical Model For Gene Mapping,bayesian
+Z7,2,author_665dee511656cd4a,paper_7d9d1601b3b03fd3,10.1111/j.1467-9868.2009.00714.x,A Bayesian Discovery Procedure,bayesian
+Z7,2,author_665dee511656cd4a,paper_7f196c8fbfd16337,10.1198/jcgs.2010.08160,A Nonparametric Approach To Detect Nonlinear Correlation In Gene Expression,
+Z7,2,author_665dee511656cd4a,paper_7f5c5106eecb7c3f,10.1111/rssc.12328,Pair Clone: A Bayesian Subclone Caller Based on Mutation Pairs,bayesian
+Z7,2,author_665dee511656cd4a,paper_8332dd005d4d14af,10.1111/biom.13289,A semiparametric Bayesian approach to population finding with time‐to‐event and toxicity data in a randomized clinical trial,bayesian
+Z7,2,author_665dee511656cd4a,paper_845a1fb3a438cf98,10.1214/11-aoas525,Modeling Dependent Gene Expression,
+Z7,2,author_665dee511656cd4a,paper_89461d323cfcc3f8,10.5705/ss.2009.180,Center-adjusted Inference For A Nonparametric Bayesian Random Effect Distribution,bayesian
+Z7,2,author_665dee511656cd4a,paper_8e423d02138e5af1,10.1214/15-aoas817,A Bayesian Feature Allocation Model For Tumor Heterogeneity,bayesian
+Z7,2,author_665dee511656cd4a,paper_9506c83bd513a80e,10.1080/01621459.2013.784705,A Nonparametric Bayesian Model For Local Clustering With Application To Proteomics,bayesian | clustering
+Z7,2,author_665dee511656cd4a,paper_9de24d6e02fa81a5,10.1111/rssc.12136,Bayesian Inference for Intratumour Heterogeneity in Mutations and Copy Number Variation,bayesian
+Z7,2,author_665dee511656cd4a,paper_9f5df1c6d3e1a7a2,10.1111/j.1541-0420.2006.00668.x,Semiparametric Bayesian Inference For Multilevel Repeated Measurement Data,bayesian
+Z7,2,author_665dee511656cd4a,paper_a0c96c8b0289f1c9,10.1111/j.1541-0420.2009.01227.x,Bayesian Inference In Semiparametric Mixed Models For Longitudinal Data,bayesian
+Z7,2,author_665dee511656cd4a,paper_a36a4a6fe9cba78c,10.1093/biostatistics/kxv045,A decision-theoretic phase I–II design for ordinal outcomes in two cycles,
+Z7,2,author_665dee511656cd4a,paper_a3fa1cfab8aa9d2d,10.1093/biomet/asq072,The Multivariate Beta Process And An Extension Of The Polya Tree Model,
+Z7,2,author_665dee511656cd4a,paper_a562ee0262829b6b,10.1111/biom.12677,Bayesian Population Finding with Biomarkers in a Randomized Clinical Trial,bayesian
+Z7,2,author_665dee511656cd4a,paper_a6756f28a453cb1a,10.1111/j.1467-9876.2005.05475.x,A Nonparametric Bayesian Model For Inference In Related Longitudinal Studies,bayesian
+Z7,2,author_665dee511656cd4a,paper_ab7a7cafdee0b181,10.1214/18-aoas1224,Tree Clone: Reconstruction of tumor subclone phylogeny based on mutation pairs using next generation sequencing data,
+Z7,2,author_665dee511656cd4a,paper_bb1a5b867276993c,10.1080/01621459.2024.2353943,Graph-Aligned Random Partition Model (GARP),
+Z7,2,author_665dee511656cd4a,paper_bde8fe032e75a945,10.1198/jcgs.2009.07072,The Shadow Prior,prior
+Z7,2,author_665dee511656cd4a,paper_bea4b9d89b93d626,10.1111/j.1541-0420.2007.00888.x,Determining The Effective Sample Size Of A Parametric Prior,prior
+Z7,2,author_665dee511656cd4a,paper_bf11729ebe235caf,10.1111/j.1541-0420.2011.01724.x,A Time-series Ddp For Functional Proteomics Profiles,
+Z7,2,author_665dee511656cd4a,paper_c4783b617db495d8,10.1080/01621459.2023.2231581,Bayesian Nonparametric Common Atoms Regression for Generating Synthetic Controls in Clinical Trials,bayesian
+Z7,2,author_665dee511656cd4a,paper_c674265b7d8f9cd9,10.1214/20-aoas1368,RNDClone: Tumor subclone reconstruction based on integrating DNA and RNA sequence data,
+Z7,2,author_665dee511656cd4a,paper_c78fa5695e4b7b86,10.1080/01621459.2012.706121,Modeling Protein Expression And Protein Signaling Pathways,
+Z7,2,author_665dee511656cd4a,paper_c9c286429df993e1,10.1111/j.1541-0420.2011.01623.x,Bayesian Enrichment Strategies For Randomized Discontinuation Trials,bayesian
+Z7,2,author_665dee511656cd4a,paper_d40d06586ed63a2e,10.1111/rssc.12041,A Bayesian Semiparametric Approach For The Differential Analysis Of Sequence Counts Data,bayesian
+Z7,2,author_665dee511656cd4a,paper_d507db89a91c2ddc,10.1111/biom.12778,Clustering Distributions with the Marginalized Nested Dirichlet Process,clustering | dirichlet
+Z7,2,author_665dee511656cd4a,paper_e4dc1750f46b20cd,10.1080/01621459.2024.2427936,Immune Profiling Among Colorectal Cancer Subtypes Using Dependent Mixture Models,mixture models
+Z7,2,author_665dee511656cd4a,paper_e9ccfa249575251c,10.1093/biostatistics/kxs026,Sequential Stopping For High-throughput Experiments,
+Z7,2,author_665dee511656cd4a,paper_f3524a7bbd8a4156,10.1080/01621459.2019.1686985,Bayesian Double Feature Allocation for Phenotyping With Electronic Health Records,bayesian
+Z7,2,author_665dee511656cd4a,paper_f412f90ccf9a31ae,10.1111/j.1541-0420.2009.01276.x,A Bayesian Semiparametric Survival Model With Longitudinal Markers,bayesian
+Z7,2,author_665dee511656cd4a,paper_f659884d6301babf,10.1093/biostatistics/kxl031,Screening Designs For Drug Development,
+Z7,2,author_665dee511656cd4a,paper_ff0652ba978f5c58,10.1093/biostatistics/kxt049,Bayesian Inference For Longitudinal Data With Non-parametric Treatment Effects,bayesian
+Z8,1,author_173d77e7d093cdcf,paper_006f203fc9148770,10.1016/j.jmva.2012.05.005,"A Combined Beta And Normal Random-effects Model For Repeated, Overdispersed Binary And Binomial Data",random effects
+Z8,1,author_173d77e7d093cdcf,paper_00c88e8415b24ed3,10.1111/j.1467-985x.2011.01014.x,Analysing Intensive Longitudinal Data After Summarization At Landmarks: An Application To Daily Pain Evaluation In A Clinical Trial,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_023f9264896dc8a1,10.1111/j.1467-985x.2007.00524.x,A Flexible Marginal Modelling Strategy For Non-monotone Missing Data,
+Z8,1,author_173d77e7d093cdcf,paper_072129c5ea737b2d,10.1111/rssc.12201,Mechanism for Missing Data Incorporated in Joint Modelling of Ordinal Responses,
+Z8,1,author_173d77e7d093cdcf,paper_133c42e183ec1e1b,10.1214/14-aoas772,A Permutational-splitting Sample Procedure To Quantify Expert Opinion On Clusters Of Chemical Compounds Using High-dimensional Data,
+Z8,1,author_173d77e7d093cdcf,paper_19466b18a712bae9,10.1111/j.0006-341x.2005.040831.x,"Biometry, Biometrics, Biostatistics, Bioinformatics, . . . , Bio-x",
+Z8,1,author_173d77e7d093cdcf,paper_20d81ecc17e1094c,10.1111/biom.12551,Diagnosing Misspecification of the Random-Effects Distribution in Mixed Models,mixed models | random effects
+Z8,1,author_173d77e7d093cdcf,paper_2282d12afe84fd63,10.1111/j.1541-0420.2006.00634.x,Surrogate Marker Evaluation From An Information Theory Perspective,
+Z8,1,author_173d77e7d093cdcf,paper_2b7798e65cabc92f,10.1111/biom.12483,An Information-Theoretic Approach for the Evaluation of Surrogate Endpoints Based on Causal Inference,
+Z8,1,author_173d77e7d093cdcf,paper_35e9c17878c7fc74,10.1111/j.1541-0420.2009.01273.x,Multiple-imputation-based Residuals And Diagnostic Plots For Joint Models Of Longitudinal And Survival Outcomes,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_37e2bfecf80a9751,10.1111/j.1467-9876.2007.00575.x,Psychotropic Drug Classification Based On Sleep-wake Behaviour Of Rats,
+Z8,1,author_173d77e7d093cdcf,paper_3d3826912a77d934,10.1111/biom.13766,Comparing COVID-19 Incidences Longitudinally Per Economic Sector Against the Background of Preventive Measures and Vaccination,
+Z8,1,author_173d77e7d093cdcf,paper_3ff5532883a435de,10.1093/biomet/asm087,Shared Parameter Models Under Random Effects Misspecification,random effects
+Z8,1,author_173d77e7d093cdcf,paper_4128445406768ade,10.1111/j.1467-9868.2007.00640.x,Every Missingness Not At Random Model Has A Missingness At Random Counterpart With Equal Fit,
+Z8,1,author_173d77e7d093cdcf,paper_44a182864e9746f9,10.1111/j.1541-0420.2007.00837.x,A Latent-class Mixture Model For Incomplete Longitudinal Gaussian Data,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_531684cdc5a09872,10.1111/j.1467-985x.2008.00554.x,A Family Of Measures To Evaluate Scale Reliability In A Longitudinal Setting,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_5eb2e60740c16f08,10.1111/j.1467-985x.2005.00374.x,A Protective Estimator For Longitudinal Binary Data Subject To Non-ignorable Non-monotone Missingness,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_6123498ace129f2e,10.1111/j.1541-0420.2007.00782.x,Type I And Type Ii Error Under Random-effects Misspecification In Generalized Linear Mixed Models,mixed models | random effects
+Z8,1,author_173d77e7d093cdcf,paper_62e50101b4dbbf6c,10.1111/j.1467-9876.2009.00704.x,Latent Class Analysis Of Persistent Disturbing Behaviour Patients By Using Longitudinal Profiles,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_66d3263178e7a851,10.5705/ss.202016.0019,Clusters with random size: maximum likelihood versus weighted estimation,
+Z8,1,author_173d77e7d093cdcf,paper_670d462040f8367e,10.1111/biom.13920,How to Analyze Continuous and Discrete Repeated Measures in Small-Sample Cross-Over Trials?,repeated measures
+Z8,1,author_173d77e7d093cdcf,paper_8a44e665fa25fa97,10.1111/j.1467-9876.2005.00487.x,Estimating Stellar-oscillation-related Parameters And Their Uncertainties With The Moment Method,
+Z8,1,author_173d77e7d093cdcf,paper_9224b143a39a4540,10.1214/23-aoas1851,A framework for analysing longitudinal data involving time-varying covariates,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_a72aec8147c19ce3,10.1111/j.0006-341x.2005.031040.x,Applying Concepts Of Generalizability Theory On Clinical Trial Data To Investigate Sources Of Variation And Their Impact On Reliability,
+Z8,1,author_173d77e7d093cdcf,paper_a8553ff1c81076d8,10.1111/biom.13578,A linear mixed model to estimate COVID‐19‐induced excess mortality,mixed model
+Z8,1,author_173d77e7d093cdcf,paper_a9fa4d7a5abb116f,10.1111/j.1541-0420.2009.01373.x,A Unified Approach To Multi-item Reliability,
+Z8,1,author_173d77e7d093cdcf,paper_ab3d2f3b4570d851,10.1111/j.1467-9876.2006.00558.x,A Local-influence-based Diagnostic Approach To A Speeded Item Response Theory Model,
+Z8,1,author_173d77e7d093cdcf,paper_ab90fc3ec515eabb,10.1111/biom.12692,Parametric Overdispersed Frailty Models for Current Status Data,
+Z8,1,author_173d77e7d093cdcf,paper_b5e24f41260d63e8,10.1111/biom.12245,On The Relationship Between The Causal-inference And Meta-analytic Paradigms For The Validation Of Surrogate Endpoints,
+Z8,1,author_173d77e7d093cdcf,paper_c6c794a1c9fc917e,10.1111/j.1467-9876.2006.00545.x,Flexible Modelling Of Neuron Firing Rates Across Different Experimental Conditions: An Application To Neural Activity In The Prefrontal Cortex During A Discrimination Task,
+Z8,1,author_173d77e7d093cdcf,paper_cab9c65b15738397,10.1111/j.1467-9876.2009.00647.x,A Multifaceted Sensitivity Analysis Of The Slovenian Public Opinion Survey Data,survey data
+Z8,1,author_173d77e7d093cdcf,paper_d627cbd35cf61313,10.1093/biostatistics/kxae014,A joint normal-ordinal (probit) model for ordinal and continuous longitudinal data,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_ee06c6dcef158d79,10.1111/biom.13398,Identifying individual predictive factors for treatment efficacy,
+Z8,1,author_173d77e7d093cdcf,paper_f1d16b00f2af7a96,10.1111/j.1541-0420.2010.01525.x,A Bivariate Pseudolikelihood For Incomplete Longitudinal Binary Data With Nonignorable Nonmonotone Missingness,longitudinal
+Z8,1,author_173d77e7d093cdcf,paper_f1d90e7429aa2167,10.1198/016214507000000419,A Flexible Method To Measure Synchrony In Neuronal Firing,
+Z8,1,author_173d77e7d093cdcf,paper_f53d28c646b6c908,10.1093/biostatistics/kxq019,Testing For Misspecification In Generalized Linear Mixed Models,mixed models
+Z8,1,author_173d77e7d093cdcf,paper_f95a2d85a11ef952,10.1093/biostatistics/kxs059,The Gradient Function As An Exploratory Goodness-of-fit Assessment Of The Random-effects Distribution In Mixed Models,mixed models | random effects
+Z8,1,author_173d77e7d093cdcf,paper_wosx_76140c7eb9f14336,,Ignorance and uncertainty regions as inferential tools in a sensitivity analysis,
+Z8,1,author_173d77e7d093cdcf,paper_wosx_cfaf773cfcbe2ab9,,PSEUDO-LIKELIHOOD ESTIMATION FOR INCOMPLETE DATA,
+Z8,1,author_173d77e7d093cdcf,paper_wosx_ebcd5e6a4d8985c9,,Use of principal component analysis and the <i>GE</i>-biplot for the graphical exploration of gene expression data -: Reply,
+Z8,2,author_bcd06e8ad7e944cb,paper_006f203fc9148770,10.1016/j.jmva.2012.05.005,"A Combined Beta And Normal Random-effects Model For Repeated, Overdispersed Binary And Binomial Data",random effects
+Z8,2,author_bcd06e8ad7e944cb,paper_0306c52cd7b7e929,10.1093/biostatistics/kxv030,Application of the Vertex Exchange Method to estimate a semi-parametric mixture model for the MIC density of Escherichia coliisolates tested for susceptibility against ampicillin,
+Z8,2,author_bcd06e8ad7e944cb,paper_072129c5ea737b2d,10.1111/rssc.12201,Mechanism for Missing Data Incorporated in Joint Modelling of Ordinal Responses,
+Z8,2,author_bcd06e8ad7e944cb,paper_10334a80fd1da640,10.1111/j.1467-9876.2005.00531.x,A Comparison Of Procedures To Correct For Base-line Differences In The Analysis Of Continuous Longitudinal Data: A Case-study,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_20d81ecc17e1094c,10.1111/biom.12551,Diagnosing Misspecification of the Random-Effects Distribution in Mixed Models,mixed models | random effects
+Z8,2,author_bcd06e8ad7e944cb,paper_24099c2f5ea5442f,10.1093/biostatistics/kxs028,Testing Multiple Variance Components In Linear Mixed-effects Models,mixed effects
+Z8,2,author_bcd06e8ad7e944cb,paper_35e9c17878c7fc74,10.1111/j.1541-0420.2009.01273.x,Multiple-imputation-based Residuals And Diagnostic Plots For Joint Models Of Longitudinal And Survival Outcomes,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_3d64f5e7eea833fd,10.1111/j.1541-0420.2006.00507.x,Pairwise Fitting Of Mixed Models For The Joint Modeling Of Multivariate Longitudinal Profiles,longitudinal | mixed models
+Z8,2,author_bcd06e8ad7e944cb,paper_3ff5532883a435de,10.1093/biomet/asm087,Shared Parameter Models Under Random Effects Misspecification,random effects
+Z8,2,author_bcd06e8ad7e944cb,paper_44a182864e9746f9,10.1111/j.1541-0420.2007.00837.x,A Latent-class Mixture Model For Incomplete Longitudinal Gaussian Data,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_573579824c5aafe1,10.1111/j.0006-341x.2005.031010.x,Multiple Imputation For Model Checking: Completed-data Plots With Missing And Latent Data,
+Z8,2,author_bcd06e8ad7e944cb,paper_66d3263178e7a851,10.5705/ss.202016.0019,Clusters with random size: maximum likelihood versus weighted estimation,
+Z8,2,author_bcd06e8ad7e944cb,paper_684fb2be6add2028,10.1093/biostatistics/kxm041,Predicting Renal Graft Failure Using Multivariate Longitudinal Profiles,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_6ca685690aa7bae4,10.1111/j.1541-0420.2008.01021.x,A Semi-parametric Shared Parameter Model To Handle Nonmonotone Nonignorable Missingness,
+Z8,2,author_bcd06e8ad7e944cb,paper_6e38168faf2918d5,10.1111/j.1467-9876.2006.00546.x,High Dimensional Multivariate Mixed Models For Binary Questionnaire Data,mixed models
+Z8,2,author_bcd06e8ad7e944cb,paper_72a8e857db7a29dc,10.1093/biostatistics/kxz021,Modeling local dependence in latent vector autoregressive models,
+Z8,2,author_bcd06e8ad7e944cb,paper_9224b143a39a4540,10.1214/23-aoas1851,A framework for analysing longitudinal data involving time-varying covariates,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_a4c9e41342613f77,10.1111/j.1467-9868.2008.00704.x,Fully Exponential Laplace Approximations For The Joint Modelling Of Survival And Longitudinal Data,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_a6d371818fcea41b,10.1111/j.1541-0420.2009.01365.x,Nonignorable Models For Intermittently Missing Categorical Longitudinal Responses,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_a8553ff1c81076d8,10.1111/biom.13578,A linear mixed model to estimate COVID‐19‐induced excess mortality,mixed model
+Z8,2,author_bcd06e8ad7e944cb,paper_c7d24e39bb7e8f95,10.1093/biostatistics/kxm004,The Effect Of Miss-specified Baseline Characteristics On Inference For Longitudinal Trends In Linear Mixed Models,longitudinal | mixed models
+Z8,2,author_bcd06e8ad7e944cb,paper_cab9c65b15738397,10.1111/j.1467-9876.2009.00647.x,A Multifaceted Sensitivity Analysis Of The Slovenian Public Opinion Survey Data,survey data
+Z8,2,author_bcd06e8ad7e944cb,paper_d5a27c60cbf506b7,10.1111/biom.13292,Latent Ornstein‐Uhlenbeck models for Bayesian analysis of multivariate longitudinal categorical responses,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_d627cbd35cf61313,10.1093/biostatistics/kxae014,A joint normal-ordinal (probit) model for ordinal and continuous longitudinal data,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_d649f43437fb7a4f,10.1111/j.1541-0420.2007.00894.x,A Two-part Joint Model For The Analysis Of Survival And Longitudinal Binary Data With Excess Zeros,longitudinal
+Z8,2,author_bcd06e8ad7e944cb,paper_f95a2d85a11ef952,10.1093/biostatistics/kxs059,The Gradient Function As An Exploratory Goodness-of-fit Assessment Of The Random-effects Distribution In Mixed Models,mixed models | random effects
+Z8,2,author_bcd06e8ad7e944cb,paper_wosx_cfaf773cfcbe2ab9,,PSEUDO-LIKELIHOOD ESTIMATION FOR INCOMPLETE DATA,
+Z9,1,author_b963f1e6ae33ede9,paper_06a687e7c705fca4,10.1038/s41467-020-19122-z,Epidemiological hypothesis testing using a phylogeographic and phylodynamic framework,
+Z9,1,author_b963f1e6ae33ede9,paper_08ec2bb408b860c9,10.1080/01621459.2024.2395587,Zigzag Path Connects Two Monte Carlo Samplers: Hamiltonian Counterpart to a Piecewise Deterministic Markov Process,
+Z9,1,author_b963f1e6ae33ede9,paper_13fc5a73e26646ec,10.1038/ncomms7696,Global migration of influenza A viruses in swine,influenza | viruses
+Z9,1,author_b963f1e6ae33ede9,paper_177dd81d4e5534d7,10.1080/01621459.2013.866565,Estimation For General Birth-death Processes,
+Z9,1,author_b963f1e6ae33ede9,paper_19d71b105ba49358,10.1093/biostatistics/kxt043,"High-dimensional, Massive Sample-size Cox Proportional Hazards Regression For Survival Analysis",
+Z9,1,author_b963f1e6ae33ede9,paper_206758e761a5809b,10.1111/biom.12078,Multiple Self-controlled Case Series For Large-scale Longitudinal Observational Databases,
+Z9,1,author_b963f1e6ae33ede9,paper_2254a0712d4661fd,10.1126/science.1219669,Mapping the Origins and Expansion of the Indo-European Language Family,
+Z9,1,author_b963f1e6ae33ede9,paper_2574bcbc2fcb1cde,10.1214/15-aoas821,Assessing Phenotypic Correlation Through The Multivariate Phylogenetic Latent Liability Model,
+Z9,1,author_b963f1e6ae33ede9,paper_289e250e1941029c,10.1080/10618600.2020.1841650,Scalable Algorithms for Large Competing Risks Data,
+Z9,1,author_b963f1e6ae33ede9,paper_29ff5891a40be3fe,10.1038/nature19827,1970s and ‘Patient 0’ HIV-1 genomes illuminate early HIV/AIDS history in North America,
+Z9,1,author_b963f1e6ae33ede9,paper_3134010af309eada,10.1038/nature22040,Virus genomes reveal factors that spread and sustained the Ebola epidemic,epidemic | virus
+Z9,1,author_b963f1e6ae33ede9,paper_38657c4b8eb19cf5,10.1214/15-aoas809,"Sex, Lies And Self-reported Counts: Bayesian Mixture Models For Heaping In Longitudinal Count Data Via Birth-death Processes",
+Z9,1,author_b963f1e6ae33ede9,paper_3c6dcd80eab00ba9,10.1214/20-aoas1394,Large-scale inference of correlation among mixed-type biological traits with phylogenetic multivariate probit models,
+Z9,1,author_b963f1e6ae33ede9,paper_3e002195ca6be6e8,10.1126/science.1256739,The early spread and epidemic ignition of HIV-1 in human populations,epidemic
+Z9,1,author_b963f1e6ae33ede9,paper_404bb131ce6ef280,10.1126/science.aat7115,Genomic and epidemiological monitoring of yellow fever virus transmission potential,transmission | virus
+Z9,1,author_b963f1e6ae33ede9,paper_4709c4246f017b59,10.1126/science.1240578,Distinguishable Epidemics of Multidrug-Resistant Salmonella Typhimurium DT104 in Different Hosts,epidemics
+Z9,1,author_b963f1e6ae33ede9,paper_5569b3b758a33923,10.1038/s41586-021-03754-2,Untangling introductions and persistence in COVID-19 resurgence in Europe,covid
+Z9,1,author_b963f1e6ae33ede9,paper_5c0e051608fc5df9,10.1038/s41467-018-03763-2,Phylodynamic assessment of intervention strategies for the West African Ebola virus outbreak,outbreak | virus
+Z9,1,author_b963f1e6ae33ede9,paper_5ce7d95fe47b1ec1,10.1126/science.1151532,Alignment Uncertainty and Genomic Analysis,
+Z9,1,author_b963f1e6ae33ede9,paper_6f9836001d8a7eed,10.1038/nature10574,Species-specific responses of Late Quaternary megafauna to climate and humans,
+Z9,1,author_b963f1e6ae33ede9,paper_75029056103e975b,10.1214/17-aos1592,Consistency and convergence rate of phylogenetic inference via regularization,
+Z9,1,author_b963f1e6ae33ede9,paper_79b0cf86e90de55d,10.1214/18-aoas1141,Direct likelihood-based inference for discretely observed stochastic compartmental models of infectious disease,infectious
+Z9,1,author_b963f1e6ae33ede9,paper_7c54ced661241c88,10.1198/jcgs.2010.10016,Understanding Gpu Programming For Statistical Computation: Studies In Massively Parallel Massive Mixtures,
+Z9,1,author_b963f1e6ae33ede9,paper_83e6f3deaba89680,10.1126/science.abh2644,"Genomics and epidemiology of the P.1 SARS-CoV-2 lineage in Manaus, Brazil",sars
+Z9,1,author_b963f1e6ae33ede9,paper_8812259ccdfac9ea,10.1080/01621459.2022.2057859,"Prior-Preconditioned Conjugate Gradient Method for Accelerated Gibbs Sampling in “Large n , Large p ” Bayesian Sparse Regression",
+Z9,1,author_b963f1e6ae33ede9,paper_8a5834ad43889a26,10.1093/biostatistics/kxn019,Stepbrothers: Inferring Partially Shared Ancestries Among Recombinant Viral Sequences,viral
+Z9,1,author_b963f1e6ae33ede9,paper_8b6407ab7a043cc2,10.1214/20-aoas1419,Efficient Bayesian inference of general Gaussian models on large phylogenetic trees,
+Z9,1,author_b963f1e6ae33ede9,paper_8fb7abf8d9f288ac,10.1002/cjs.5550360302,Bayesian Analysis Of Elapsed Times In Continuous-time Markov Chains,
+Z9,1,author_b963f1e6ae33ede9,paper_95b7cf248465c8bd,10.1016/j.cell.2021.03.052,Emergence and rapid transmission of SARS-CoV-2 B.1.1.7 in the United States,sars | transmission
+Z9,1,author_b963f1e6ae33ede9,paper_969a49527ef714c4,10.1038/nature14460,Global circulation patterns of seasonal influenza viruses vary with antigenic drift,influenza | viruses
+Z9,1,author_b963f1e6ae33ede9,paper_a29be46e69814a60,10.1080/10618600.2023.2213279,Massive Parallelization of Massive Sample-Size Survival Analysis,
+Z9,1,author_b963f1e6ae33ede9,paper_a32fc368dadfe3ec,10.1016/j.cell.2021.07.030,Emergence of an early SARS-CoV-2 epidemic in the United States,epidemic | sars
+Z9,1,author_b963f1e6ae33ede9,paper_ba7ef499ab146653,10.1007/s11222-020-09980-4,Scalable Bayesian inference for self-excitatory stochastic processes applied to big American gunfire data,
+Z9,1,author_b963f1e6ae33ede9,paper_c07110da0b9190a3,10.1080/10618600.2020.1754226,Massive Parallelization Boosts Big Bayesian Multidimensional Scaling,
+Z9,1,author_b963f1e6ae33ede9,paper_c58a9287017e8a78,10.1111/j.1541-0420.2005.00352.x,Models For Estimating Bayes Factors With Applications To Phylogeny And Tests Of Monophyly,
+Z9,1,author_b963f1e6ae33ede9,paper_c78fa5695e4b7b86,10.1080/01621459.2012.706121,Modeling Protein Expression And Protein Signaling Pathways,
+Z9,1,author_b963f1e6ae33ede9,paper_d3acd3b61819a264,10.1214/21-aoas1517,"Bayesian mitigation of spatial coarsening for a Hawkes model applied to gunfire, wildfire and viral contagion",viral
+Z9,1,author_b963f1e6ae33ede9,paper_d66097e085a240ea,10.1080/01621459.2020.1799812,Inferring Phenotypic Trait Evolution on Large Trees With Many Incomplete Measurements,
+Z9,1,author_b963f1e6ae33ede9,paper_e68257285c8ea2eb,10.1126/science.abp8715,The Huanan Seafood Wholesale Market in Wuhan was the early epicenter of the COVID-19 pandemic,covid | pandemic
+Z9,1,author_b963f1e6ae33ede9,paper_e8042a4706c64abb,10.1214/10-aoas349,"Reuse, Recycle, Reweigh: Combating Influenza Through Efficient Sequential Bayesian Computation For Massive Data",influenza
+Z9,1,author_b963f1e6ae33ede9,paper_ee968202b246b542,10.1214/13-aoas673,Fitting Birth-death Processes To Panel Data With Applications To Bacterial Dna Fingerprinting,
+Z9,2,author_b7e94fc384fed1e9,paper_00a9689786032711,10.1214/08-aoas193,A Bayesian Framework For Estimating Vaccine Efficacy Per Infectious Contact,infectious | vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_05ee24f9e38bff04,10.1111/biom.12184,Assessing Effects Of Cholera Vaccination In The Presence Of Interference,vaccination
+Z9,2,author_b7e94fc384fed1e9,paper_06ea90e01dab6142,10.1111/biom.12173,A Pathway Em-algorithm For Estimating Vaccine Efficacy With A Non-monotone Validation Set,vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_0b60e0b6e89ff0e5,10.1214/17-aoas1095,Design of vaccine trials during outbreaks with and without a delayed vaccination comparator,outbreaks | vaccination | vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_0d91935474882b61,10.1038/nature22402,Zika virus evolution and spread in the Americas,virus
+Z9,2,author_b7e94fc384fed1e9,paper_1be2391522268563,10.1111/j.1541-0420.2006.00703.x,Accounting For Variability In Sample Size Estimation With Applications To Nonadherence And Estimation Of Variance And Effect Size,
+Z9,2,author_b7e94fc384fed1e9,paper_2c3d796c0c3c8635,10.1080/01621459.2013.820660,Case Definition And Design Sensitivity,
+Z9,2,author_b7e94fc384fed1e9,paper_36aa54c50b3835b2,10.1214/07-aoas105,A Resampling-based Test To Detect Person-to-person Transmission Of Infectious Disease,infectious | transmission
+Z9,2,author_b7e94fc384fed1e9,paper_382012bc69a83c10,10.1126/science.aba9757,The effect of travel restrictions on the spread of the 2019 novel coronavirus (COVID-19) outbreak,covid | outbreak
+Z9,2,author_b7e94fc384fed1e9,paper_3ad301c962a17b7e,10.1038/s41467-020-20544-y,Inferring high-resolution human mixing patterns for disease modeling,
+Z9,2,author_b7e94fc384fed1e9,paper_541332283d99a9c0,10.1111/biom.13459,Inverse probability weighted estimators of vaccine effects accommodating partial interference and censoring,vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_5b3e55af30a3bb5e,10.1198/016214505000000970,Causal Vaccine Effects On Binary Postinfection Outcomes,vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_603e1194e37dd941,10.1111/j.1541-0420.2012.01757.x,A Hybrid Em And Monte Carlo Em Algorithm And Its Application To Analysis Of Transmission Of Infectious Diseases,infectious | transmission
+Z9,2,author_b7e94fc384fed1e9,paper_6a78e62042df9e5d,10.1214/11-aoas505,Estimating Within-school Contact Networks To Understand Influenza Transmission,influenza | transmission
+Z9,2,author_b7e94fc384fed1e9,paper_806554dfb2d49262,10.1111/j.1467-9876.2006.00539.x,Design And Evaluation Of Prophylactic Interventions Using Infectious Disease Incidence Data From Close Contact Groups,infectious
+Z9,2,author_b7e94fc384fed1e9,paper_80f2c783fab67727,10.1126/science.1177373,The Transmissibility and Control of Pandemic Influenza A (H1N1) Virus,influenza | pandemic | virus
+Z9,2,author_b7e94fc384fed1e9,paper_8275953f8639e416,10.1214/22-aoas1713,Estimating causal effects of HIV prevention interventions with interference in network-based studies among people who inject drugs,
+Z9,2,author_b7e94fc384fed1e9,paper_82bc77768da829de,10.1038/s41467-019-09193-y,Effects of infection history on dengue virus infection and pathogenicity,infection | virus
+Z9,2,author_b7e94fc384fed1e9,paper_91dbd1eec102aaff,10.1126/science.1115717,Containing Pandemic Influenza at the Source,influenza | pandemic
+Z9,2,author_b7e94fc384fed1e9,paper_a5e4b788884e9c1f,10.1093/biostatistics/kxn045,A Bayesian Model For Evaluating Influenza Antiviral Efficacy In Household Studies With Asymptomatic Infections,infections | influenza
+Z9,2,author_b7e94fc384fed1e9,paper_ac14c4d101e8e17d,10.1198/jasa.2010.ap09581,Modeling Competing Infectious Pathogens From A Bayesian Perspective: Application To Influenza Studies With Incomplete Laboratory Results,infectious | influenza
+Z9,2,author_b7e94fc384fed1e9,paper_b06826f486f9d41c,10.1111/rssc.12522,Using Social Contact Data to Improve the Overall Effect Estimate of a Cluster-Randomized Influenza Vaccination Program in Senegal,influenza | vaccination
+Z9,2,author_b7e94fc384fed1e9,paper_bdb98764b4b82b49,10.1198/016214508000000292,Toward Causal Inference With Interference,
+Z9,2,author_b7e94fc384fed1e9,paper_bde0733b92b5a8f8,10.1214/07-aoas118,A Statistical Analysis Of Memory Cd8 T Cell Differentiation: An Application Of A Hierarchical State Space Model To A Short Time Course Microarray Experiment,
+Z9,2,author_b7e94fc384fed1e9,paper_c020c200633df0e5,10.1093/biostatistics/kxx037,Evaluation and comparison of predictive individual-level general surrogates,
+Z9,2,author_b7e94fc384fed1e9,paper_c3ecccf13d7fad57,10.1126/science.aan6836,Antibody-dependent enhancement of severe dengue disease in humans,
+Z9,2,author_b7e94fc384fed1e9,paper_c4dafbb92f70022a,10.1093/biostatistics/kxj031,On Estimation Of Vaccine Efficacy Using Validation Samples With Selection Bias,vaccine
+Z9,2,author_b7e94fc384fed1e9,paper_d72a72e271fbc27a,10.1214/11-aoas474,Estimating Within-household Contact Networks From Egocentric Data,
+Z9,2,author_b7e94fc384fed1e9,paper_ed5474eec299ced0,10.1126/science.abb6143,Zika virus infection enhances future risk of severe dengue disease,infection | virus
+Z9,2,author_b7e94fc384fed1e9,paper_f6ab444f4f314a45,10.1111/j.1541-0420.2012.01826.x,Estimating Strain-specific And Overall Efficacy Of Polyvalent Vaccines Against Recurrent Pathogens From A Cross-sectional Study,vaccines
+Z9,2,author_b7e94fc384fed1e9,paper_f8ff6d3254ed3b32,10.1214/16-aoas908,Predictive modeling of cholera outbreaks in Bangladesh,outbreaks
+Z9,2,author_b7e94fc384fed1e9,paper_f9939b91b0ca28a6,10.1111/biom.13841,Finding Influential Subjects in a Network Using a Causal Framework,
+Z9,2,author_b7e94fc384fed1e9,paper_ff67db127ea54b11,10.1111/biom.12513,Comparing Biomarkers as Trial Level General Surrogates,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_009d4ecd3de9f8eb,10.1198/jasa.2009.ap07625,"Active Learning Through Sequential Design, With Applications To Detection Of Money Laundering",
+Z10,1,author_wosx_e6190731c7eeb72e,paper_0c46b5b9d6fadd7a,10.1080/01621459.2023.2210803,A Hierarchical Expected Improvement Method for Bayesian Optimization,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_12c3e00273e8e3b4,10.1080/10618600.2012.738961,On The Choice Of Nugget In Kriging Modeling For Deterministic Computer Experiments,computer experiments
+Z10,1,author_wosx_e6190731c7eeb72e,paper_17ae95abcf036c5c,10.1080/01621459.2019.1699419,Calibration for Computer Experiments With Binary Responses and Application to Cell Adhesion Study,computer experiments
+Z10,1,author_wosx_e6190731c7eeb72e,paper_1cf05ca8d191a573,10.1198/016214507000000905,Statistical Modeling And Analysis For Robust Synthesis Of Nanostructures,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_2cc8e27307ec066f,10.1214/15-aos1314,Efficient Calibration For Imperfect Computer Models,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_30559c1df13932db,10.1214/08-aoas199,G-selc: Optimization By Sequential Elimination Of Level Combinations Using Genetic Algorithms And Gaussian Processes,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_35007523dc82e209,10.5705/ss.2014.197,A Skewed Version Of The Robbins-monro-joseph Procedure For Binary Response,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_55495d8bebffe011,10.1214/09-aos690,Construction Of Nested Space-filling Designs,space filling designs
+Z10,1,author_wosx_e6190731c7eeb72e,paper_5bb7cf2e85072f2c,10.5705/ss.2012.347,General Sliced Latin Hypercube Designs,latin hypercube
+Z10,1,author_wosx_e6190731c7eeb72e,paper_5e5d043625c426b5,10.1093/biomet/asn062,Bayesian-inspired Minimum Aberration Two- And Four-level Designs,minimum aberration
+Z10,1,author_wosx_e6190731c7eeb72e,paper_5f7bea88625048f3,10.1080/01621459.2019.1604361,A Generalized Gaussian Process Model for Computer Experiments With Binary Time Series,computer experiments
+Z10,1,author_wosx_e6190731c7eeb72e,paper_6369970479a5b8fa,10.1093/biomet/ast070,Indicator Functions And The Algebra Of The Linear-quadratic Parameterization,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_6c4afe916cf4657f,10.1080/01621459.2021.1987920,Optimal Simulator Selection,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_7a9790ef7bfce8df,10.5705/ss.202016.0209,Prediction based on the Kennedy-O’Hagan calibration model: asymptotic consistency and other properties,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_7e8cc4ca108ba81b,10.1080/01621459.2013.836973,Hidden Markov Models With Applications In Cell Adhesion Experiments,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_92b8ec45744fdc54,10.1093/biomet/asq051,Probability-based Latin Hypercube Designs For Slid-rectangular Regions,latin hypercube
+Z10,1,author_wosx_e6190731c7eeb72e,paper_9ad8df53f5f9caa1,10.1214/009053605000000688,Construction Of Optimal Multi-level Supersaturated Designs,supersaturated designs
+Z10,1,author_wosx_e6190731c7eeb72e,paper_a0107fbf36a8126c,10.1080/01621459.2018.1448828,cmenet : A New Method for Bi-Level Variable Selection of Conditional Main Effects,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_a6386d0c57509498,10.1080/01621459.2014.914441,Post-fisherian Experimentation: From Physical To Virtual,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_b3c4bb014e0bc2fc,10.1080/01621459.2019.1598868,On Prediction Properties of Kriging: Uniform Error Bounds and Robustness,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_e017c9636e05656e,10.1080/01621459.2017.1409123,An Efficient Surrogate Model for Emulation and Physics Extraction of Large Eddy Simulations,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_e6b8059ca660f9f8,10.1111/biom.13448,Varying coefficient frailty models with applications in single molecular experiments,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_f0667d52889e252d,10.1198/016214508000000508,Binary Time Series Modeling With Application To Adhesion Frequency Experiments,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_f9dd57be1bc4e212,10.1093/biomet/asp044,Sliced Space-filling Designs,space filling designs
+Z10,1,author_wosx_e6190731c7eeb72e,paper_final_dad9dcdfa6ddca8a,10.5705/ss.202015.0281,Two-level minimum aberration designs under a conditional model with a pair of conditional and conditioning factors,minimum aberration
+Z10,1,author_wosx_e6190731c7eeb72e,paper_wosx_44ba40512b9c1cb9,,NESTED SPACE-FILLING DESIGNS FOR COMPUTER EXPERIMENTS WITH TWO LEVELS OF ACCURACY,computer experiments | space filling designs
+Z10,1,author_wosx_e6190731c7eeb72e,paper_wosx_665615eb63455e04,,Structure functions for regular <i>s<SUP>l-m</SUP></i> designs with multiple groups of factors,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_wosx_9a2d158f2ff38536,,OPTIMAL BLOCKING AND FOLDOVER PLANS FOR REGULAR TWO-LEVEL DESIGNS,
+Z10,1,author_wosx_e6190731c7eeb72e,paper_wosx_ebde2b6ba4ab042a,,Adaptive designs for stochastic root-finding,
+Z10,2,author_9f87c2fbace452dd,paper_11379d5ee3025023,10.1080/01621459.2013.770688,Spline-based Emulators For Radiative Shock Experiments With Measurement Error,
+Z10,2,author_9f87c2fbace452dd,paper_17744837465cbbe6,10.1214/15-aoas850,Calibrating A Large Computer Experiment Simulating Radiative Shock Hydrodynamics,computer experiment
+Z10,2,author_9f87c2fbace452dd,paper_1c96a87014bff46b,10.1214/13-aoas651,Parameter Tuning For A Multi-fidelity Dynamical Model Of The Magnetosphere,
+Z10,2,author_9f87c2fbace452dd,paper_35a9e2dc39c10499,10.5705/ss.202016.0217,"Computer Experiments: Prediction Accuracy, Sample Size and Model Complexity Revisited",computer experiments
+Z10,2,author_9f87c2fbace452dd,paper_4913a636f392c05f,10.1214/11-aoas489,"Efficient Emulators Of Computer Experiments Using Compactly Supported Correlation Functions, With An Application To Cosmology",computer experiments
+Z10,2,author_9f87c2fbace452dd,paper_4cf9a7cc9d254f02,10.1214/08-aos644,Existence And Construction Of Randomization Defining Contrast Subspaces For Regular Factorial Designs,factorial designs
+Z10,2,author_9f87c2fbace452dd,paper_517ebab08ef1399b,10.1093/biomet/asn057,Orthogonal And Nearly Orthogonal Designs For Computer Experiments,computer experiments | orthogonal designs
+Z10,2,author_9f87c2fbace452dd,paper_a09ba40c9ea7b1f0,10.1198/jasa.2009.0119,Screening Experiments For Developing Dynamic Treatment Regimes,
+Z10,2,author_9f87c2fbace452dd,paper_b492f0ce1428c469,10.1214/09-aos757,A New And Flexible Method For Constructing Designs For Computer Experiments,computer experiments
+Z10,2,author_9f87c2fbace452dd,paper_c0ec8ed3f398033a,10.1111/rssc.12147,A Regional Compound Poisson Process for Hurricane and Tropical Storm Damage,
+Z10,2,author_9f87c2fbace452dd,paper_e603676051966093,10.1002/cjs.11719,Let's practice what we preach: Planning and interpreting simulation studies with design and analysis of experiments,
+Z10,2,author_9f87c2fbace452dd,paper_ee5b60f5abec4ab5,10.1214/21-aoas1484,Uncertainty quantification of a computer model for binary black hole formation,
+Z10,2,author_9f87c2fbace452dd,paper_wosx_510bea0880dc2b2b,,STARS AND REGULAR FRACTIONAL FACTORIAL DESIGNS WITH RANDOMIZATION RESTRICTIONS,factorial designs
+Z10,2,author_9f87c2fbace452dd,paper_wosx_a2ca1cbde5f81633,,Factorial designs with multiple levels of randomization,factorial designs

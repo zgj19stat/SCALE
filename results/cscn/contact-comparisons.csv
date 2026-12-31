@@ -1,7 +1,0 @@
-role,pairs,total,small,expanded,full
-Z,large_nn,2000,135,518,576
-Z,full_nn,2000,571,769,788
-U,large_nn,1175,466,838,1052
-U,all,54990,19038,36784,50474
-V,large_nn,1220,669,912,1094
-V,all,59292,31310,44600,55104

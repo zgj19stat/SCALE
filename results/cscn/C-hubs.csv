@@ -1,0 +1,21 @@
+role,group,rank,author_id,name,contacts,robust_contacts,contacts_small,hyperedges
+Z,1,1,author_5063f9cdd9cfe3ff,Runze Li,131,128,17,105
+Z,1,2,author_b2cbffd57da15b74,Jianqing Fan,125,121,25,119
+Z,2,1,author_cs_official_eae9f33b23fb4894,Yoshua Bengio,61,55,2,25
+Z,2,2,author_c598800082013e37,Pradeep Ravikumar,60,55,4,39
+Z,3,1,author_madstat_41029,Alexandre B. Tsybakov,43,40,7,31
+Z,3,2,author_af44766d21aeee27,Aad van der Vaart,37,33,10,29
+Z,4,1,author_00315c06ac02978c,Aviv Regev,131,124,6,43
+Z,4,2,author_0b41d8ccd762979f,Rob Knight,94,86,1,31
+Z,5,1,author_madstat_10089,Arnaud Doucet,63,57,4,42
+Z,5,2,author_madstat_33950,Gareth O. Roberts,49,44,13,41
+Z,6,1,author_c3a56be371974cc6,Dylan S. Small,110,102,18,90
+Z,6,2,author_8126a823a6623d3b,Mark J. van der Laan,90,83,12,52
+Z,7,1,author_1e9e6f0d64138454,David B. Dunson,156,150,48,132
+Z,7,2,author_665dee511656cd4a,Peter Müller,84,79,4,56
+Z,8,1,author_173d77e7d093cdcf,Geert Molenberghs,73,67,3,34
+Z,8,2,author_bcd06e8ad7e944cb,Geert Verbeke,39,34,2,22
+Z,9,1,author_b963f1e6ae33ede9,Marc A. Suchard,73,67,3,32
+Z,9,2,author_b7e94fc384fed1e9,M. Elizabeth Halloran,60,57,1,27
+Z,10,1,author_wosx_e6190731c7eeb72e,C. F. Jeff Wu,37,34,6,25
+Z,10,2,author_9f87c2fbace452dd,Derek Bingham,36,31,2,14

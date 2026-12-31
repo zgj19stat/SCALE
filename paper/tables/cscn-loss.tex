@@ -1,14 +1,25 @@
-\begin{table}[!htbp]\centering
-\caption{Possible and expected test counts for teams of five to ten among the top 30 authors. No such team was present. The lower bounds on the ratio of Uniform to SCALE loss cover all test teams in each order range and are rounded down.}\label{tab:cs-loss}
-\small\setlength{\tabcolsep}{4pt}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule
- & \multicolumn{3}{c}{Teams among the 30 authors} & \multicolumn{2}{c}{Loss ratio bound}\\
-\cmidrule(lr){2-4}\cmidrule(l){5-6}
-Split & Possible & SCALE & Uniform & Orders 2--10 & Orders 5--10\\\midrule
-1 & 5,296,213 & 0.066 & 478,927 & 22.87 & 107.36\\
-2 & 5,294,991 & 0.119 & 782,047 & 43.19 & 201.57\\
-3 & 5,294,720 & 0.022 & 739,343 & 31.49 & 144.74\\
-4 & 5,299,299 & 0.026 & 1,439,395 & 77.81 & 378.17\\
-5 & 5,299,991 & 0.032 & 353,672 & 15.57 & 72.25\\
-\bottomrule\end{tabular*}
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{2.7pt}
+\caption[Held-out loss as a percentage of the loss under constant probabilities.]{Held-out loss as a percentage of the loss under constant probabilities. Splits 1--5 each hold out a random tenth of the possible hyperedges. Mean divides the sums over the splits, also by order. Time is the mean fitting time in seconds over the five splits. For citations, $\gamma$ is the number of draws per present hyperedge in both methods. Bold marks the smallest value in each column.}
+\label{tab:cs-loss}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{6}{c}{Split} & \multicolumn{4}{c}{Order} & \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-12}
+Method & $\gamma$ & 1 & 2 & 3 & 4 & 5 & Mean & 2 & 3 & 4 & 5--10 & Time\\
+\midrule
+\multicolumn{13}{@{}l}{\itshape Coauthorship}\\
+SCALE & --- & $\mathbf{86.6}$ & $\mathbf{86.3}$ & $\mathbf{87.0}$ & $\mathbf{86.8}$ & $\mathbf{86.5}$ & $\mathbf{86.7}$ & $\mathbf{87.6}$ & $\mathbf{83.9}$ & $\mathbf{83.9}$ & $\mathbf{92.1}$ & $458.18$\\
+Order-by-order & 4 & $92.3$ & $90.5$ & $93.2$ & $92.2$ & $91.2$ & $91.9$ & $90.5$ & $89.1$ & $90.3$ & $98.6$ & $19.17$\\
+Order-by-order & 16 & $91.5$ & $91.9$ & $93.3$ & $91.3$ & $93.5$ & $92.3$ & $91.2$ & $88.6$ & $90.5$ & $100.1$ & $30.31$\\
+Order-by-order & 64 & $90.3$ & $90.2$ & $91.7$ & $90.8$ & $92.1$ & $91.0$ & $90.8$ & $87.3$ & $88.9$ & $98.4$ & $62.44$\\
+Uniform & 4 & $91.9$ & $91.8$ & $92.2$ & $91.8$ & $91.5$ & $91.8$ & $90.6$ & $89.5$ & $90.8$ & $97.3$ & $\mathbf{6.03}$\\
+Uniform & 16 & $100.5$ & $100.3$ & $102.1$ & $100.5$ & $100.5$ & $100.8$ & $95.0$ & $97.4$ & $101.1$ & $110.4$ & $13.14$\\
+No positions & --- & $93.4$ & $93.3$ & $93.7$ & $93.4$ & $93.3$ & $93.4$ & $92.0$ & $91.2$ & $92.3$ & $98.8$ & ---\\
+\addlinespace[3pt]
+\multicolumn{13}{@{}l}{\itshape Citations}\\
+SCALE & 4 & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & --- & --- & --- & --- & ---\\
+Uniform & 4 & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & $\mathbf{98.6}$ & --- & --- & --- & --- & ---\\
+\bottomrule
+\end{tabular*}
 \end{table}

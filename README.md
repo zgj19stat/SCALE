@@ -16,12 +16,12 @@ This repository contains the method (`scale/`), the driver of every simulation i
 
 ## Installation
 
-Use Python 3.12. The requirements for the data analysis include those of the simulations. From the repository root on macOS or Linux, run
+Use Python 3.12. From the repository root on macOS or Linux, run
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
-python -m pip install -r experiments/real_data/requirements.txt
+python -m pip install -r requirements.txt
 export PYTHONPATH="$PWD"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1
 python -m unittest discover tests
@@ -29,7 +29,7 @@ python verify.py
 python paper/build.py --check
 ```
 
-The tests take one to two minutes and the other two commands a few seconds. They read saved records and repeat no long fits. Run every command from the repository root with the same environment. Figures 1 and 2 also need XeLaTeX with TikZ, and the comparison with the sources of the manuscript needs Poppler.
+The tests take one or two minutes and the other commands less than a minute. They read saved records and repeat no long fits. Run every command from the repository root with the same environment. Figures 1 and 2 also need XeLaTeX with TikZ, and the comparison with the sources of the manuscript needs Poppler.
 
 ## A first fit
 
@@ -56,7 +56,7 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | `scale/difference.py`, `scale/difference_tensor.py` | Difference sampling for the hyperbolic and triadic models and for the tensor model. |
 | `scale/information.py` | Full information of every vertex, for the Wald intervals. |
 | `scale/fit.py`, `scale/pairs.py` | The methods SCALE is compared with: order-by-order sampling and its variants, uniform sampling with offsets or inverse probability weighting, CINE and the full likelihood. |
-| `scale/likelihood.py`, `scale/hyperbolic.py`, `scale/tensor.py`, `scale/weights.py`, `scale/kernels.py` | Log odds, likelihoods of listed or sampled hyperedges and starting values. `kernels.py` holds faster loops for the inner-product model. |
+| `scale/likelihood.py`, `scale/hyperbolic.py`, `scale/tensor.py`, `scale/weights.py`, `scale/kernels.py` | Log odds, likelihoods of listed or sampled hyperedges and starting values. `kernels.py` holds faster loops for the inner-product and squared-distance models. |
 | `scale/design.py`, `scale/directed.py`, `scale/sampling.py`, `scale/domain.py` | Proposals in proportion to the odds, inclusion probabilities, thinning, uniform draws and enumeration. |
 | `scale/balanced.py`, `scale/vertex_units.py`, `scale/hyper_kernel.py` | Coordinates of the optimizer scaled by the degrees or intercepts, and the loss of the hyperbolic model. |
 | `scale/generate.py`, `scale/evaluate.py`, `scale/census.py` | Simulated hypergraphs, errors against the truth and coverage. |
@@ -104,20 +104,23 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 
 ### Data analysis
 
-<!-- SECTION 5 AND SUPPLEMENT E: the only place of this file to update for the data analysis -->
+The [workflow](experiments/cscn/README.md) lists the commands in order, and [results/cscn](results/cscn/README.md) explains the records.
 
-| Paper | Driver | Records | Summarizer |
+| Paper | Driver | Records in `results/cscn/` | Summarizer |
 | --- | --- | --- | --- |
-| Section 5, Figures 4 and 5, Tables E.1–E.3 | [CSCN workflow](experiments/cscn_v2/README.md) | [CSCN analysis](results/cscn/README.md) | `paper/cscn.py`, `paper/cscn_tables.py`, `experiments/cscn_v2/postprocess.sh` |
-| Supplement E.7, Tables E.4 and E.5 | [Held-out validation](experiments/cscn_v2/validation/README.md) | [Validation records](results/cscn/validation/) | `paper/cscn_validation.py` |
-
-`python paper/section5.py MANUSCRIPT_DIR` compares these tables and figures with the sources of the manuscript.
-
-<!-- END OF SECTION 5 AND SUPPLEMENT E -->
+| Figure 4, Table E.2: held-out losses and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `coauthor-loss.csv`, `citation-loss.csv`, `timing.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
+| Figure 4, Table E.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
+| Figures 4 and 5, Supplement E.6: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
+| Figure 5, Table E.5: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
+| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `timing.csv` | `paper/cscn.py` |
+| Supplement E.3: difference sampling for the tensor model | `scale/difference_tensor.py`, `experiments/cscn/draws.py` | `draws.csv` | `paper/cscn.py` |
+| Table E.4: full likelihood on small networks | `experiments/cscn/small.py` | `small.csv` | `paper/cscn.py` |
+| Table E.6: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
+| Numbers written out in the text | | The records above | `paper/cscn_statements.py` |
 
 ## Reproducing the paper
 
-Rebuild the numbers, the tables and Figure 3 of Sections 1 to 4 and Supplement D from the records:
+Rebuild the numbers, the tables and Figures 3 to 5 from the records:
 
 ```sh
 python paper/build.py
@@ -130,7 +133,7 @@ sh paper/figures/motivation/build.sh
 sh paper/figures/pipeline/build.sh
 ```
 
-`python paper/build.py --check` compares the rebuilt numbers and tables with `paper/SHA256SUMS` and tests the statements in `paper/statements.py`. With the folder that holds `JASA_preparing`, `Tables` and `Figures` as an argument, it compares the files with the sources of the manuscript instead. A figure matches if its pixels at 180 dpi are equal.
+`python paper/build.py --check` compares the rebuilt numbers and tables with `paper/SHA256SUMS` and tests the statements in `paper/statements.py` and `paper/cscn_statements.py`. With the folder that holds `JASA_preparing`, `Tables` and `Figures` as an argument, it compares the files with the sources of the manuscript instead. A figure matches if its pixels at 180 dpi are equal.
 
 Rerun an experiment, here all methods on the first graph of Table 1:
 
@@ -138,9 +141,9 @@ Rerun an experiment, here all methods on the first graph of Table 1:
 python -m experiments.joint.run regular --graphs 1
 ```
 
-New records go to `output/`, with the same columns as those in `results/`. Every driver takes `--graphs`, for example `1-100`, and `--out`, and most take `--methods`. The saved fitting times alone add up to more than three days.
+New records go to `output/`, with the same columns as those in `results/`. Every driver of a simulation takes `--graphs`, for example `1-100`, and `--out`, and most take `--methods`. The saved fitting times alone add up to more than three days.
 
-Every fit runs on one thread. The random numbers depend only on the graph and the stage of the fit, so every graph can be rerun on its own. The drivers restrict the numerical libraries to code paths that give the same results on all x86-64 processors, and the reported errors then repeat to about nine digits. The saved fits of CINE used AVX-512 code paths, as `experiments/cine/run.py` explains. Fitting times depend on the machine. The times in the article come from one cloud machine with four cores (Intel Xeon, 2.10 GHz), with up to four fits at a time. In `experiments/joint/`, `experiments/robustness/` and `experiments/timing/`, order-by-order and uniform sampling use the loops of `scale/kernels.py`. All other sampled likelihoods, CINE and the full likelihood use the general loss of `scale/likelihood.py`, which took 2.5 to 3.5 times as long per evaluation at orders three to five. The times of SCALE in `results/joint/`, `results/robustness/` and `results/other_models/` include the computation of the diagnostics in `details`.
+Every fit runs on one thread. The random numbers depend only on the graph and the stage of the fit, so every graph can be rerun on its own. The drivers restrict the numerical libraries to code paths that give the same results on all x86-64 processors, and the reported errors then repeat to about nine digits. The saved fits of CINE used AVX-512 code paths, as `experiments/cine/run.py` explains. Fitting times depend on the machine. Two cloud machines with four cores measured the times of the article, with up to four fits at a time. The times in `results/timing/`, `results/full_likelihood/`, `results/cscn/` and `results/other_models/` for the distance, directed and two-part models come from an Intel Xeon with 2.60 GHz, and all others from an Intel Xeon with 2.10 GHz. For the inner-product and squared-distance models, the likelihoods over listed or sampled hyperedges use the loops of `scale/kernels.py` in every experiment whose times the article compares. The times of SCALE in `results/joint/`, `results/robustness/` and `results/other_models/` include the computation of the diagnostics in `details`.
 
 ### Records
 

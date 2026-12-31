@@ -1,88 +1,95 @@
-\begin{table}[!htbp]\centering
-\caption[Authors with high citation counts and their three roles in the CSCN.]{Authors with high citation counts and their three roles in the CSCN. $R$ counts distinct citing papers and $h$ is the $h$-index within the CSCN. Codes refer to Figures~\ref{M-fig:cs-co} and~\ref{M-fig:cs-ci}. An asterisk marks a hub and a dash an inactive role. Contacts count distinct coauthors, citing authors and cited authors, respectively. Pct. ranks that count among active authors in the same role, with ties assigned the upper percentile.}\label{tab:cscn-authors}
-\footnotesize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.10}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrcrrcrr@{}}\toprule
+\begin{table}[!htbp]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.10}
+\caption[Authors with high citation counts and their three roles in the CSCN.]{Authors with high citation counts and their three roles in the CSCN. $R$ counts distinct citing papers and $h$ is the $h$-index within the CSCN. Codes refer to Figures~\ref{M-fig:cs-co} and~\ref{M-fig:cs-ci}, and a plus sign stands for a smaller community. An asterisk marks a hub and a dash an inactive role. Contacts count distinct coauthors, citing authors and cited authors, respectively. Pct.\ ranks that count among active authors in the same role, with ties assigned the upper percentile.}
+\label{tab:cscn-authors}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrcrrcrr@{}}
+\toprule
  & \multicolumn{2}{c}{Citations} & \multicolumn{3}{c}{Coauthor} & \multicolumn{3}{c}{Cited} & \multicolumn{3}{c}{Citing}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
-Author & $R$ & $h$ & Z & Contacts & Pct. & U & Contacts & Pct. & V & Contacts & Pct.\\ \midrule
-\textit{Trevor Hastie} & 2,150 & 18 & Z4 & 69 & 99.8 & U3$^{*}$ & 2,760 & 100.0 & V3 & 289 & 98.9 \\
-\textit{Hui Zou} & 2,124 & 20 & Z3 & 38 & 99.1 & U3 & 2,691 & 100.0 & V3 & 343 & 99.4 \\
-\textit{Jianqing Fan} & 2,104 & 31 & Z3$^{*}$ & 125 & 100.0 & U3 & 2,288 & 100.0 & V3$^{*}$ & 1,065 & 100.0 \\
-\textit{Robert Tibshirani} & 2,003 & 25 & Z4 & 83 & 99.9 & U3$^{*}$ & 2,547 & 100.0 & V3 & 356 & 99.4 \\
-\textit{Ming Yuan} & 1,643 & 18 & Z3 & 56 & 99.6 & U3 & 2,097 & 100.0 & V3 & 309 & 99.1 \\
+Author & $R$ & $h$ & Z & Contacts & Pct. & U & Contacts & Pct. & V & Contacts & Pct.\\
+\midrule
+\textit{Trevor Hastie} & 2{,}150 & 18 & Z4 & 69 & 99.8 & U1$^{*}$ & 2{,}760 & 100.0 & V1 & 289 & 98.9\\
+\textit{Hui Zou} & 2{,}124 & 20 & Z1 & 38 & 99.1 & U1 & 2{,}691 & 100.0 & V1 & 343 & 99.4\\
+\textit{Jianqing Fan} & 2{,}104 & 31 & Z1$^{*}$ & 125 & 100.0 & U1 & 2{,}288 & 100.0 & V1$^{*}$ & 1{,}065 & 100.0\\
+\textit{Robert Tibshirani} & 2{,}003 & 25 & Z4 & 83 & 99.9 & U1$^{*}$ & 2{,}547 & 100.0 & V1 & 356 & 99.4\\
+\textit{Ming Yuan} & 1{,}643 & 18 & Z1 & 56 & 99.6 & U1 & 2{,}097 & 100.0 & V1 & 309 & 99.1\\
 \addlinespace[2pt]
-\textit{T. Tony Cai} & 1,558 & 26 & Z3 & 68 & 99.8 & U3 & 1,865 & 100.0 & V3 & 875 & 100.0 \\
-\textit{Peter Bühlmann} & 1,504 & 17 & Z1 & 45 & 99.4 & U3 & 1,905 & 100.0 & V3 & 479 & 99.8 \\
-\textit{Peter J. Bickel} & 1,401 & 15 & Z2 & 53 & 99.6 & U3 & 1,689 & 100.0 & V4 & 235 & 98.3 \\
-\textit{Cun-Hui Zhang} & 1,363 & 13 & Z3 & 43 & 99.3 & U3 & 1,615 & 99.9 & V3 & 376 & 99.5 \\
-\textit{Peter Hall} & 1,177 & 22 & Z6$^{*}$ & 98 & 100.0 & U8$^{*}$ & 1,614 & 99.9 & V8 & 367 & 99.5 \\
+\textit{T. Tony Cai} & 1{,}558 & 26 & Z1 & 68 & 99.8 & U1 & 1{,}865 & 100.0 & V1 & 875 & 100.0\\
+\textit{Peter Bühlmann} & 1{,}504 & 17 & Z2 & 45 & 99.4 & U1 & 1{,}905 & 100.0 & V1 & 479 & 99.8\\
+\textit{Peter J. Bickel} & 1{,}401 & 15 & Z1 & 53 & 99.6 & U1 & 1{,}689 & 100.0 & V1 & 235 & 98.3\\
+\textit{Cun-Hui Zhang} & 1{,}363 & 13 & Z1 & 43 & 99.3 & U1 & 1{,}615 & 99.9 & V1 & 376 & 99.5\\
+\textit{Peter Hall} & 1{,}177 & 22 & Z1 & 98 & 100.0 & U6 & 1{,}614 & 99.9 & V6 & 367 & 99.5\\
 \addlinespace[2pt]
-\textit{Ji Zhu} & 1,122 & 20 & Z2 & 65 & 99.8 & U3 & 1,539 & 99.9 & V4 & 390 & 99.6 \\
-\textit{Runze Li} & 1,076 & 22 & Z3$^{*}$ & 131 & 100.0 & U3 & 1,437 & 99.9 & V3$^{*}$ & 915 & 100.0 \\
-\textit{Victor Chernozhukov} & 1,032 & 22 & Z3 & 52 & 99.6 & U7$^{*}$ & 1,222 & 99.9 & V7 & 333 & 99.3 \\
-\textit{Alexandre B. Tsybakov} & 991 & 15 & Z9 & 43 & 99.3 & U3 & 1,161 & 99.9 & V4 & 215 & 98.0 \\
-\textit{Nicolai Meinshausen} & 970 & 10 & Z1 & 19 & 95.5 & U3 & 1,319 & 99.9 & V3 & 312 & 99.2 \\
+\textit{Ji Zhu} & 1{,}122 & 20 & Z1 & 65 & 99.8 & U1 & 1{,}539 & 99.9 & V1 & 390 & 99.6\\
+\textit{Runze Li} & 1{,}076 & 22 & Z1$^{*}$ & 131 & 100.0 & U1 & 1{,}437 & 99.9 & V1$^{*}$ & 915 & 100.0\\
+\textit{Victor Chernozhukov} & 1{,}032 & 22 & Z3 & 52 & 99.6 & U7 & 1{,}222 & 99.9 & V7 & 333 & 99.3\\
+\textit{Alexandre B. Tsybakov} & 991 & 15 & Z3$^{*}$ & 43 & 99.3 & U1 & 1{,}161 & 99.9 & V1 & 215 & 98.0\\
+\textit{Nicolai Meinshausen} & 970 & 10 & Z2 & 19 & 95.5 & U1 & 1{,}319 & 99.9 & V1 & 312 & 99.2\\
 \addlinespace[2pt]
-\textit{Jerome H. Friedman} & 967 & 9 & Z4 & 15 & 93.0 & U3 & 1,375 & 99.9 & V3 & 82 & 89.4 \\
-\textit{Stacey Gabriel} & 965 & 18 & Z4 & 35 & 98.8 & U6 & 33 & 76.0 & V6 & 16 & 51.5 \\
-\textit{Elizaveta Levina} & 964 & 16 & Z2 & 28 & 98.0 & U3 & 1,259 & 99.9 & V4 & 339 & 99.3 \\
-\textit{Michael I. Jordan} & 942 & 14 & Z1$^{*}$ & 132 & 100.0 & U1$^{*}$ & 1,524 & 99.9 & V4$^{*}$ & 556 & 99.9 \\
-\textit{Martin J. Wainwright} & 890 & 17 & Z1 & 52 & 99.6 & U3 & 1,270 & 99.9 & V3 & 340 & 99.3 \\
+\textit{Jerome H. Friedman} & 967 & 9 & Z4 & 15 & 93.0 & U1 & 1{,}375 & 99.9 & V1 & 82 & 89.4\\
+\textit{Stacey Gabriel} & 965 & 18 & Z4 & 35 & 98.8 & U5 & 33 & 76.0 & V5 & 16 & 51.5\\
+\textit{Elizaveta Levina} & 964 & 16 & Z1 & 28 & 98.0 & U1 & 1{,}259 & 99.9 & V1 & 339 & 99.3\\
+\textit{Michael I. Jordan} & 942 & 14 & Z2 & 132 & 100.0 & U2 & 1{,}524 & 99.9 & V1 & 556 & 99.9\\
+\textit{Martin J. Wainwright} & 890 & 17 & Z2 & 52 & 99.6 & U1 & 1{,}270 & 99.9 & V1 & 340 & 99.3\\
 \addlinespace[2pt]
-\textit{Sara van de Geer} & 888 & 13 & Z9 & 20 & 95.9 & U3 & 1,193 & 99.9 & V3 & 176 & 96.9 \\
-\textit{Larry Wasserman} & 878 & 18 & Z1 & 57 & 99.7 & U3 & 1,276 & 99.9 & V4 & 508 & 99.8 \\
-\textit{Jinchi Lv} & 852 & 11 & Z3 & 25 & 97.4 & U3 & 1,233 & 99.9 & V3 & 370 & 99.5 \\
-\textit{David B. Dunson} & 851 & 17 & Z7$^{*}$ & 156 & 100.0 & U1$^{*}$ & 1,411 & 99.9 & V1$^{*}$ & 1,072 & 100.0 \\
-\textit{Jian Huang} & 829 & 15 & Z3 & 74 & 99.8 & U3 & 1,186 & 99.9 & V3 & 409 & 99.7 \\
+\textit{Sara van de Geer} & 888 & 13 & Z3 & 20 & 95.9 & U1 & 1{,}193 & 99.9 & V1 & 176 & 96.9\\
+\textit{Larry Wasserman} & 878 & 18 & Z2 & 57 & 99.7 & U1 & 1{,}276 & 99.9 & V1 & 508 & 99.8\\
+\textit{Jinchi Lv} & 852 & 11 & Z1 & 25 & 97.4 & U1 & 1{,}233 & 99.9 & V1 & 370 & 99.5\\
+\textit{David B. Dunson} & 851 & 17 & Z7$^{*}$ & 156 & 100.0 & U2$^{*}$ & 1{,}411 & 99.9 & V2$^{*}$ & 1{,}072 & 100.0\\
+\textit{Jian Huang} & 829 & 15 & Z1 & 74 & 99.8 & U1 & 1{,}186 & 99.9 & V1 & 409 & 99.7\\
 \addlinespace[2pt]
-\textit{Hans-Georg Müller} & 803 & 17 & Z6 & 47 & 99.4 & U8 & 1,056 & 99.8 & V8 & 531 & 99.9 \\
-\bottomrule\end{tabular*}
+\textit{Hans-Georg Müller} & 803 & 17 & Z1 & 47 & 99.4 & U6$^{*}$ & 1{,}056 & 99.8 & V6$^{*}$ & 531 & 99.9\\
+\bottomrule
+\end{tabular*}
 \end{table}
-\begin{table}[p]\centering
-\ContinuedFloat\caption[]{Authors with high citation counts and their three roles in the CSCN (continued). $R$ counts distinct citing papers and $h$ is the $h$-index within the CSCN. Codes refer to Figures~\ref{M-fig:cs-co} and~\ref{M-fig:cs-ci}. An asterisk marks a hub and a dash an inactive role. Contacts count distinct coauthors, citing authors and cited authors, respectively. Pct. ranks that count among active authors in the same role, with ties assigned the upper percentile.}
-\footnotesize\setlength{\tabcolsep}{4.2pt}\renewcommand{\arraystretch}{1.17}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrcrrcrr@{}}\toprule
+\begin{table}[p]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.17}
+\ContinuedFloat\caption[]{Authors with high citation counts and their three roles in the CSCN (continued). $R$ counts distinct citing papers and $h$ is the $h$-index within the CSCN. Codes refer to Figures~\ref{M-fig:cs-co} and~\ref{M-fig:cs-ci}, and a plus sign stands for a smaller community. An asterisk marks a hub and a dash an inactive role. Contacts count distinct coauthors, citing authors and cited authors, respectively. Pct.\ ranks that count among active authors in the same role, with ties assigned the upper percentile.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrcrrcrrcrr@{}}
+\toprule
  & \multicolumn{2}{c}{Citations} & \multicolumn{3}{c}{Coauthor} & \multicolumn{3}{c}{Cited} & \multicolumn{3}{c}{Citing}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}\cmidrule(l){10-12}
-Author & $R$ & $h$ & Z & Contacts & Pct. & U & Contacts & Pct. & V & Contacts & Pct.\\ \midrule
-\textit{Bin Yu} & 793 & 14 & Z1 & 56 & 99.6 & U3 & 1,156 & 99.8 & V3 & 147 & 95.6 \\
-\textit{Raymond J. Carroll} & 786 & 18 & Z2$^{*}$ & 189 & 100.0 & U8$^{*}$ & 1,369 & 99.9 & V8$^{*}$ & 684 & 100.0 \\
-\textit{Eric S. Lander} & 776 & 16 & Z4 & 83 & 99.9 & U6 & 145 & 94.7 & V6 & 84 & 89.8 \\
-\textit{Adrian E. Raftery} & 747 & 10 & Z10 & 52 & 99.6 & U5$^{*}$ & 1,225 & 99.9 & V5 & 205 & 97.7 \\
-\textit{Mark J. Daly} & 744 & 17 & Z4 & 68 & 99.8 & U6 & 54 & 84.1 & V6 & 22 & 60.1 \\
+Author & $R$ & $h$ & Z & Contacts & Pct. & U & Contacts & Pct. & V & Contacts & Pct.\\
+\midrule
+\textit{Bin Yu} & 793 & 14 & Z2 & 56 & 99.6 & U1 & 1{,}156 & 99.8 & V1 & 147 & 95.6\\
+\textit{Raymond J. Carroll} & 786 & 18 & Z1 & 189 & 100.0 & U6 & 1{,}369 & 99.9 & V6 & 684 & 100.0\\
+\textit{Eric S. Lander} & 776 & 16 & Z4 & 83 & 99.9 & U5 & 145 & 94.7 & V5 & 84 & 89.8\\
+\textit{Adrian E. Raftery} & 747 & 10 & Z9 & 52 & 99.6 & U4 & 1{,}225 & 99.9 & V4 & 205 & 97.7\\
+\textit{Mark J. Daly} & 744 & 17 & Z4 & 68 & 99.8 & U5 & 54 & 84.1 & V5 & 22 & 60.1\\
 \addlinespace[2pt]
-\textit{Emmanuel J. Candès} & 719 & 15 & Z1 & 41 & 99.2 & U3 & 991 & 99.8 & V3 & 343 & 99.4 \\
-\textit{Peter Donnelly} & 716 & 11 & Z11 & 18 & 94.9 & U6 & 141 & 94.4 & V6 & 20 & 57.6 \\
-\textit{Han Liu} & 712 & 15 & Z1 & 63 & 99.7 & U3 & 1,146 & 99.8 & V3 & 546 & 99.9 \\
-\textit{Gil McVean} & 709 & 11 & Z11 & 21 & 96.3 & U6 & 96 & 91.1 & V6 & 51 & 80.8 \\
-\textit{Jane-Ling Wang} & 690 & 12 & Z6 & 43 & 99.3 & U8 & 995 & 99.8 & V8 & 282 & 98.9 \\
+\textit{Emmanuel J. Candès} & 719 & 15 & Z2 & 41 & 99.2 & U1 & 991 & 99.8 & V1 & 343 & 99.4\\
+\textit{Peter Donnelly} & 716 & 11 & Z4 & 18 & 94.9 & U5 & 141 & 94.4 & V5 & 20 & 57.6\\
+\textit{Han Liu} & 712 & 15 & Z2 & 63 & 99.7 & U1 & 1{,}146 & 99.8 & V1 & 546 & 99.9\\
+\textit{Gil McVean} & 709 & 11 & Z4 & 21 & 96.3 & U5 & 96 & 91.1 & V5 & 51 & 80.8\\
+\textit{Jane-Ling Wang} & 690 & 12 & Z1 & 43 & 99.3 & U6$^{*}$ & 995 & 99.8 & V6 & 282 & 98.9\\
 \addlinespace[2pt]
-\textit{Gonçalo R. Abecasis} & 683 & 14 & Z4 & 33 & 98.6 & U6 & 60 & 85.5 & V6 & 14 & 47.6 \\
-\textit{David M. Blei} & 683 & 12 & Z1 & 63 & 99.7 & U1 & 1,136 & 99.8 & V1 & 368 & 99.5 \\
-\textit{Donglin Zeng} & 676 & 16 & Z2 & 132 & 100.0 & U2$^{*}$ & 1,058 & 99.8 & V2$^{*}$ & 672 & 99.9 \\
-\textit{Weidong Liu} & 669 & 13 & Z3 & 24 & 97.1 & U3 & 952 & 99.8 & V3 & 339 & 99.3 \\
-\textit{Tilmann Gneiting} & 657 & 12 & Z10 & 28 & 98.0 & U5 & 1,008 & 99.8 & V5 & 205 & 97.7 \\
+\textit{Gonçalo R. Abecasis} & 683 & 14 & Z4 & 33 & 98.6 & U5 & 60 & 85.5 & V5 & 14 & 47.6\\
+\textit{David M. Blei} & 683 & 12 & Z2 & 63 & 99.7 & U2$^{*}$ & 1{,}136 & 99.8 & V2 & 368 & 99.5\\
+\textit{Donglin Zeng} & 676 & 16 & Z1 & 132 & 100.0 & U3$^{*}$ & 1{,}058 & 99.8 & V3$^{*}$ & 672 & 99.9\\
+\textit{Weidong Liu} & 669 & 13 & Z1 & 24 & 97.1 & U1 & 952 & 99.8 & V1 & 339 & 99.3\\
+\textit{Tilmann Gneiting} & 657 & 12 & Z3 & 28 & 98.0 & U4$^{*}$ & 1{,}008 & 99.8 & V4 & 205 & 97.7\\
 \addlinespace[2pt]
-\textit{Daniela Witten} & 642 & 11 & Z4 & 46 & 99.4 & U3 & 1,035 & 99.8 & V3 & 456 & 99.7 \\
-\textit{Hansheng Wang} & 636 & 12 & Z3 & 60 & 99.7 & U3 & 927 & 99.8 & V3 & 464 & 99.8 \\
-\textit{Yingying Fan} & 627 & 12 & Z3 & 33 & 98.6 & U3 & 1,012 & 99.8 & V3 & 391 & 99.6 \\
-\textit{Jianhua Z. Huang} & 626 & 13 & Z2 & 71 & 99.8 & U3 & 1,052 & 99.8 & V8 & 415 & 99.7 \\
-\textit{Gad Getz} & 613 & 16 & Z4 & 64 & 99.7 & U6 & 42 & 80.2 & V6 & 8 & 32.6 \\
+\textit{Daniela Witten} & 642 & 11 & Z4 & 46 & 99.4 & U1 & 1{,}035 & 99.8 & V1 & 456 & 99.7\\
+\textit{Hansheng Wang} & 636 & 12 & Z1 & 60 & 99.7 & U1 & 927 & 99.8 & V1 & 464 & 99.8\\
+\textit{Yingying Fan} & 627 & 12 & Z1 & 33 & 98.6 & U1 & 1{,}012 & 99.8 & V1 & 391 & 99.6\\
+\textit{Jianhua Z. Huang} & 626 & 13 & Z1 & 71 & 99.8 & U1 & 1{,}052 & 99.8 & V6 & 415 & 99.7\\
+\textit{Gad Getz} & 613 & 16 & Z4 & 64 & 99.7 & U5 & 42 & 80.2 & V5 & 8 & 32.6\\
 \addlinespace[2pt]
-\textit{Alkes L. Price} & 612 & 14 & Z4 & 27 & 97.8 & U6 & 71 & 87.7 & V6 & 58 & 83.4 \\
-\textit{Mark I. McCarthy} & 610 & 14 & Z4 & 25 & 97.4 & -- & -- & -- & V6 & 5 & 22.1 \\
-\textit{Fang Yao} & 609 & 12 & Z6 & 40 & 99.2 & U8 & 853 & 99.7 & V8 & 473 & 99.8 \\
-\textit{Jonathan Marchini} & 591 & 13 & Z11 & 29 & 98.1 & U6 & 149 & 94.8 & V6 & 11 & 40.7 \\
-\textit{James G. Scott} & 570 & 9 & Z7 & 26 & 97.6 & U1 & 892 & 99.8 & V1 & 267 & 98.8 \\
+\textit{Alkes L. Price} & 612 & 14 & Z4 & 27 & 97.8 & U5 & 71 & 87.7 & V5 & 58 & 83.4\\
+\textit{Mark I. McCarthy} & 610 & 14 & Z4 & 25 & 97.4 & -- & -- & -- & V5 & 5 & 22.1\\
+\textit{Fang Yao} & 609 & 12 & Z1 & 40 & 99.2 & U6 & 853 & 99.7 & V6 & 473 & 99.8\\
+\textit{Jonathan Marchini} & 591 & 13 & Z4 & 29 & 98.1 & U5 & 149 & 94.8 & V5 & 11 & 40.7\\
+\textit{James G. Scott} & 570 & 9 & Z2 & 26 & 97.6 & U2 & 892 & 99.8 & V2 & 267 & 98.8\\
 \addlinespace[2pt]
-\textit{Hongzhe Li} & 565 & 16 & Z3 & 72 & 99.8 & U3 & 957 & 99.8 & V3 & 621 & 99.9 \\
-\textit{Joël L. Horowitz} & 564 & 11 & Z3 & 12 & 89.5 & U7 & 808 & 99.7 & V7 & 103 & 92.4 \\
-\textit{Jonathan Taylor} & 551 & 14 & Z4 & 35 & 98.8 & U3 & 883 & 99.7 & V3 & 249 & 98.5 \\
-\textit{Alexandre Belloni} & 540 & 13 & Z3 & 17 & 94.4 & U7$^{*}$ & 766 & 99.7 & V7 & 169 & 96.6 \\
-\textit{Ryan J. Tibshirani} & 539 & 14 & Z1 & 35 & 98.8 & U3 & 862 & 99.7 & V3 & 265 & 98.7 \\
+\textit{Hongzhe Li} & 565 & 16 & Z1 & 72 & 99.8 & U1 & 957 & 99.8 & V1 & 621 & 99.9\\
+\textit{Joël L. Horowitz} & 564 & 11 & Z1 & 12 & 89.5 & U7$^{*}$ & 808 & 99.7 & V7 & 103 & 92.4\\
+\textit{Jonathan Taylor} & 551 & 14 & Z4 & 35 & 98.8 & U1 & 883 & 99.7 & V1 & 249 & 98.5\\
+\textit{Alexandre Belloni} & 540 & 13 & Z3 & 17 & 94.4 & U7 & 766 & 99.7 & V7 & 169 & 96.6\\
+\textit{Ryan J. Tibshirani} & 539 & 14 & Z2 & 35 & 98.8 & U1 & 862 & 99.7 & V1 & 265 & 98.7\\
 \addlinespace[2pt]
-\textit{Gareth O. Roberts} & 528 & 13 & Z7 & 49 & 99.5 & U1 & 772 & 99.7 & V1 & 222 & 98.1 \\
-\textit{Matthew Stephens} & 525 & 15 & Z4 & 54 & 99.6 & U6$^{*}$ & 537 & 99.3 & V6 & 204 & 97.7 \\
-\textit{Hao Helen Zhang} & 524 & 11 & Z2 & 40 & 99.2 & U3 & 911 & 99.8 & V3 & 246 & 98.5 \\
-\bottomrule\end{tabular*}
+\textit{Gareth O. Roberts} & 528 & 13 & Z5$^{*}$ & 49 & 99.5 & U2 & 772 & 99.7 & V2 & 222 & 98.1\\
+\textit{Matthew Stephens} & 525 & 15 & Z4 & 54 & 99.6 & U5$^{*}$ & 537 & 99.3 & V5$^{*}$ & 204 & 97.7\\
+\textit{Hao Helen Zhang} & 524 & 11 & Z1 & 40 & 99.2 & U1 & 911 & 99.8 & V1 & 246 & 98.5\\
+\bottomrule
+\end{tabular*}
 \end{table}

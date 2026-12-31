@@ -1,6 +1,0 @@
--r ../../requirements.txt
-scikit-learn==1.6.1
-matplotlib==3.10.3
-pandas==2.2.3
-pyparsing==3.2.3
-igraph==0.11.9

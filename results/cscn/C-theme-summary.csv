@@ -1,0 +1,11 @@
+group,key,topic,members,in_hits,in_total,out_hits,out_total,hub1,h1,total1,hub2,h2,total2
+Z1,high+multiple,High-dimensional data & multiple testing,5889,1703,5889,2661,20409,Runze Li,65,117,Jianqing Fan,45,139
+Z2,learning,Machine learning,3984,1929,3984,2456,22314,Yoshua Bengio,13,25,Pradeep Ravikumar,13,50
+Z3,nonparametric+robust,Nonparametric estimation & robust statistics,3272,818,3272,2252,23026,Alexandre B. Tsybakov,12,34,Aad van der Vaart,10,37
+Z4,genomics,Genomics,2898,2465,2898,2416,23400,Aviv Regev,51,66,Rob Knight,29,42
+Z5,computing+ecology,Statistical computing & ecology,2047,565,2047,2160,24251,Arnaud Doucet,31,48,Gareth O. Roberts,22,48
+Z6,causal+trials,Causal inference & clinical trials,1896,669,1896,2395,24402,Dylan S. Small,60,102,Mark J. van der Laan,21,63
+Z7,bayes+clustering,Bayesian modeling & clustering,998,521,998,5661,25300,David B. Dunson,106,172,Peter Müller,44,64
+Z8,longitudinal+survey,Longitudinal data & survey sampling,518,174,518,2447,25780,Geert Molenberghs,18,40,Geert Verbeke,20,27
+Z9,infectious+health,Infectious diseases & public health,516,279,516,2378,25782,Marc A. Suchard,16,41,M. Elizabeth Halloran,22,33
+Z10,design,Experimental design,273,126,273,392,26025,C. F. Jeff Wu,11,30,Derek Bingham,8,14

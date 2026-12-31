@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering\small\setlength{\tabcolsep}{6pt}
+\caption[SCALE and the full likelihood on two small networks.]{SCALE and the full likelihood on two small networks. Both methods used the same starts. The objective is the penalized negative log likelihood, enumerated over all possible hyperedges at the final estimate.}
+\label{tab:cs-small}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Objective} & \multicolumn{2}{c}{Time}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Network & Start & SCALE & Full & SCALE (s) & Full (min)\\
+\midrule
+Coauthorship & 1 & $3{,}524.932$ & $3{,}524.927$ & 8.09 & 77.3\\
+\addlinespace[3pt]
+Citations & 1 & $18{,}280.869$ & $18{,}280.853$ & 0.77 & 40.0\\
+ & 2 & $18{,}274.525$ & $18{,}274.518$ & 0.51 & 30.2\\
+\bottomrule
+\end{tabular*}
+\end{table}
