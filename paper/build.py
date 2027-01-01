@@ -34,7 +34,7 @@ import timing
 HERE = Path(__file__).resolve().parent
 OWN_TABLES = ("budgets", "cine", "coverage", "degree-model", "full-likelihood", "joint-recovery", "other-models",
               "robustness", "settings", "targets", "timing", "variants", "cscn-authors", "cscn-fits", "cscn-labels", "cscn-loss", "cscn-nested",
-              "cscn-shared", "cscn-small")
+              "cscn-same", "cscn-shared", "cscn-small")
 OWN_FIGURES = ("motivation", "pipeline", "simulation", "coauthorship", "citations")
 DEFINITION = re.compile(r"\\(?:expandafter\\def\\csname VSim@(?P<key>[^\\]+)\\endcsname|newcommand\{\\(?P<name>Scale\w+)\})"
                         r"\{(?P<value>.*)\}$")

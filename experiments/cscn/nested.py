@@ -20,64 +20,14 @@ import argparse, csv
 from math import comb, log
 
 import numpy as np
-from numba import njit
 
 from experiments.cscn import graphs
+from experiments.cscn.citation_fit import BASIS, held_out, starting
 from experiments.cscn.coauthor_fit import PLAN, RIDGE, sums
 from experiments.cscn.small import SIZE, induced
-from scale import difference_tensor as T
-from scale import direct
+from scale import direct, tensor
 from scale.likelihood import INNER, scores
 from scale.tensor import risk_size
-
-
-@njit(fastmath=True)
-def moments(U, V):
-    """Sum over possible citations with at most two authors per side of sigmoid(f)^q, q = 1, ..., 4, by pair of sizes."""
-    n = len(U)
-    out = np.zeros((4, 4))
-    for a in range(1, 3):
-        for b in range(1, 3):
-            c = 1 / np.sqrt(a + b)
-            q = (a - 1) * 2 + b - 1
-            for i in range(n):
-                for i2 in range(i + 1 if a == 2 else i, n if a == 2 else i + 1):
-                    x0 = c * U[i, 0] * (U[i2, 0] if a == 2 else 1.0)
-                    x1 = c * U[i, 1] * (U[i2, 1] if a == 2 else 1.0)
-                    for j in range(n):
-                        if j == i or j == i2:
-                            continue
-                        y0 = x0 * V[j, 0]
-                        y1 = x1 * V[j, 1]
-                        s1 = s2 = s3 = s4 = 0.0
-                        if b == 1:
-                            p = 1 / (1 + np.exp(-y0 - y1))
-                            s1 = p
-                            s2 = p * p
-                            s3 = s2 * p
-                            s4 = s2 * s2
-                        else:
-                            for l in range(j + 1, n):
-                                p = 1 / (1 + np.exp(-y0 * V[l, 0] - y1 * V[l, 1]))
-                                p2 = p * p
-                                s1 += p
-                                s2 += p2
-                                s3 += p2 * p
-                                s4 += p2 * p2
-                            for side in range(a):
-                                l = i2 if side else i
-                                if l > j:
-                                    p = 1 / (1 + np.exp(-y0 * V[l, 0] - y1 * V[l, 1]))
-                                    p2 = p * p
-                                    s1 -= p
-                                    s2 -= p2
-                                    s3 -= p2 * p
-                                    s4 -= p2 * p2
-                        out[q, 0] += s1
-                        out[q, 1] += s2
-                        out[q, 2] += s3
-                        out[q, 3] += s4
-    return out
 
 
 def restrict(observed, ids, n, limit):
@@ -102,19 +52,16 @@ def constant(cells, train, test):
 
 def score(kind, x, train, test, size):
     """Held-out loss by order on the possible hyperedges among the authors."""
-    out = {}
     if kind == "D":
-        S = moments(x[:size], x[size:])
-    for i, k in enumerate(sorted(train)):
-        N, E = len(train[k]) / 0.9, test[k]
-        if kind == "C":
-            b, total = sums(x, k, N)
-            out[k] = 0.1 * total - float((b + scores(x, E, INNER)).sum())
-        else:
-            s = N / S[i, 0]
-            p = s / (1 + np.exp(-np.prod(x[E], axis=1).sum(1) / np.sqrt(sum(k))))
-            total = sum(s ** (q + 1) * S[i, q] / (q + 1) for q in range(4))
-            out[k] = 0.1 * total - float((np.log(p) - np.log1p(-p)).sum())
+        x = np.ascontiguousarray(x)
+        return {
+            (r["tail"], r["head"]): r["loss"] for r in held_out(size, x, train, test)
+        }
+    out = {}
+    for k in sorted(train):
+        E = test[k]
+        b, total = sums(x, k, len(train[k]) / 0.9)
+        out[k] = 0.1 * total - float((b + scores(x, E, INNER)).sum())
     return out
 
 
@@ -137,16 +84,12 @@ def main():
     best = None
     for start in range(1, 7):  # the start with the smallest training objective is kept
         rng = np.random.default_rng(start)
+        x0 = np.c_[np.zeros(len(at)), rng.normal(0, 0.5, (len(at), 2))]
         if a.kind == "C":
-            x0 = np.c_[np.zeros(size), rng.normal(0, 0.5, (size, 2))]
             x, _, i = direct.fit(few, size, x0, fraction=0.9, **RIDGE, **PLAN)
-            f = i["objective"]
         else:
-            e, i, _ = T.fit_tensor(
-                few, size, np.abs(rng.normal(0.3, 0.2, (2 * size, 2))), start, 4.0, fraction=0.9
-            )
-            x = e.w
-            f = i["objective"]
+            x, _, i = tensor.fit(few, size, x0, BASIS, fraction=0.9)
+        f = i["objective"]
         if best is None or f < best:
             best, fits["small"], info["small"] = f, x, i
     if a.kind == "C":
@@ -158,9 +101,9 @@ def main():
         whole["orders"] = np.load(graphs.OUT / f"coauthor-{a.seed}-scale-0-4.npz")["theta"]
         fits |= {k: x[at] for k, x in whole.items()}
     else:
-        e, info["authors"], _ = T.fit_tensor(low, n, np.abs(init[:, 1:]), graphs.SEED, 4.0, fraction=0.9)
-        fits["authors"] = e.w[at]
-        fits["orders"] = np.load(graphs.OUT / f"citation-{a.seed}-0-4.npz")["w"][at]
+        x, _, info["authors"] = tensor.fit(low, n, starting(graph, 0), BASIS, fraction=0.9)
+        fits["authors"] = x[at]
+        fits["orders"] = np.load(graphs.OUT / f"citation-{a.seed}-scale-0-4.npz")["theta"][at]
     rows = []
     targets = {"small": (fits, train, held, size)} | (
         {"all": (whole, low, {m: np.asarray(test[m]) for m in low}, n)} if a.kind == "C" else {}

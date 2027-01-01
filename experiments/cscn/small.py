@@ -21,11 +21,10 @@ from time import perf_counter
 import numpy as np
 from numba import njit
 from scipy.optimize import minimize
-from scipy.special import expit
 
 from experiments.cscn import graphs
-from scale import difference_tensor as T
-from scale import direct
+from experiments.cscn.citation_fit import BASIS
+from scale import direct, tensor
 from scale.tensor import risk_size
 
 SIZE = dict(C=(400, 4), D=(256, 2))
@@ -164,107 +163,92 @@ class EnumeratedTeams:
         return float(loss + 0.5 * (th**2).sum()), np.r_[(g - gp + th).ravel(), db]
 
 
-@njit(fastmath=True)
-def citations(w, n, s, grad, ds):
-    """-sum log(1-p) over all possible hyperedges with at most two authors per side; p = s sigmoid(f)."""
-    U = w[:n]
-    V = w[n:]
-    tot = 0.0
+@njit(fastmath=True, error_model="numpy")
+def losses(o, q, first):
+    """Sum of log(1 + o) over the entries of each row j from column first + j on. q receives 1 / (1 + o) there and zero elsewhere.
+    For odds up to one, seven terms of log(1 + o) = 2 artanh(z) with z = o / (2 + o) give eight digits."""
+    total = 0.0
+    for j in range(len(o)):
+        q[j, : first + j] = 0.0
+        a, b = o[j, first + j :], q[j, first + j :]
+        value, big = 0.0, 0
+        for l in range(len(a)):
+            v = a[l]
+            d = 1.0 / ((1.0 + v) * (2.0 + v))
+            b[l] = (2.0 + v) * d
+            z = v * (1.0 + v) * d
+            x = z * z
+            big += v > 1.0
+            value += z * (1 + x * (1 / 3 + x * (1 / 5 + x * (1 / 7 + x * (1 / 9 + x * (1 / 11 + x / 13))))))
+        if big:  # odds above one need the logarithm itself
+            value = 0.5 * np.log1p(a).sum()
+        total += 2 * value
+    return total
+
+
+@njit(fastmath=True, error_model="numpy")
+def citations(U, V, intercepts, gU, gV, db, block=32):
+    """Sum of log(1 + odds) over all citations with at most two authors per side, and its gradient in the log coordinates and in the
+    intercepts. U and V hold the coordinates by author. The odds of `block` first citing authors with all second ones are a
+    matrix product, and so are the derivatives."""
+    n, r = U.shape
+    V = V.copy()
+    store = np.empty((3, block * n))
+    total = 0.0
     for a in range(1, 3):
-        for b in range(1, 3):
-            q = (a - 1) * 2 + b - 1
-            c = 1 / np.sqrt(a + b)
-            S = s[q]
-            for i in range(n):
-                for i2 in range(i + 1 if a == 2 else i, n if a == 2 else i + 1):
-                    x0 = c * (U[i, 0] * (U[i2, 0] if a == 2 else 1.0))
-                    x1 = c * (U[i, 1] * (U[i2, 1] if a == 2 else 1.0))
-                    g0 = 0.0
-                    g1 = 0.0
-                    v = 0.0
-                    dd = 0.0
-                    for j in range(n):
-                        if j == i or j == i2:
-                            continue
-                        if b == 1:
-                            f = x0 * V[j, 0] + x1 * V[j, 1]
-                            p = 1 / (1 + np.exp(-f))
-                            u = S * p
-                            v -= np.log1p(-u)
-                            e = 1 / (1 - u)
-                            dd += p * e
-                            h = e * u * (1 - p)
-                            g0 += h * V[j, 0]
-                            g1 += h * V[j, 1]
-                            grad[n + j, 0] += h * x0
-                            grad[n + j, 1] += h * x1
-                        else:
-                            y0 = x0 * V[j, 0]
-                            y1 = x1 * V[j, 1]
-                            t0 = 0.0
-                            t1 = 0.0
-                            for l in range(j + 1, n):
-                                if l == i or l == i2:
-                                    continue
-                                f = y0 * V[l, 0] + y1 * V[l, 1]
-                                p = 1 / (1 + np.exp(-f))
-                                u = S * p
-                                v += u + 0.5 * u * u + u * u * u / 3
-                                e = 1 + u
-                                dd += p * e
-                                h = e * u * (1 - p)
-                                t0 += h * V[l, 0]
-                                t1 += h * V[l, 1]
-                                grad[n + l, 0] += h * y0
-                                grad[n + l, 1] += h * y1
-                            g0 += t0 * V[j, 0]
-                            g1 += t1 * V[j, 1]
-                            grad[n + j, 0] += t0 * x0
-                            grad[n + j, 1] += t1 * x1
-                    tot += v
-                    ds[q] += dd
+        for i in range(n):
+            for i2 in range(i + 1 if a == 2 else i, n if a == 2 else i + 1):
+                w = U[i] * U[i2] if a == 2 else U[i].copy()
+                keep = V[i].copy(), V[i2].copy()
+                V[i] = 0.0  # an author takes one side only
+                V[i2] = 0.0
+                for b in range(1, 3):
+                    c = (a - 1) * 2 + b - 1
+                    rows = np.exp(intercepts[c]) * w * (V if b == 2 else np.ones((1, r)))
+                    down = np.zeros(r)
+                    for j in range(0, len(rows), block):
+                        W, T = rows[j : j + block], V[j:]
+                        m = len(W), len(T)
+                        o = store[0, : m[0] * m[1]].reshape(m)
+                        q = store[1, : m[0] * m[1]].reshape(m)
+                        np.dot(W, T.T, o)
+                        total += losses(o, q, b - 1)
+                        s = W * np.dot(q, T)
+                        if b == 2:
+                            gV[j : j + block] += s
+                        for k in range(r):
+                            down[k] += s[:, k].sum()
+                        gV[j:] += T * np.dot(q.T, W)
+                    db[c] += down.sum()
+                    gU[i] += down
                     if a == 2:
-                        grad[i, 0] += c * g0 * U[i2, 0]
-                        grad[i, 1] += c * g1 * U[i2, 1]
-                        grad[i2, 0] += c * g0 * U[i, 0]
-                        grad[i2, 1] += c * g1 * U[i, 1]
-                    else:
-                        grad[i, 0] += c * g0
-                        grad[i, 1] += c * g1
-    return tot
+                        gU[i2] += down
+                V[i], V[i2] = keep
+    return total
 
 
 class EnumeratedCitations:
-    """The penalized objective of `difference_tensor`, with the sum over all possible hyperedges enumerated."""
+    """Penalized negative log likelihood of the tensor model for at most two authors per side, with free intercepts."""
 
     def __init__(self, n, observed):
-        self.n, self.keys = n, sorted(observed)
+        self.n, self.observed, self.keys = n, observed, sorted(observed)
         assert self.keys == [(1, 1), (1, 2), (2, 1), (2, 2)]
-        self.base = T.DifferenceObjective(n, 2, observed, {k: None for k in self.keys}, 1.0, 1.0, T.Mellin())
         self.total = sum(map(len, observed.values()))
         self.calls = 0
 
-    def __call__(self, x):
-        o = self.base
-        w, beta, d = o.unpack(x)
-        w = np.ascontiguousarray(w)
-        b = o.xmat @ beta + d - o.log_n
-        s = expit(b)
-        grad = np.zeros_like(w)
-        ds = np.zeros(4)
+    def __call__(self, v):
+        theta, beta = v[: 6 * self.n].reshape(-1, 3), v[6 * self.n :]
+        x = tensor.coordinates(theta, BASIS)
+        u, g, db = np.exp(x), np.zeros_like(x), np.zeros(4)
         self.calls += 1
-        loss = citations(w, self.n, s, grad, ds)
-        gb = ds * s * (1 - s)
-        square = np.zeros(3)
+        loss = citations(u[: self.n], u[self.n :], beta, g[: self.n], g[self.n :], db)
         for i, k in enumerate(self.keys):
-            v, e = T._layer(w, s[i], o.E[k], np.empty(0), *o.table(), True, grad, square)
-            loss += v
-            gb[i] += e * s[i] * (1 - s[i])
-        loss += 0.5 * (w**2).sum() + 0.5 * (d @ d + beta[1:] @ beta[1:])
-        grad += w
-        trend = o.xmat.T @ gb
-        trend[1:] += beta[1:]
-        return float(loss), np.r_[grad.ravel(), trend, gb + d]
+            E = np.ascontiguousarray(self.observed[k], np.int32)
+            p = np.empty((len(E), x.shape[1]))
+            loss -= beta[i] * len(E) + tensor.scores(x, E, p).sum()
+            tensor.add(g, E, p, np.full(len(E), -1.0))
+            db[i] -= len(E)
+        return float(loss + 0.5 * (theta**2).sum()), np.r_[(g @ BASIS + theta).ravel(), db]
 
 
 def lbfgs(objective, x, unit, limit, steps):
@@ -302,36 +286,32 @@ def full_teams(objective, init, steps):
     return lbfgs(objective, x, unit, np.r_[np.full(3 * n, 6.0), np.full(3, 60.0)], steps)
 
 
-def full_citations(objective, observed, w0, steps):
-    o = objective.base
+def full_citations(objective, x0, steps):
     n = objective.n
-    degree = sum(np.bincount(E.ravel(), minlength=2 * n) for E in observed.values())
-    mean = degree.mean() + 1
-    counts = np.array([len(observed[k]) for k in o.keys])
-    d = np.log(2 * counts)
-    beta = np.zeros(o.xmat.shape[1])
-    beta[0] = d.mean()
-    x = np.r_[w0.ravel(), beta, d - beta[0]]
-    unit = np.r_[
-        np.repeat(np.sqrt((degree + 1) / mean), 2),
-        np.sqrt(np.maximum(1.0, np.r_[np.square(o.xmat).T @ counts, counts] / mean)),
-    ]
-    return lbfgs(objective, x, unit, np.r_[np.full(o.dim, 6.0), np.full(len(x) - o.dim, 120.0)], steps)
+    counts = np.array([len(objective.observed[k]) for k in objective.keys])
+    start = tensor.totals(n, tensor.coordinates(x0, BASIS), dict(zip(objective.keys, counts)))
+    unit, mean = tensor.units(objective.observed, n, 3)
+    return lbfgs(
+        objective,
+        np.r_[x0.ravel(), [start[k][0] for k in objective.keys]],
+        np.r_[unit, np.sqrt(np.maximum(1.0, counts / mean))],
+        np.r_[np.full(6 * n, tensor.LIMIT), np.full(4, 60.0)],
+        steps,
+    )
 
 
 def scale_fit(kind, observed, n, start, steps):
-    """Starting value and SCALE fit. Teams: independent N(0, 1/4) positions and zero degree parameters. Citations: |N(0.3, 0.2^2)|."""
+    """Starting value and SCALE fit. Independent N(0, 1/4) positions, and zero degree parameters or activities."""
     rng = np.random.default_rng(start)
+    size = n if kind == "C" else 2 * n
+    init = np.c_[np.zeros(size), rng.normal(0, 0.5, (size, 2))]
     if kind == "C":
-        init = np.c_[np.zeros(n), rng.normal(0, 0.5, (n, 2))]
         th, beta, info = direct.fit(
             observed, n, init, ridge_z=1.0, ridge_a=1.0, steps=steps, later=(40, 80, 150, 400, 1000, 3000)
         )
         return init, np.r_[th.ravel(), [beta[m] for m in sorted(beta)]], info
-    w0 = np.abs(rng.normal(0.3, 0.2, (2 * n, 2)))
-    est, info, obj = T.fit_tensor(observed, n, w0, start, 4.0, steps=steps)
-    info["iterations"] = sum(t["iterations"] for t in info["trace"])
-    return w0, obj.pack(est), info
+    theta, beta, info = tensor.fit(observed, n, init, BASIS, steps=steps)
+    return init, np.r_[theta.ravel(), [beta[k] for k in sorted(beta)]], info
 
 
 def main():
@@ -350,7 +330,7 @@ def main():
     if a.kind == "C":
         teams(np.zeros((6, 3)), np.full(3, -3.0), np.zeros((6, 3)), np.zeros(3))
     else:
-        citations(np.zeros((8, 2)), 4, np.full(4, 0.01), np.zeros((8, 2)), np.zeros(4))
+        citations(np.ones((4, 2)), np.ones((4, 2)), np.full(4, -5.0), np.zeros((4, 2)), np.zeros((4, 2)), np.zeros(4))
     print(
         n,
         "authors",
@@ -378,7 +358,7 @@ def main():
             x, info = (
                 full_teams(objective, init, a.steps)
                 if a.kind == "C"
-                else full_citations(objective, observed, init, a.steps)
+                else full_citations(objective, init, a.steps)
             )
             rows.append(
                 dict(

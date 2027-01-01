@@ -10,7 +10,7 @@ An occurrence model for a hypergraph gives every set of vertices, a possible hyp
 2. A Gaussian integral turns each power of the odds into an average of products with one factor per member. A lattice rule replaces the average by a weighted sum over a finite set of nodes.
 3. At each node, the sum of these products over all sets of m vertices is a coefficient of a polynomial with one linear factor per vertex. A recursion computes the coefficient in time linear in the number of vertices.
 
-SCALE maximizes the resulting likelihood over all orders jointly by L-BFGS-B, with no draws and no pilot fits. The method applies to models whose odds have a product form, among them the inner-product, squared-distance and directed inner-product models. For other models, such as hyperbolic, triadic and tensor models, SCALE sums an inner-product model fitted to the same hypergraph and estimates only the difference between the two models from draws. This step is called difference sampling.
+SCALE maximizes the resulting likelihood over all orders jointly by L-BFGS-B, with no draws and no pilot fits. The method applies to models whose odds have a product form, among them the inner-product, squared-distance and directed inner-product models and tensor models with positive coordinates, whose odds are already a sum of products. For other models, such as hyperbolic and triadic models, SCALE sums an inner-product model fitted to the same hypergraph and estimates only the difference between the two models from draws. This step is called difference sampling.
 
 This repository contains the method (`scale/`), the driver of every simulation in the article and its supplement (`experiments/`), the records of the reported runs (`results/`), and the scripts that rebuild the numbers, tables and figures from the records (`paper/`).
 
@@ -53,10 +53,11 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | --- | --- |
 | `scale/direct.py` | SCALE (Algorithm 1): the series, the listed hyperedges, the intercepts and the optimizer. |
 | `scale/lattice.py`, `scale/lattice_directed.py`, `scale/heavy.py` | Nodes and polynomial coefficients with their gradients, for undirected and directed models, and the search for possible hyperedges with large odds. |
-| `scale/difference.py`, `scale/difference_tensor.py` | Difference sampling for the hyperbolic and triadic models and for the tensor model. |
+| `scale/tensor.py` | SCALE for directed tensor models with positive coordinates, which can come from degree parameters and positions in the plane. |
+| `scale/difference.py` | Difference sampling for the hyperbolic and triadic models. |
 | `scale/information.py` | Full information of every vertex, for the Wald intervals. |
 | `scale/fit.py`, `scale/pairs.py` | The methods SCALE is compared with: order-by-order sampling and its variants, uniform sampling with offsets or inverse probability weighting, CINE and the full likelihood. |
-| `scale/likelihood.py`, `scale/hyperbolic.py`, `scale/tensor.py`, `scale/weights.py`, `scale/kernels.py` | Log odds, likelihoods of listed or sampled hyperedges and starting values. `kernels.py` holds faster loops for the inner-product and squared-distance models. |
+| `scale/likelihood.py`, `scale/hyperbolic.py`, `scale/weights.py`, `scale/kernels.py` | Log odds, likelihoods of listed or sampled hyperedges and starting values. `kernels.py` holds faster loops for the inner-product and squared-distance models. |
 | `scale/design.py`, `scale/directed.py`, `scale/sampling.py`, `scale/domain.py` | Proposals in proportion to the odds, inclusion probabilities, thinning, uniform draws and enumeration. |
 | `scale/balanced.py`, `scale/vertex_units.py`, `scale/hyper_kernel.py` | Coordinates of the optimizer scaled by the degrees or intercepts, and the loss of the hyperbolic model. |
 | `scale/generate.py`, `scale/evaluate.py`, `scale/census.py` | Simulated hypergraphs, errors against the truth and coverage. |
@@ -108,14 +109,16 @@ The [workflow](experiments/cscn/README.md) lists the commands in order, and [res
 
 | Paper | Driver | Records in `results/cscn/` | Summarizer |
 | --- | --- | --- | --- |
-| Figure 4, Table E.2: held-out losses and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `coauthor-loss.csv`, `citation-loss.csv`, `timing.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
-| Figure 4, Table E.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
-| Figures 4 and 5, Supplement E.6: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
-| Figure 5, Table E.5: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
-| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `timing.csv` | `paper/cscn.py` |
-| Supplement E.3: difference sampling for the tensor model | `scale/difference_tensor.py`, `experiments/cscn/draws.py` | `draws.csv` | `paper/cscn.py` |
+| Table E.2: held-out losses and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `coauthor-loss.csv`, `citation-loss.csv`, `timing.csv` | `paper/cscn.py` |
+| Table E.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py` |
+| Figures 4 and 5, Table E.6: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
+| Section 5 and Supplement E.5: flows between the citation roles | `experiments/cscn/communities.py`, `summarize.py` | `flows.csv` | `paper/cscn_statements.py` |
+| Table E.7: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py` |
+| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `starts.csv`, `timing.csv` | `paper/cscn.py` |
+| Supplement E.1: number of directions in the tensor | `experiments/cscn/citation_fit.py` | `directions.csv` | `paper/cscn.py` |
+| Figures 4 and 5, Table E.5: the same authors in the small and the large fits | `experiments/cscn/same.py` | `same-*.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
 | Table E.4: full likelihood on small networks | `experiments/cscn/small.py` | `small.csv` | `paper/cscn.py` |
-| Table E.6: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
+| Table E.8: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
 | Numbers written out in the text | | The records above | `paper/cscn_statements.py` |
 
 ## Reproducing the paper

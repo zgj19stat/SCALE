@@ -66,7 +66,7 @@ def losses():
             + [relative(d[d.order.isin(g)]) for _, g in groups]
             + [t.mean() if method != "degree" else np.nan]
         )
-        if method in ("scale", "degree") or gamma == 4 or (method, gamma) == ("orderwise", 64):
+        if method in ("scale", "degree"):  # the text gives the others in words
             out[f"S5/co/{method}{gamma or ''}/loss"] = f"{relative(d):.1f}"
     columns = [bold(c, 1 if i < 10 else 2) for i, c in enumerate(zip(*cells))]
     body += [panel("Coauthorship", 13)] + [
@@ -74,13 +74,16 @@ def losses():
     ]
     cells = []
     for method in ("scale", "uniform"):
-        d = pick(ci, method, 4.0)
-        cells.append([relative(d[d.split == s]) for s in SPLITS] + [relative(d)])
-        if method == "scale":
-            out["S5/ci/scale/loss"] = f"{relative(d):.1f}"
-    columns = [bold(c, 1) for c in zip(*cells)]
+        d = ci[ci.method == method]
+        if sorted(d.split.unique()) != SPLITS:
+            raise ValueError(f"citations, {method}: incomplete splits")
+        t = clock[(clock.network == "D") & (clock.data != "full") & (clock.method == method)].seconds
+        cells.append([relative(d[d.split == s]) for s in SPLITS] + [relative(d), t.mean()])
+        out[f"S5/ci/{method}/loss"] = f"{relative(d):.1f}"
+    columns = [bold(c, 1 if i < 6 else 2) for i, c in enumerate(zip(*cells))]
     body += [GAP, panel("Citations", 13)] + [
-        row(name, "4", *(c[i] for c in columns), *["---"] * 5) for i, name in enumerate(("SCALE", "Uniform"))
+        row(name, label, *(c[i] for c in columns[:6]), *["---"] * 4, columns[6][i])
+        for i, (name, label) in enumerate((("SCALE", "---"), ("Uniform", "4")))
     ]
     d = pick(co, "scale", None)
     per = [integer(int(d[d.split == s].test.sum())) for s in SPLITS]
@@ -88,7 +91,7 @@ def losses():
         "cscn-loss",
         "tab:cs-loss",
         "Held-out loss as a percentage of the loss under constant probabilities.",
-        "Splits 1--5 each hold out a random tenth of the possible hyperedges. Mean divides the sums over the splits, also by order. Time is the mean fitting time in seconds over the five splits. For citations, $\\gamma$ is the number of draws per present hyperedge in both methods. Bold marks the smallest value in each column.",
+        "Splits 1--5 each hold out a random tenth of the possible hyperedges. Mean divides the sums over the splits, also by order. Time is the mean fitting time in seconds over the five splits. Bold marks the smallest value in each column.",
         "lrrrrrrrrrrrr",
         "& & \\multicolumn{6}{c}{Split} & \\multicolumn{4}{c}{Order} & \\\\\n\\cmidrule(lr){3-8}\\cmidrule(lr){9-12}\nMethod & $\\gamma$ & 1 & 2 & 3 & 4 & 5 & Mean & 2 & 3 & 4 & 5--10 & Time\\\\",
         body,
@@ -123,12 +126,12 @@ def fits():
         body.append(GAP)
         best = f.objective.idxmin()
         out |= {
-            f"S5/{short}/minutes": f"{t[0] / 60:.1f}",
+            f"S5/{short}/{'minutes' if short == 'co' else 'seconds'}": f"{t[0] / (60 if short == 'co' else 1):.1f}",
             f"S5/{short}/best": str(best + 1),
             f"S5/{short}/spread": f"{100 * (f.objective.max() / f.objective.min() - 1):.{3 if short == 'co' else 2}f}",
         }
     u = clock[(clock.network == "D") & (clock.data == "full") & (clock.method == "uniform")].seconds.iloc[0]
-    out["S5/ci/uniform/minutes"] = f"{u / 60:.1f}"
+    out["S5/ci/uniform/seconds"] = f"{u:.1f}"
     write(
         "cscn-fits",
         "tab:cs-time",
@@ -222,7 +225,7 @@ def small():
 
 def shared():
     d = records("shared").set_index("role")
-    out, body = {}, []
+    body = []
     for role, name in (("Z", "Coauthors"), ("U", "Cited authors"), ("V", "Citing authors")):
         s = d.loc[role]
         shares = [100 * s[k] / s.pairs for k in ("small", "all_authors", "all_orders")]
@@ -240,9 +243,6 @@ def shared():
                 f"{larger:.1f}\\%",
             )
         )
-        out |= {f"S5/shared/{role}/{k}": f"{v:.1f}" for k, v in zip(("small", "authors", "orders"), shares)}
-        if role != "Z":  # the text gives the smallest and the largest share
-            out[f"S5/shared/{role}/larger"] = f"{larger:.1f}"
     write(
         "cscn-shared",
         "tab:cs-shared",
@@ -255,16 +255,13 @@ def shared():
         "3.5pt",
         place="!htbp",
     )
-    return out
 
 
-def draws():
-    """Variance of the score from the draws of difference sampling, and likely absent teams of a sampled likelihood."""
-    d, f = records("draws"), records("frequent")
+def frequent():
+    """Likely absent teams of a sampled likelihood."""
+    f = records("frequent")
     f = f[(f.method == "uniform") & (f.gamma == 16) & (f.order == 4)].iloc[0]
     return {
-        "S5/ci/plainlo": f"{100 * d.plain.min():.0f}",
-        "S5/ci/plainhi": f"{100 * d.plain.max():.0f}",
         "S5/frequent/absent": integer(int(f.absent_likely)),
         "S5/frequent/present": integer(int(f.present)),
         "S5/frequent/share": f"{100 * float(f.frequent_share):.0f}",
@@ -392,10 +389,48 @@ def authors():
     return {"S5/authors/hubs": str(int(hub.any(axis=1).sum()))}
 
 
+def directions():
+    """Relative loss of the citation fits in the first split by the number of directions."""
+    d = records("directions")
+    return {f"S5/ci/directions{k}": f"{100 * a / b:.1f}" for k, a, b in zip(d.directions, d.loss, d.constant)}
+
+
+def same():
+    """Neighbors and titles of the same authors in the fits to the small networks and to all authors."""
+    d = pd.concat([records(f"same-{k}-summary") for k in "CD"]).set_index(["role", "fit", "start"])
+    small, fit = records("small"), records("fits")
+    fit = fit[(fit.data == "full") & (fit.method == "scale")]
+    out, body = {}, []
+    for role, name, code, network in (("Z", "Coauthors", "C", "coauthor"), ("U", "Cited authors", "D", "citation"), ("V", "Citing authors", "D", "citation")):
+        own = small[(small.network == code) & (small.method == "Full")].set_index("start")
+        best = {"full": own.loss.idxmin(), "scale": fit[fit.network == network].set_index("start").objective.idxmin() + 1}
+        if role == "Z":  # the text gives the others in words
+            out |= {f"S5/same/{role}/{k}": f"{d.field[role, k, s]:.0f}" for k, s in best.items()}
+        for k, label in (("full", "Full likelihood, small network"), ("scale", "SCALE, all authors")):
+            strong = (lambda v: f"$\\mathbf{{{v}}}$") if k == "scale" else (lambda v: f"${v}$")
+            cells = [strong(f"{d.field[role, k, s]:.1f}") for s in (1, 2, 3)] + [strong(f"{d.titles[role, k, s]:.2f}") for s in (1, 2, 3)]
+            body.append(row(name if k == "full" else "", label, *cells))
+        body.append(GAP)
+    least, most = (getattr(d.xs(k, level="fit").groupby("role")[["field", "titles"]], f)() for k, f in (("scale", "min"), ("full", "max")))
+    if not (least > most).all(axis=None):
+        raise ValueError("the SCALE fits are not the better ones from every start")
+    write(
+        "cscn-same",
+        "tab:cs-same",
+        "The same authors in the fits to the small networks and to all authors.",
+        "Same field is the percentage of the five nearest neighbors in the author's own field, and 19\\% of random pairs are in the same field. Rank correlation is between the closeness of two authors and the similarity of their titles over all pairs. Bold marks the larger value for each role and start.",
+        "llrrrrrr",
+        "& & \\multicolumn{3}{c}{Same field (\\%)} & \\multicolumn{3}{c}{Rank correlation}\\\\\n\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}\nRole & Fit & Start 1 & 2 & 3 & Start 1 & 2 & 3\\\\",
+        body[:-1],
+        place="!htbp",
+    )
+    return out
+
+
 def main():
     out = {}
-    for part in (losses, fits, nested, small, shared, draws, communities, labels, authors):
-        out |= part()
+    for part in (losses, fits, directions, same, nested, small, shared, frequent, communities, labels, authors):
+        out |= part() or {}
     return out
 
 

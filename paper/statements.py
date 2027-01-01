@@ -54,14 +54,14 @@ def everything():
 
 
 # ---------------------------------------------------------------- Sections 1 and 2
-@statement("30{,}045", "only 112 of", "$1.65\\times10^{38}$", "43,950 papers", "from 1 to 97 authors", "97.1\\%",
-           "4,546 authors with at least five papers", "78\\% appear in hyperedges of three or more orders",
+@statement("30{,}045", "only 112 of", "$1.65\\times10^{38}$", "43,950 papers", "from 1 to 97 authors",
+           "78\\% of the 4,546 authors with at least five papers", "appear in hyperedges of three or more orders",
            "only 25,718 present hyperedges", "$4.16\\times10^{40}$ ordered pairs", "only 173,360 are present")
 def network():
     c = counts()
     return (c["authors"] == 30045 and c["present"][10] == 112 and close(c["possible"][10] / 1e38, 1.65, 2)
             and c["papers"] == 43950 and (c["smallest_team"], c["largest_team"]) == (1, 97)
-            and close(100 * c["share_at_most_ten"], 97.1, 1) and c["productive_authors"] == 4546
+            and c["productive_authors"] == 4546
             and close(100 * c["share_three_orders"], 78, 0) and sum(c["present"].values()) == 25718
             and close(c["possible_directed"] / 1e40, 4.16, 2) and c["directed"] == 173360)
 

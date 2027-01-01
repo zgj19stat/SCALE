@@ -2333,45 +2333,22 @@ V5,1,author_ba9f36dd3a31891e,paper_wosx_43271f1ce8e7087d,,Quantifying PQL bias i
 V5,1,author_ba9f36dd3a31891e,paper_wosx_77b1259ff544e1d5,,SEMIPARAMETRIC REGRESSION WITH TIME-DEPENDENT COEFFICIENTS FOR FAILURE TIME DATA ANALYSIS,
 V5,1,author_ba9f36dd3a31891e,paper_wosx_c24d9f08f899ff14,,Semiparametric transformation models with random effects for clustered failure time data,
 V5,1,author_ba9f36dd3a31891e,paper_wosx_edc4f3fa03e61088,,SPATIAL LINEAR MIXED MODELS WITH COVARIATE MEASUREMENT ERRORS,
-V5,2,author_f7cc7c2a371eb4f3,paper_0f461ac17a267c81,10.1093/biostatistics/kxw041,False discovery rates: a new deal,
-V5,2,author_f7cc7c2a371eb4f3,paper_27901ecf99b0c8bc,10.1214/24-aoas1894,"A flexible model for correlated count data, with application to multicondition differential expression analyses of single-cell RNA sequencing data",rna | sequencing | single cell
-V5,2,author_f7cc7c2a371eb4f3,paper_2efae31ee0a1fd8f,10.1214/13-aoas695,Bayesian Methods For Genetic Association Analysis With Heterogeneous Subgroups: From Meta-analyses To Gene-environment Interactions,gene | genetic
-V5,2,author_f7cc7c2a371eb4f3,paper_30a4a632099aaa85,10.1038/ng.2310,Genome-wide efficient mixed-model analysis for association studies,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_317c36b40ed57105,10.1038/nmeth.2848,Efficient multivariate linear mixed model algorithms for genome-wide association studies,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_31904e7a45ed5ccc,10.1038/s41467-018-03621-1,Exploring the phenotypic consequences of tissue specific gene expression variation inferred from GWAS summary statistics,gene | gwas
-V5,2,author_f7cc7c2a371eb4f3,paper_31953c51fb76f721,10.1038/ng.2354,Fast and accurate genotype imputation in genome-wide association studies through pre-phasing,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_34691823d5c12fe7,10.1038/nature07331,Genes mirror geography within Europe,genes
-V5,2,author_f7cc7c2a371eb4f3,paper_4438edb45f0e314b,10.1126/science.1261877,Effect of predicted protein-truncating genetic variants on the human transcriptome,genetic | transcriptome
-V5,2,author_f7cc7c2a371eb4f3,paper_49c46a17999d5ea7,10.1214/11-aoas455,Bayesian Variable Selection Regression For Genome-wide Association Studies And Other Large-scale Problems,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_49d01e1617491e06,10.1214/14-aoas776,Wavelet-based Genetic Association Analysis Of Functional Phenotypes Arising From High-throughput Sequencing Assays,genetic | sequencing
-V5,2,author_f7cc7c2a371eb4f3,paper_4e9325ff5e02cd10,10.1080/10618600.2019.1689985,A Fast Algorithm for Maximum Likelihood Estimation of Mixture Proportions Using Sequential Quadratic Programming,
-V5,2,author_f7cc7c2a371eb4f3,paper_58900f99a09a90f5,10.1038/s41588-020-0644-z,Genetic analyses support the contribution of mRNA N6-methyladenosine (m6A) modification to human disease heritability,genetic
-V5,2,author_f7cc7c2a371eb4f3,paper_603ecf606a133e80,10.1038/nature12508,A statin-dependent QTL for GATM expression is associated with statin-induced myopathy,
-V5,2,author_f7cc7c2a371eb4f3,paper_6225737ff21bcbc2,10.1038/s41588-020-0631-4,Mendelian randomization accounting for correlated and uncorrelated pleiotropic effects using genome-wide summary statistics,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_635ea8ab4b479a3e,10.1214/09-aoas297,Statistical Inference Of Transmission Fidelity Of Dna Methylation Patterns Over Somatic Cell Divisions In Mammals,dna | methylation
-V5,2,author_f7cc7c2a371eb4f3,paper_6459bcb59d803625,10.1126/science.aba3066,The impact of sex on gene expression across human tissues,gene
-V5,2,author_f7cc7c2a371eb4f3,paper_668da22fc8fb4711,10.1038/ng.3464,Visualizing spatial population structure with estimated effective migration surfaces,
-V5,2,author_f7cc7c2a371eb4f3,paper_69a1f65be467e8ee,10.1111/rssb.12388,"A Simple New Approach to Variable Selection in Regression, with Application to Genetic Fine Mapping",genetic
-V5,2,author_f7cc7c2a371eb4f3,paper_69ab3b7aae0e6997,10.1038/s41588-021-00873-4,Separating measurement and expression models clarifies confusion in single-cell RNA sequencing analysis,rna | sequencing | single cell
-V5,2,author_f7cc7c2a371eb4f3,paper_7c9caac2e74539ca,10.1093/biostatistics/kxi042,Probabilistic Segmentation And Intensity Estimation For Microarray Images,microarray
-V5,2,author_f7cc7c2a371eb4f3,paper_7d3018a420b6c7f3,10.1038/nature10808,DNase I sensitivity QTLs are a major determinant of human expression variation,
-V5,2,author_f7cc7c2a371eb4f3,paper_8858104883ccf328,10.1038/s41588-023-01648-9,Adjusting for genetic confounders in transcriptome-wide association studies improves discovery of risk genes of complex traits,genes | genetic | transcriptome
-V5,2,author_f7cc7c2a371eb4f3,paper_967d7db6c324f754,10.1038/s41467-019-11284-9,Detailed modeling of positive selection improves detection of cancer driver genes,genes
-V5,2,author_f7cc7c2a371eb4f3,paper_ac88e2beab54f44b,10.1126/science.1262110,The Genotype-Tissue Expression (GTEx) pilot analysis: Multitissue gene regulation in humans,gene
-V5,2,author_f7cc7c2a371eb4f3,paper_ae4973015239925b,10.1111/j.1541-0420.2009.01270.x,A Likelihood-based Trait-model-free Approach For Linkage Detection Of Binary Trait,
-V5,2,author_f7cc7c2a371eb4f3,paper_b27bccc20cf7686b,10.1126/science.aaz1776,The GTEx Consortium atlas of genetic regulatory effects across human tissues,genetic
-V5,2,author_f7cc7c2a371eb4f3,paper_c6ba037c6a10d2ee,10.1038/s41467-018-06805-x,Large-scale genome-wide enrichment analyses identify new trait-associated genes and pathways across 31 human phenotypes,genes | genome
-V5,2,author_f7cc7c2a371eb4f3,paper_cc7a4d7f5aa54f76,10.1093/biostatistics/kxy029,"Empirical Bayes shrinkage and false discovery rate estimation, allowing for unwanted variation",
-V5,2,author_f7cc7c2a371eb4f3,paper_ccbc9fcb020cac41,10.1038/ng.139,Interpreting principal component analyses of spatial population genetic variation,genetic
-V5,2,author_f7cc7c2a371eb4f3,paper_cd481e1831721fac,10.1214/23-aoas1828,Multiscale Poisson process approaches for detecting and estimating differences from high-throughput sequencing assays,sequencing
-V5,2,author_f7cc7c2a371eb4f3,paper_d1d77aea184fc81c,10.1214/12-aoas568,A Likelihood-based Scoring Method For Peptide Identification Using Mass Spectrometry,
-V5,2,author_f7cc7c2a371eb4f3,paper_db5e7552298f1072,10.1214/10-aoas338,Using Linear Predictors To Impute Allele Frequencies From Summary Or Pooled Genotype Data,
-V5,2,author_f7cc7c2a371eb4f3,paper_dce880fd35b8e9d5,10.1038/s41588-018-0268-8,Flexible statistical methods for estimating and testing effects in genomic studies with multiple conditions,genomic
-V5,2,author_f7cc7c2a371eb4f3,paper_e1312d4f8a3b89dd,10.1214/17-aoas1046,Bayesian large-scale multiple regression with summary statistics from genome-wide association studies,genome
-V5,2,author_f7cc7c2a371eb4f3,paper_f00461acead5b983,10.1214/09-aoas316,A Nested Mixture Model For Protein Identification Using Mass Spectrometry,
-V5,2,author_f7cc7c2a371eb4f3,paper_f2e25d54ff660873,10.1016/j.cell.2021.03.050,Population-scale tissue transcriptomics maps long non-coding RNAs to complex disease,transcriptomics
-V5,2,author_f7cc7c2a371eb4f3,paper_fe77bad54d8a3ce7,10.1038/nature08872,Understanding mechanisms underlying human gene expression variation with RNA sequencing,gene | rna | sequencing
-V5,2,author_f7cc7c2a371eb4f3,paper_final_a2231dc3cd0ee665,10.5705/ss.202018.0345,Unifying and generalizing methods for removing unwanted variation based on negative controls,
+V5,2,author_eab71c438a6effd2,paper_165981a8907a1414,10.1111/biom.12177,Integrative Analysis Of Prognosis Data On Multiple Cancer Subtypes,
+V5,2,author_eab71c438a6effd2,paper_1f228b68a40cc411,10.5705/ss.202019.0425,A Permutation Test for Two-Sample Means and Signal Identification of High-dimensional Data,
+V5,2,author_eab71c438a6effd2,paper_1f5466f14e8c1d45,10.1080/07350015.2023.2191672,Two-Directional Simultaneous Inference for High-Dimensional Models,
+V5,2,author_eab71c438a6effd2,paper_3cbc6f1e6830d48e,10.1111/biom.13744,Functional Data Analysis with Covariate-Dependent Mean and Covariance Structures,
+V5,2,author_eab71c438a6effd2,paper_46c0b99588e3c1bd,10.1080/01621459.2021.1999818,Generalized Factor Model for Ultra-High Dimensional Correlated Variables with Mixed Types,
+V5,2,author_eab71c438a6effd2,paper_4dc06b4e7714ff84,10.1093/biostatistics/kxw001,Canonical variate regression,
+V5,2,author_eab71c438a6effd2,paper_71a8c858a7399aca,10.1093/biostatistics/kxs034,Incorporating Group Correlations In Genome-wide Association Studies Using Smoothed Group Lasso,genome
+V5,2,author_eab71c438a6effd2,paper_7edcfe99b6516312,10.1038/s41467-022-34164-1,Mendelian randomization accounting for complex correlated horizontal pleiotropy while elucidating shared genetic etiology,genetic
+V5,2,author_eab71c438a6effd2,paper_83a6b2012389b0a2,10.1038/s41467-020-17668-6,Testing and controlling for horizontal pleiotropy with probabilistic Mendelian randomization in transcriptome-wide association studies,transcriptome
+V5,2,author_eab71c438a6effd2,paper_91159922e4fa8679,10.5705/ss.202019.0182,REMI: REGRESSION WITH MARGINAL INFORMATION AND ITS APPLICATION IN GENOME-WIDE ASSOCIATION STUDIES,genome
+V5,2,author_eab71c438a6effd2,paper_91e134e99eaf5d02,10.1038/s41467-023-35947-w,"Probabilistic embedding, clustering, and alignment for integrating spatial transcriptomics data with PRECAST",transcriptomics
+V5,2,author_eab71c438a6effd2,paper_a63fbaba7c8aea5f,10.5705/ss.2014.194,Penalized integrative analysis under the accelerated failure time model,
+V5,2,author_eab71c438a6effd2,paper_ae5959a0163986e6,10.5705/ss.202020.0498,BOLT-SSI: A Statistical Approach to Screening Interaction Effects for Ultra-High Dimensional Data,
+V5,2,author_eab71c438a6effd2,paper_b1501cf85e8e4d6f,10.1080/01621459.2021.2016424,A Deep Generative Approach to Conditional Sampling,
+V5,2,author_eab71c438a6effd2,paper_c68493b17fd0b63d,10.1080/10618600.2019.1624365,BIVAS: A Scalable Bayesian Method for Bi-Level Variable Selection With Applications,
+V5,2,author_eab71c438a6effd2,paper_d742185e04e99d17,10.1038/s41467-024-46675-0,Integrative cross-omics and cross-context analysis elucidates molecular links underlying genetic effects on complex traits,genetic
 V6,1,author_8aabdcd10b3a49f8,paper_045e19690188030e,10.1214/009053607000000343,Perturbation Selection And Influence Measures In Local Influence Analysis,
 V6,1,author_8aabdcd10b3a49f8,paper_0d59b9175aec6629,10.1111/j.1541-0420.2009.01274.x,Variable Selection In The Cox Regression Model With Covariates Missing At Random,
 V6,1,author_8aabdcd10b3a49f8,paper_0deb30c806bbb110,10.1080/01621459.2024.2314316,Evaluating Dynamic Conditional Quantile Treatment Effects with Applications in Ridesharing,
@@ -2567,113 +2544,108 @@ V6,2,author_madstat_28529,paper_ea777e30b4747256,10.1214/17-aos1553,Mixture inne
 V6,2,author_madstat_28529,paper_eb6b6ccd382f414b,10.1214/22-ejs2040,Concurrent object regression,
 V6,2,author_madstat_28529,paper_f2b88639521b2c35,10.1080/01621459.2017.1356321,"Dynamic Modeling of Conditional Quantile Trajectories, With Application to Longitudinal Snippet Data",
 V6,2,author_madstat_28529,paper_fc81f3e9b88c5242,10.1214/09-aos786,Empirical Dynamics For Longitudinal Data,
-V7,1,author_ffbc364d3914927d,paper_00fb385f77c302e0,10.1214/009053606000001479,Asymptotic Spectral Theory For Nonlinear Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_0403e4e0401179e6,,Moderate Deviations For Stationary Processes,stationary
-V7,1,author_ffbc364d3914927d,paper_0c7449b796fd306a,10.1214/09-aos789,Simultaneous Nonparametric Inference Of Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_1192f495eefdcb3f,10.5705/ss.2011.212,Portmanteau Test And Simultaneous Inference For Serial Covariances,
-V7,1,author_ffbc364d3914927d,paper_1292e5d201fe89cc,10.1111/j.1467-9868.2007.00594.x,Inference Of Trends In Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_13cb8eda4ac6f67e,10.1093/biomet/asv031,Changepoint Estimation: Another Look At Multiple Testing Problems,
-V7,1,author_ffbc364d3914927d,paper_19e81f479a9793cb,10.1016/j.jeconom.2009.04.007,Nonparametric inference of discretely sampled stable Lévy processes,
-V7,1,author_ffbc364d3914927d,paper_1eee3166853093a5,10.1214/14-aos1299,Time-varying Nonlinear Regression Models: Nonparametric Estimation And Model Selection,
-V7,1,author_ffbc364d3914927d,paper_255df259db2ce18a,10.1214/009053605000000291,On The Bahadur Representation Of Sample Quantiles For Dependent Sequences,
-V7,1,author_ffbc364d3914927d,paper_2a908c1f90eb92ab,10.5705/ss.2012.161,Exact Moderate And Large Deviations For Linear Processes,
-V7,1,author_ffbc364d3914927d,paper_2d07ecf11ee122be,10.1080/07350015.2020.1730857,Dynamic Semiparametric Factor Model With Structural Breaks,
-V7,1,author_ffbc364d3914927d,paper_305343e446a48849,10.1111/j.1467-9868.2010.00743.x,Simultaneous Inference Of Linear Models With Time Varying Coefficients,
-V7,1,author_ffbc364d3914927d,paper_31fddff7f1fa9e74,10.1214/24-aos2451,Change-point analysis with irregular signals,
-V7,1,author_ffbc364d3914927d,paper_33ab2f8fbe5c84cd,10.3150/21-bej1355,Testing and estimation for clustered signals,
-V7,1,author_ffbc364d3914927d,paper_3ba7f0c305b35844,10.1016/j.jeconom.2024.105671,Time-varying multivariate causal processes,
-V7,1,author_ffbc364d3914927d,paper_3f4051b95f774a5b,10.1214/09-aos719,Efficient Estimation Of Copula-based Semiparametric Markov Models,
-V7,1,author_ffbc364d3914927d,paper_424a97a8df09c710,10.1214/20-aos1943,Test for high dimensional covariance matrices,
-V7,1,author_ffbc364d3914927d,paper_4889c630c72fd58f,10.5705/ss.202015.0219,Simultaneous Confidence Bands in Nonlinear Regression Models with Nonstationarity,nonstationarity
-V7,1,author_ffbc364d3914927d,paper_49d486330fa3be0f,10.1080/01621459.2018.1456935,Testing for Trends in High-Dimensional Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_4adb194e1f2d259d,10.1016/j.jmva.2010.09.009,On Linear Models With Long Memory And Heavy-tailed Errors,long memory
-V7,1,author_ffbc364d3914927d,paper_4cc5133db40e9cb5,10.5705/ss.2011.287,Probability And Moment Inequalities Under Dependence,moment inequalities
-V7,1,author_ffbc364d3914927d,paper_50ce0d39ba3e823a,10.1214/11-aos967,Covariance Matrix Estimation For Stationary Time Series,stationary | time series
-V7,1,author_ffbc364d3914927d,paper_5890fde45216e280,10.5705/ss.2008.223,Gaussian Approximations For Non-stationary Multiple Time Series,stationary | time series
-V7,1,author_ffbc364d3914927d,paper_59c9318aef6489a1,10.1214/009053607000000730,On False Discovery Control Under Dependence,
-V7,1,author_ffbc364d3914927d,paper_5fa4cd4ec41a8218,10.1198/jcgs.2009.0001,Quantile Curve Estimation And Visualization For Nonstationary Time Series,nonstationary | time series
-V7,1,author_ffbc364d3914927d,paper_60a2c1db5605a957,10.1214/08-aos636,Local Linear Quantile Estimation For Nonstationary Time Series,nonstationary | time series
-V7,1,author_ffbc364d3914927d,paper_635fde0dbb37c0eb,10.1214/15-aos1429,Self-normalized Cramér-type moderate deviations under dependence,
-V7,1,author_ffbc364d3914927d,paper_6579429e8b087d2f,10.1214/16-ejs1213,Stability and asymptotics for autoregressive processes,autoregressive
-V7,1,author_ffbc364d3914927d,paper_682817d1823c2e00,10.1214/12-aos1010,Inference Of Time-varying Regression Models,
-V7,1,author_ffbc364d3914927d,paper_7d1da13a8ddece41,10.1214/24-aos2436,Gaussian approximation for nonstationary time series with optimal rate and explicit construction,nonstationary | time series
-V7,1,author_ffbc364d3914927d,paper_8b361ce1c418e933,10.1214/07-aos533,Confidence Bands In Nonparametric Time Series Regression,time series
-V7,1,author_ffbc364d3914927d,paper_8cf5e96f78d51ad2,10.1214/17-ejs1326,An asymptotic theory for spectral analysis of random fields,
-V7,1,author_ffbc364d3914927d,paper_91145dd926097ae8,10.1093/biomet/asr017,Testing Parametric Assumptions Of Trends Of A Nonstationary Time Series,nonstationary | time series
-V7,1,author_ffbc364d3914927d,paper_95455dd98fbbd6a4,10.1093/biomet/asad018,√2-estimation for smooth eigenvectors of matrix-valued functions,
-V7,1,author_ffbc364d3914927d,paper_959ca6886601b071,10.3150/17-bej1011,Towards a general theory for nonlinear locally stationary processes,stationary
-V7,1,author_ffbc364d3914927d,paper_99b104da07b36ee8,10.1214/009053606000001406,M-estimation Of Linear Models With Dependent Errors,
-V7,1,author_ffbc364d3914927d,paper_9a793fb6d57d9fca,10.1080/01621459.2021.1933498,Online Covariance Matrix Estimation in Stochastic Gradient Descent,
-V7,1,author_ffbc364d3914927d,paper_9d51046cf889ce21,10.1214/16-aos1512,Gaussian approximation for high dimensional time series,time series
-V7,1,author_ffbc364d3914927d,paper_a0e4b7b244bb12e7,10.3150/21-bej1451,High dimensional generalized linear models for temporal dependent data,
-V7,1,author_ffbc364d3914927d,paper_a381a0d2e70a8765,10.1016/j.jeconom.2021.03.002,Simultaneous inference for time-varying models,
-V7,1,author_ffbc364d3914927d,paper_adb36ed522dcce01,10.1214/20-aos1954,Convergence of covariance and spectral density estimates for high-dimensional locally stationary processes,spectral density | stationary
-V7,1,author_ffbc364d3914927d,paper_ae3716a17f7c3181,10.5705/ss.202022.0358,Simultaneous Inference for Mean Curves of Functional and Longitudinal Data: A Unified Theory,
-V7,1,author_ffbc364d3914927d,paper_bc9e29033a949bfb,10.1080/01621459.2021.1893178,Inference of Breakpoints in High-dimensional Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_c5bb0b84106504ef,10.1093/biomet/asz020,Pearson’s chi-squared statistics: approximation theory and beyond,
-V7,1,author_ffbc364d3914927d,paper_c7b1726bc74d0d51,10.1214/24-aos2360,ℓ2 inference for change points in high-dimensional time series via a Two-Way MOSUM,time series
-V7,1,author_ffbc364d3914927d,paper_d4d8caf829be4963,10.1214/16-ejs1108,Performance bounds for parameter estimates of high-dimensional linear models with correlated errors,
-V7,1,author_ffbc364d3914927d,paper_f4ba7575210e234b,10.1214/13-aos1182,Covariance And Precision Matrix Estimation For High-dimensional Time Series,time series
-V7,1,author_ffbc364d3914927d,paper_f80baa9876da4cd7,10.1093/biomet/asad001,High-dimensional analysis of variance in multivariate linear regression,
-V7,1,author_ffbc364d3914927d,paper_final_6090e019656194a0,10.5705/ss.202017.0303,Optimal Gaussian approximation for multiple time series,time series
-V7,1,author_ffbc364d3914927d,paper_wosx_7fe2f259aa30252f,,BANDING SAMPLE AUTOCOVARIANCE MATRICES OF STATIONARY PROCESSES,stationary
-V7,1,author_ffbc364d3914927d,paper_wosx_c6113b87f3be8def,,Empirical processes of stationary sequences,stationary
-V7,2,author_b1291a151d62725c,paper_09c80c6ba8f7e6a7,10.1080/07350015.2021.2011736,Dynamic Peer Groups of Arbitrage Characteristics,
-V7,2,author_b1291a151d62725c,paper_09ce5a85ea484a50,10.3982/ecta17505,A Re MeDI for Microstructure Noise,
-V7,2,author_b1291a151d62725c,paper_1007a64e0bf89347,10.1093/jrsssa/qnad086,A non-parametric panel model for climate data with seasonal and spatial variation,panel
-V7,2,author_b1291a151d62725c,paper_10bc014afa3b82fb,10.1080/01621459.2017.1302339,Semiparametric Ultra-High Dimensional Model Averaging of Nonlinear Dynamic Time Series,time series
-V7,2,author_b1291a151d62725c,paper_138c303a139b0582,10.1016/j.jeconom.2015.03.003,A semiparametric model for heterogeneous panel data with fixed effects,fixed effects | panel data
-V7,2,author_b1291a151d62725c,paper_1a1f2e8094da42bd,10.1016/j.jeconom.2019.01.016,Efficient estimation of nonparametric regression in the presence of dynamic heteroskedasticity,
-V7,2,author_b1291a151d62725c,paper_23857340d117db0e,10.1080/07350015.2023.2238790,Dynamic Autoregressive Liquidity (DAr LiQ),autoregressive
-V7,2,author_b1291a151d62725c,paper_2682a470e0aad04f,10.1016/j.jeconom.2016.03.001,The cross-quantilogram: Measuring quantile dependence and testing directional predictability between time series,time series
-V7,2,author_b1291a151d62725c,paper_2830cff289bfd392,10.1093/biomet/ast051,Nonparametric Estimation Of A Periodic Sequence In The Presence Of A Smooth Trend,
-V7,2,author_b1291a151d62725c,paper_2c813cfd9414c52b,10.1016/j.jeconom.2017.06.013,Semiparametric identification of the bid–ask spread in extended Roll models,
-V7,2,author_b1291a151d62725c,paper_2c84192560416d2e,10.1016/j.jeconom.2009.08.002,An improved bootstrap test of stochastic dominance,
-V7,2,author_b1291a151d62725c,paper_2ee08d8d6fcb277b,10.1016/j.jeconom.2022.05.002,Testing stochastic dominance with many conditioning variables,
-V7,2,author_b1291a151d62725c,paper_365affc2f45b1f9d,10.1016/j.jeconom.2023.105614,Robust estimation of integrated and spot volatility,volatility
-V7,2,author_b1291a151d62725c,paper_3b74ce9e2beff57f,10.1016/j.jeconom.2020.07.049,When will the Covid-19 pandemic peak?,
-V7,2,author_b1291a151d62725c,paper_42bb31a3ba17daa2,10.1111/j.1468-0262.2007.00787.x,Nonparametric Matching and Efficient Estimators of Homothetically Separable Functions,
-V7,2,author_b1291a151d62725c,paper_46624c12433c31d5,10.1016/j.jeconom.2024.105853,GMM estimation for high-dimensional panel data models,gmm | panel data
-V7,2,author_b1291a151d62725c,paper_47ba8703ae33dd54,10.1016/j.jeconom.2021.07.004,High dimensional semiparametric moment restriction models,moment restriction
-V7,2,author_b1291a151d62725c,paper_489e7ef55b98518d,10.1080/07350015.2021.1981915,A Unified Framework for Specification Tests of Continuous Treatment Effect Models,
-V7,2,author_b1291a151d62725c,paper_5c0eed86a09b1b9d,10.1016/j.jeconom.2019.12.015,A coupled component DCS-EGARCH model for intraday and overnight volatility,volatility
-V7,2,author_b1291a151d62725c,paper_5f39365d2144d22a,10.1016/j.jeconom.2016.05.009,Semiparametric dynamic portfolio choice with multiple conditioning variables,
-V7,2,author_b1291a151d62725c,paper_65ae3048b3fca41e,10.1111/rssa.12933,"Shaoran Li, Oliver Linton and Shuyi Ge's Contribution to the ‘First Discussion Meeting on Statistical Aspects of the Covid-19 Pandemic’",
-V7,2,author_b1291a151d62725c,paper_7438863b0120eda2,10.1093/jrsssb/qkad152,"Yongmiao Hong, Oliver Linton, Jiajing Sun, and Meiting Zhu’s contribution to the Discussion of ‘the Discussion Meeting on Probabilistic and statistical aspects of machine learning’",
-V7,2,author_b1291a151d62725c,paper_7d6045cd53a3f502,10.1016/j.jeconom.2015.12.005,Estimating the quadratic covariation matrix for asynchronously observed high frequency stock returns corrupted by additive measurement error,high frequency
-V7,2,author_b1291a151d62725c,paper_7fabb207f36717e5,10.1016/j.jeconom.2020.03.009,Nonparametric estimation of infinite order regression and its application to the risk-return tradeoff,
-V7,2,author_b1291a151d62725c,paper_842567d82958ac91,10.1016/j.jeconom.2012.05.003,Estimation of semiparametric locally stationary diffusion models,stationary
-V7,2,author_b1291a151d62725c,paper_877f92e5421cac01,10.1016/j.jeconom.2023.105603,Kolmogorov–Smirnov type testing for structural breaks: A new adjusted-range based self-normalization approach,
-V7,2,author_b1291a151d62725c,paper_886d9157bd6c6bc0,10.1016/j.jeconom.2020.12.009,Estimation and inference for the counterfactual distribution and quantile functions in continuous treatment models,
-V7,2,author_b1291a151d62725c,paper_8c43f7eca8db58b2,10.1111/rssb.12523,"Chaohua Dong, Jiti Gao and Oliver Linton’s Contribution to the Discussion of ‘Assumption-Lean Inference for Generalised Linear Model Parameters’ by Vansteelandt and Dukes",
-V7,2,author_b1291a151d62725c,paper_8cdb2244f623b314,10.3150/10-bej260,Nonparametric Regression With Filtered Data,
-V7,2,author_b1291a151d62725c,paper_8ddc0a72db469b1b,10.1198/jbes.2010.07318,Evaluating Value-at-Risk Models via Quantile Regression,
-V7,2,author_b1291a151d62725c,paper_90050a9d88fbe404,10.1016/j.jeconom.2007.01.004,The quantilogram: With an application to evaluating directional predictability,
-V7,2,author_b1291a151d62725c,paper_916e8eb9c69e8af9,10.1016/j.jeconom.2019.04.025,A new semiparametric estimation approach for large dynamic covariance matrices with multiple conditioning variables,
-V7,2,author_b1291a151d62725c,paper_978018d93bc9a07b,10.1111/rssb.12155,Classification of Non-Parametric Regression Functions in Longitudinal Data Models,
-V7,2,author_b1291a151d62725c,paper_9f236bb3c65b3d12,10.1016/j.jeconom.2009.02.006,Consistent estimation of a general nonparametric regression function in time series,time series
-V7,2,author_b1291a151d62725c,paper_a1c30d0709528e70,10.1198/016214506000000717,Comment,
-V7,2,author_b1291a151d62725c,paper_a33043e4af37a66e,10.1214/009053607000000848,Estimation Of A Semiparametric Transformation Model,
-V7,2,author_b1291a151d62725c,paper_a4e989ba2581c16e,10.1016/j.jeconom.2020.04.014,Estimation of a nonparametric model for bond prices from cross-section and time series information,time series
-V7,2,author_b1291a151d62725c,paper_a76c3f0b4dada1ba,10.3982/ecta7432,Efficient Semiparametric Estimation of the Fama-French Model and Extensions,
-V7,2,author_b1291a151d62725c,paper_b5aaaba2c981773a,10.1016/j.jeconom.2010.04.007,Efficient estimation of a multivariate multiplicative volatility model,volatility
-V7,2,author_b1291a151d62725c,paper_b67f1f33bef807cb,10.1016/j.jeconom.2018.05.007,Additive nonparametric models with time variable and both stationary and nonstationary regressors,nonstationary | stationary
-V7,2,author_b1291a151d62725c,paper_c79dc60c32ca4e36,10.1016/j.jeconom.2011.02.015,Annals issue on forecasting—Guest editors’ introduction,
-V7,2,author_b1291a151d62725c,paper_c9ec848eeaaa3b71,10.1016/j.jmva.2013.08.013,Nonparametric Estimation Of Multivariate Elliptic Densities Via Finite Mixture Sieves,
-V7,2,author_b1291a151d62725c,paper_cccccfa15b024107,10.1016/j.jeconom.2020.07.003,Estimation and inference in semiparametric quantile factor models,
-V7,2,author_b1291a151d62725c,paper_ce072a4f7609a33c,10.1016/j.jeconom.2015.02.025,A flexible semiparametric forecasting model for time series,time series
-V7,2,author_b1291a151d62725c,paper_d556d148f8360462,10.1016/j.jeconom.2020.03.024,A weighted sieve estimator for nonparametric time series models with nonstationary variables,nonstationary | time series
-V7,2,author_b1291a151d62725c,paper_dabadeffbdcdcb4b,10.1016/j.jeconom.2008.09.016,Estimating quadratic variation consistently in the presence of endogenous and diurnal measurement error,endogenous
-V7,2,author_b1291a151d62725c,paper_e2537cf62357aea8,10.1016/j.jeconom.2016.02.018,A nonparametric test of a strong leverage hypothesis,
-V7,2,author_b1291a151d62725c,paper_eee5418043af4074,10.1016/j.jeconom.2011.02.008,A semiparametric panel model for unbalanced data with application to climate change in the United Kingdom,panel
-V7,2,author_b1291a151d62725c,paper_f2487ac6608194c1,10.1016/j.jeconom.2022.12.005,Estimation of common factors for microstructure noise and efficient price in a high-frequency dual factor model,high frequency
-V7,2,author_b1291a151d62725c,paper_f3a272eb37ff47e6,10.1016/j.jeconom.2005.01.029,The common and specific components of dynamic volatility,volatility
-V7,2,author_b1291a151d62725c,paper_f53a690a658064f7,10.1111/rssa.12929,"Shuyi Ge, Oliver Linton and Shaoran Li's Contribution to the ‘First Discussion Meeting on Statistical Aspects of the Covid-19 Pandemic’",
-V7,2,author_b1291a151d62725c,paper_f5f10e135acd2064,10.1016/j.jeconom.2019.12.012,Estimation of a multiplicative correlation structure in the large dimensional case,
-V7,2,author_b1291a151d62725c,paper_f7a7406737afd1f8,10.5705/ss.202018.0107,A Simple and Efficient Estimation Method for Models with Nonignorable Missing Data,
-V7,2,author_b1291a151d62725c,paper_fa2fbc7555de8ae8,10.1016/j.jeconom.2007.05.018,Nonparametric transformation to white noise,
-V7,2,author_b1291a151d62725c,paper_fb59b798344c1d49,10.1016/j.jeconom.2006.11.002,A smoothed least squares estimator for threshold regression models,
-V7,2,author_b1291a151d62725c,paper_fe41ae1752819b10,10.1016/j.jeconom.2020.01.020,Multiscale clustering of nonparametric regression curves,
+V7,1,author_c43dd9991531b4c5,paper_00fb385f77c302e0,10.1214/009053606000001479,Asymptotic Spectral Theory For Nonlinear Time Series,time series
+V7,1,author_c43dd9991531b4c5,paper_03c08fd2267b85c2,10.1093/jrsssb/qkad108,Another look at bandwidth-free inference: a sample splitting approach,
+V7,1,author_c43dd9991531b4c5,paper_158e15f548a3830a,10.1016/j.jeconom.2022.09.001,Testing the martingale difference hypothesis in high dimension,
+V7,1,author_c43dd9991531b4c5,paper_160f417e7ef58bc4,10.3150/20-bej1270,Interpoint distance based two sample tests in high dimension,
+V7,1,author_c43dd9991531b4c5,paper_17d9afacfe27418b,10.1214/14-ejs888,A General Approach To The Joint Asymptotic Analysis Of Statistics From Sub-samples,
+V7,1,author_c43dd9991531b4c5,paper_1aeff2de3fd8f942,10.1214/15-ejs1047,Partial Martingale Difference Correlation,
+V7,1,author_c43dd9991531b4c5,paper_20a5578ea7e5756e,10.1016/j.jeconom.2011.01.001,A bootstrap-assisted spectral test of white noise under unknown dependence,
+V7,1,author_c43dd9991531b4c5,paper_2135bf86c3908af6,10.1016/j.jmva.2014.09.017,Nonparametric Functional Central Limit Theorem For Time Series Regression With Application To Self-normalized Confidence Interval,time series
+V7,1,author_c43dd9991531b4c5,paper_29c6ad328ce3e7eb,10.1214/19-aos1934,Distance-based and RKHS-based dependence metrics in high dimension,
+V7,1,author_c43dd9991531b4c5,paper_2b54c14f56abbfcb,,Extended Tapered Block Bootstrap,
+V7,1,author_c43dd9991531b4c5,paper_2c9082b732c53969,10.1080/01621459.2016.1240083,Martingale Difference Divergence Matrix and Its Application to Dimension Reduction for Stationary Multivariate Time Series,stationary | time series
+V7,1,author_c43dd9991531b4c5,paper_373c6cb30c8e73b4,10.1214/19-aos1904,Hypothesis testing for high-dimensional time series via self-normalization,time series
+V7,1,author_c43dd9991531b4c5,paper_420589720d328af3,10.5705/ss.2014.185t,Coverage bound for fixed-b subsampling and generalized subsampling for time series,time series
+V7,1,author_c43dd9991531b4c5,paper_4679a3a57c8a33b4,10.1214/13-aos1113,Fixed-smoothing Asymptotics For Time Series,time series
+V7,1,author_c43dd9991531b4c5,paper_4c7d6ec504be19a4,10.1093/biomet/asz070,Testing conditional mean independence for functional data,
+V7,1,author_c43dd9991531b4c5,paper_4e0b221c13b19ba7,10.1198/jasa.2009.tm08744,The Dependent Wild Bootstrap,
+V7,1,author_c43dd9991531b4c5,paper_4fc1a3549599185e,10.1111/j.1467-9868.2009.00737.x,A Self-normalized Approach To Confidence Interval Construction In Time Series,time series
+V7,1,author_c43dd9991531b4c5,paper_5518e73e92d6b6d8,10.1016/j.jeconom.2020.07.039,Time series analysis of COVID-19 infection curve: A change-point perspective,time series
+V7,1,author_c43dd9991531b4c5,paper_5bb6cb79b681ff6f,10.1214/24-ejs2247,On variance estimation of random forests with Infinite-order U-statistics,
+V7,1,author_c43dd9991531b4c5,paper_60fdebb89a37ee93,10.1111/j.1467-9868.2012.01044.x,Inference For Linear Models With Dependent Errors,
+V7,1,author_c43dd9991531b4c5,paper_632af8f7a8421126,10.1111/rssb.12453,Modelling the COVID-19 Infection Trajectory: A Piecewise Linear Quantile Trend Model,
+V7,1,author_c43dd9991531b4c5,paper_661fba81022b5e3e,10.1080/01621459.2024.2439617,Adaptive Testing for High-Dimensional Data,
+V7,1,author_c43dd9991531b4c5,paper_6a8b0cda5f04c84e,10.1198/jasa.2010.tm10103,Testing For Change Points In Time Series,time series
+V7,1,author_c43dd9991531b4c5,paper_6fe9a6c81d060016,10.5705/ss.2012.321,Fixed-b Asymptotics For Blockwise Empirical Likelihood,
+V7,1,author_c43dd9991531b4c5,paper_7257f892045414ee,10.1111/rssb.12119,On the Coverage Bound Problem of Empirical Likelihood Methods for Time Series,time series
+V7,1,author_c43dd9991531b4c5,paper_7a4167487fbbedff,10.1080/07350015.2021.1889568,Testing for the Martingale Difference Hypothesis in Multivariate Time Series Models,time series
+V7,1,author_c43dd9991531b4c5,paper_7e80d7e04fe167bf,10.5705/ss.202022.0112,Slicing-free Inverse Regression in High-dimensional Sufficient Dimension Reduction,
+V7,1,author_c43dd9991531b4c5,paper_8856ddeb90fd3356,10.1214/23-ejs2185,Change-point inference for high-dimensional heteroscedastic data,
+V7,1,author_c43dd9991531b4c5,paper_9107d8b34e640569,10.5705/ss.202020.0438,Adaptive Change Point Monitoring for High-Dimensional Data,
+V7,1,author_c43dd9991531b4c5,paper_9b0249119f911ec7,10.1111/rssb.12552,Segmenting Time Series via Self-Normalisation,time series
+V7,1,author_c43dd9991531b4c5,paper_9eeed156a2a5093e,10.1016/j.jmva.2022.105114,Robust inference for change points in high dimension,
+V7,1,author_c43dd9991531b4c5,paper_aad3210bd275b5f1,10.1214/11-ejs655,Testing The Structural Stability Of Temporally Dependent Functional Observations And Application To Climate Projections,
+V7,1,author_c43dd9991531b4c5,paper_ad81868c4b7d4a4c,10.1080/07350015.2014.962698,Inference for Time Series Regression Models With Weakly Dependent and Heteroscedastic Errors,time series
+V7,1,author_c43dd9991531b4c5,paper_ae99f5d348124fc4,10.1080/01621459.2021.1884562,Adaptive Inference for Change Points in High-Dimensional Data,
+V7,1,author_c43dd9991531b4c5,paper_b468988906f0e5b9,10.3150/22-bej1567,Dating the break in high-dimensional data,
+V7,1,author_c43dd9991531b4c5,paper_c243243a11531142,10.1111/rssa.12940,"Jiang, Zhao and Shao's reply to the Discussion of ‘The First Discussion Meeting on Statistical Aspects of the Covid-19 Pandemic’",
+V7,1,author_c43dd9991531b4c5,paper_c5af6123a5bac62e,10.1111/j.1467-9868.2012.01037.x,Fixed B Subsampling And The Block Bootstrap: Improved Confidence Sets Based On P-value Calibration,
+V7,1,author_c43dd9991531b4c5,paper_d4e2803356f98f25,10.1093/biomet/asaa036,Envelopes in multivariate regression models with nonlinearity and heteroscedasticity,
+V7,1,author_c43dd9991531b4c5,paper_d7fa7e036364212b,10.1093/biomet/asn067,Confidence Intervals For Spectral Mean And Ratio Statistics,
+V7,1,author_c43dd9991531b4c5,paper_dec46e0ca386b898,10.1080/01621459.2023.2218578,Gaussian Approximation and Spatially Dependent Wild Bootstrap for High-Dimensional Spatial Data,
+V7,1,author_c43dd9991531b4c5,paper_e1a788209e5728bc,10.3150/13-bej592,Two Sample Inference For The Second-order Property Of Temporally Dependent Functional Data,
+V7,1,author_c43dd9991531b4c5,paper_e1ad73fd968fa4d0,10.1080/07350015.2018.1458621,Volatility Martingale Difference Divergence Matrix and Its Application to Dimension Reduction for Multivariate Volatility,volatility
+V7,1,author_c43dd9991531b4c5,paper_e5c974cd538f695a,10.1111/rssb.12259,Testing Mutual Independence in High Dimension via Distance Covariance,
+V7,1,author_c43dd9991531b4c5,paper_e84be9460e3fb07a,10.1214/17-aos1548,Conditional mean and quantile dependence testing in high dimension,
+V7,1,author_c43dd9991531b4c5,paper_f21f372c6e1e4930,10.1214/24-ejs2218,Two-sample and change-point inference for non-Euclidean valued time series,time series
+V7,1,author_c43dd9991531b4c5,paper_f2931d2509233cf0,10.1080/01621459.2014.887012,Martingale Difference Correlation And Its Use In High-dimensional Variable Screening,
+V7,1,author_c43dd9991531b4c5,paper_f7b96a9fccc9ca13,10.1093/biomet/asad069,Testing serial independence of object-valued time series,time series
+V7,1,author_c43dd9991531b4c5,paper_f829f0e5903dbd99,10.1080/01621459.2015.1080709,A Subsampled Double Bootstrap for Massive Data,
+V7,1,author_c43dd9991531b4c5,paper_fe19204392d36d49,10.1214/21-aos2127,Inference for change points in high-dimensional data via selfnormalization,
+V7,1,author_c43dd9991531b4c5,paper_final_ad938b3bd041cbec,10.1080/01621459.2015.1050493,Self-Normalization for Time Series: A Review of Recent Developments,time series
+V7,1,author_c43dd9991531b4c5,paper_wosx_6d6b280454e071b9,,SPATIO-SPECTRAL ANALYSIS OF BRAIN SIGNALS,
+V7,2,author_ffbc364d3914927d,paper_00fb385f77c302e0,10.1214/009053606000001479,Asymptotic Spectral Theory For Nonlinear Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_0403e4e0401179e6,,Moderate Deviations For Stationary Processes,stationary
+V7,2,author_ffbc364d3914927d,paper_0c7449b796fd306a,10.1214/09-aos789,Simultaneous Nonparametric Inference Of Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_1192f495eefdcb3f,10.5705/ss.2011.212,Portmanteau Test And Simultaneous Inference For Serial Covariances,
+V7,2,author_ffbc364d3914927d,paper_1292e5d201fe89cc,10.1111/j.1467-9868.2007.00594.x,Inference Of Trends In Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_13cb8eda4ac6f67e,10.1093/biomet/asv031,Changepoint Estimation: Another Look At Multiple Testing Problems,
+V7,2,author_ffbc364d3914927d,paper_19e81f479a9793cb,10.1016/j.jeconom.2009.04.007,Nonparametric inference of discretely sampled stable Lévy processes,
+V7,2,author_ffbc364d3914927d,paper_1eee3166853093a5,10.1214/14-aos1299,Time-varying Nonlinear Regression Models: Nonparametric Estimation And Model Selection,
+V7,2,author_ffbc364d3914927d,paper_255df259db2ce18a,10.1214/009053605000000291,On The Bahadur Representation Of Sample Quantiles For Dependent Sequences,
+V7,2,author_ffbc364d3914927d,paper_2a908c1f90eb92ab,10.5705/ss.2012.161,Exact Moderate And Large Deviations For Linear Processes,
+V7,2,author_ffbc364d3914927d,paper_2d07ecf11ee122be,10.1080/07350015.2020.1730857,Dynamic Semiparametric Factor Model With Structural Breaks,
+V7,2,author_ffbc364d3914927d,paper_305343e446a48849,10.1111/j.1467-9868.2010.00743.x,Simultaneous Inference Of Linear Models With Time Varying Coefficients,
+V7,2,author_ffbc364d3914927d,paper_31fddff7f1fa9e74,10.1214/24-aos2451,Change-point analysis with irregular signals,
+V7,2,author_ffbc364d3914927d,paper_33ab2f8fbe5c84cd,10.3150/21-bej1355,Testing and estimation for clustered signals,
+V7,2,author_ffbc364d3914927d,paper_3ba7f0c305b35844,10.1016/j.jeconom.2024.105671,Time-varying multivariate causal processes,
+V7,2,author_ffbc364d3914927d,paper_3f4051b95f774a5b,10.1214/09-aos719,Efficient Estimation Of Copula-based Semiparametric Markov Models,
+V7,2,author_ffbc364d3914927d,paper_424a97a8df09c710,10.1214/20-aos1943,Test for high dimensional covariance matrices,
+V7,2,author_ffbc364d3914927d,paper_4889c630c72fd58f,10.5705/ss.202015.0219,Simultaneous Confidence Bands in Nonlinear Regression Models with Nonstationarity,nonstationarity
+V7,2,author_ffbc364d3914927d,paper_49d486330fa3be0f,10.1080/01621459.2018.1456935,Testing for Trends in High-Dimensional Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_4adb194e1f2d259d,10.1016/j.jmva.2010.09.009,On Linear Models With Long Memory And Heavy-tailed Errors,long memory
+V7,2,author_ffbc364d3914927d,paper_4cc5133db40e9cb5,10.5705/ss.2011.287,Probability And Moment Inequalities Under Dependence,moment inequalities
+V7,2,author_ffbc364d3914927d,paper_50ce0d39ba3e823a,10.1214/11-aos967,Covariance Matrix Estimation For Stationary Time Series,stationary | time series
+V7,2,author_ffbc364d3914927d,paper_5890fde45216e280,10.5705/ss.2008.223,Gaussian Approximations For Non-stationary Multiple Time Series,stationary | time series
+V7,2,author_ffbc364d3914927d,paper_59c9318aef6489a1,10.1214/009053607000000730,On False Discovery Control Under Dependence,
+V7,2,author_ffbc364d3914927d,paper_5fa4cd4ec41a8218,10.1198/jcgs.2009.0001,Quantile Curve Estimation And Visualization For Nonstationary Time Series,nonstationary | time series
+V7,2,author_ffbc364d3914927d,paper_60a2c1db5605a957,10.1214/08-aos636,Local Linear Quantile Estimation For Nonstationary Time Series,nonstationary | time series
+V7,2,author_ffbc364d3914927d,paper_635fde0dbb37c0eb,10.1214/15-aos1429,Self-normalized Cramér-type moderate deviations under dependence,
+V7,2,author_ffbc364d3914927d,paper_6579429e8b087d2f,10.1214/16-ejs1213,Stability and asymptotics for autoregressive processes,autoregressive
+V7,2,author_ffbc364d3914927d,paper_682817d1823c2e00,10.1214/12-aos1010,Inference Of Time-varying Regression Models,
+V7,2,author_ffbc364d3914927d,paper_7d1da13a8ddece41,10.1214/24-aos2436,Gaussian approximation for nonstationary time series with optimal rate and explicit construction,nonstationary | time series
+V7,2,author_ffbc364d3914927d,paper_8b361ce1c418e933,10.1214/07-aos533,Confidence Bands In Nonparametric Time Series Regression,time series
+V7,2,author_ffbc364d3914927d,paper_8cf5e96f78d51ad2,10.1214/17-ejs1326,An asymptotic theory for spectral analysis of random fields,
+V7,2,author_ffbc364d3914927d,paper_91145dd926097ae8,10.1093/biomet/asr017,Testing Parametric Assumptions Of Trends Of A Nonstationary Time Series,nonstationary | time series
+V7,2,author_ffbc364d3914927d,paper_95455dd98fbbd6a4,10.1093/biomet/asad018,√2-estimation for smooth eigenvectors of matrix-valued functions,
+V7,2,author_ffbc364d3914927d,paper_959ca6886601b071,10.3150/17-bej1011,Towards a general theory for nonlinear locally stationary processes,stationary
+V7,2,author_ffbc364d3914927d,paper_99b104da07b36ee8,10.1214/009053606000001406,M-estimation Of Linear Models With Dependent Errors,
+V7,2,author_ffbc364d3914927d,paper_9a793fb6d57d9fca,10.1080/01621459.2021.1933498,Online Covariance Matrix Estimation in Stochastic Gradient Descent,
+V7,2,author_ffbc364d3914927d,paper_9d51046cf889ce21,10.1214/16-aos1512,Gaussian approximation for high dimensional time series,time series
+V7,2,author_ffbc364d3914927d,paper_a0e4b7b244bb12e7,10.3150/21-bej1451,High dimensional generalized linear models for temporal dependent data,
+V7,2,author_ffbc364d3914927d,paper_a381a0d2e70a8765,10.1016/j.jeconom.2021.03.002,Simultaneous inference for time-varying models,
+V7,2,author_ffbc364d3914927d,paper_adb36ed522dcce01,10.1214/20-aos1954,Convergence of covariance and spectral density estimates for high-dimensional locally stationary processes,spectral density | stationary
+V7,2,author_ffbc364d3914927d,paper_ae3716a17f7c3181,10.5705/ss.202022.0358,Simultaneous Inference for Mean Curves of Functional and Longitudinal Data: A Unified Theory,
+V7,2,author_ffbc364d3914927d,paper_bc9e29033a949bfb,10.1080/01621459.2021.1893178,Inference of Breakpoints in High-dimensional Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_c5bb0b84106504ef,10.1093/biomet/asz020,Pearson’s chi-squared statistics: approximation theory and beyond,
+V7,2,author_ffbc364d3914927d,paper_c7b1726bc74d0d51,10.1214/24-aos2360,ℓ2 inference for change points in high-dimensional time series via a Two-Way MOSUM,time series
+V7,2,author_ffbc364d3914927d,paper_d4d8caf829be4963,10.1214/16-ejs1108,Performance bounds for parameter estimates of high-dimensional linear models with correlated errors,
+V7,2,author_ffbc364d3914927d,paper_f4ba7575210e234b,10.1214/13-aos1182,Covariance And Precision Matrix Estimation For High-dimensional Time Series,time series
+V7,2,author_ffbc364d3914927d,paper_f80baa9876da4cd7,10.1093/biomet/asad001,High-dimensional analysis of variance in multivariate linear regression,
+V7,2,author_ffbc364d3914927d,paper_final_6090e019656194a0,10.5705/ss.202017.0303,Optimal Gaussian approximation for multiple time series,time series
+V7,2,author_ffbc364d3914927d,paper_wosx_7fe2f259aa30252f,,BANDING SAMPLE AUTOCOVARIANCE MATRICES OF STATIONARY PROCESSES,stationary
+V7,2,author_ffbc364d3914927d,paper_wosx_c6113b87f3be8def,,Empirical processes of stationary sequences,stationary
 V8,1,author_32dcc8d4c53b1e50,paper_1268fc8d36891ff6,10.1016/j.jmva.2015.04.001,Parametric Transformed Fay-herriot Model For Small Area Estimation,small area
 V8,1,author_32dcc8d4c53b1e50,paper_1626411b944614e5,10.1007/s11222-023-10205-7,Adaptation of the tuning parameter in general Bayesian inference with robust divergence,
 V8,1,author_32dcc8d4c53b1e50,paper_176d633a9407bdd6,10.1093/biomet/asz075,Robust empirical Bayes small area estimation with density power divergence,small area
@@ -2891,81 +2863,89 @@ V10,2,author_a9dbf5cba1afced9,paper_e227e36fd39ddf08,10.1111/rssb.12445,Conforma
 V10,2,author_a9dbf5cba1afced9,paper_e4e4f3789356121b,,Power of ordered hypothesis testing,
 V10,2,author_a9dbf5cba1afced9,paper_faaa44f381a35c63,10.1016/j.jeconom.2019.10.014,Overlap in observational studies with high-dimensional covariates,
 V10,2,author_a9dbf5cba1afced9,paper_final_4f06db82b98f104f,10.5705/ss.2014.196t,Functional coefficient moving average model with applications to forecasting Chinese CPI,
-V11,1,author_aa5183757bc46bed,paper_079deb787cd25798,10.1007/s11222-017-9741-y,Adaptive grid semidefinite programming for finding optimal designs,optimal designs
-V11,1,author_aa5183757bc46bed,paper_0976237d7fbf40a7,10.3150/10-bej257,Optimal Designs For Discriminating Between Dose-response Models In Toxicology Studies,optimal designs
-V11,1,author_aa5183757bc46bed,paper_0bcca1b825f4caf9,10.1016/j.jmva.2014.11.006,A Semi-infinite Programming Based Algorithm For Determining T-optimum Designs For Model Discrimination,
-V11,1,author_aa5183757bc46bed,paper_11ee0febd1dd7586,10.1007/s11222-018-9834-2,T-optimal designs for multi-factor polynomial regression models via a semidefinite relaxation method,optimal designs
-V11,1,author_aa5183757bc46bed,paper_2820c60dd1fd1427,10.1002/cjs.11499,CVX‐based algorithms for constructing various optimal regression designs,
-V11,1,author_aa5183757bc46bed,paper_291f2b9627763334,10.1111/rssb.12223,Optimal Group Testing Designs for Estimating Prevalence with Uncertain Testing Errors,
-V11,1,author_aa5183757bc46bed,paper_37b6f803d85ab4b7,10.1198/016214505000000600,Optimal Design For Goodness-of-fit Of The Michaelis-menten Enzyme Kinetic Function,optimal design
-V11,1,author_aa5183757bc46bed,paper_4f5e76cbd00c198d,10.1007/s11222-013-9420-6,A Semi-infinite Programming Based Algorithm For Finding Minimax Optimal Designs For Nonlinear Models,optimal designs
-V11,1,author_aa5183757bc46bed,paper_5a7ddcbddcba1558,10.1007/s11222-022-10168-1,Constructing two-level $$Q_B$$-optimal screening designs using mixed-integer programming and heuristic algorithms,
-V11,1,author_aa5183757bc46bed,paper_5ab79d313a349926,10.1007/s11222-024-10468-8,Optimal designs for nonlinear mixed-effects models using competitive swarm optimizer with mutated agents,optimal designs
-V11,1,author_aa5183757bc46bed,paper_67d970abeb75d473,10.1080/10618600.2018.1476250,Optimal Designs for Multi-Response Nonlinear Regression Models With Several Factors via Semidefinite Programming,optimal designs
-V11,1,author_aa5183757bc46bed,paper_7d5262f9afaf203c,10.1093/biostatistics/kxq044,"Two-dimensional Toxic Dose And Multivariate Logistic Regression, With Application To Decompression Sickness",
-V11,1,author_aa5183757bc46bed,paper_84561d78f0989d9f,10.1016/j.jmva.2018.07.003,D-optimal design for the heteroscedastic Berman model on an arc,optimal design
-V11,1,author_aa5183757bc46bed,paper_89bddf2bcc2cbb4a,10.1214/21-aoas1462,Orthogonal subsampling for big data linear regression,
-V11,1,author_aa5183757bc46bed,paper_938c8b17b14deb7c,10.1111/rssa.12926,"Alex R. Cook, Kwok Pui Choi and Weng Kee Wong's Contribution to the ‘First Discussion Meeting on Statistical Aspects of the COVID-19 Pandemic’",
-V11,1,author_aa5183757bc46bed,paper_a2834194f0e8567b,10.1093/biomet/asx058,Optimal discrimination designs for semiparametric models,
-V11,1,author_aa5183757bc46bed,paper_a6c276f9c6569884,10.3150/08-bej152,Optimal Designs For Dose-finding Experiments In Toxicity Studies,optimal designs
-V11,1,author_aa5183757bc46bed,paper_a80866d60c8f8bae,10.1080/10618600.2022.2104858,Using CVX to Construct Optimal Designs for Biomedical Studies with Multiple Objectives,optimal designs
-V11,1,author_aa5183757bc46bed,paper_a81976c561a910ba,10.1080/10618600.2019.1601097,A Metaheuristic Adaptive Cubature Based Algorithm to Find Bayesian Optimal Designs for Nonlinear Models,optimal designs
-V11,1,author_aa5183757bc46bed,paper_b4be0d0f7f69f35f,10.1007/s11222-014-9466-0,Minimax Optimal Designs Via Particle Swarm Optimization Methods,optimal designs
-V11,1,author_aa5183757bc46bed,paper_cfb9b07fcec8ab3a,10.1111/biom.12904,Varying-Coefficient Semiparametric Model Averaging Prediction,
-V11,1,author_aa5183757bc46bed,paper_d8522ace29d44bd3,10.1093/biomet/asx057,Optimal designs for active controlled dose-finding trials with efficacy-toxicity outcomes,optimal designs
-V11,1,author_aa5183757bc46bed,paper_e464ff4173368db4,10.1080/10618600.2023.2277878,Metaheuristic Solutions to Order-of-Addition Design Problems,
-V11,1,author_aa5183757bc46bed,paper_e6bb752bf59a36d9,10.1007/s11222-019-09867-z,Optimal exact designs of experiments via Mixed Integer Nonlinear Programming,
-V11,1,author_aa5183757bc46bed,paper_f462fd64868b7a85,10.1111/biom.13008,Optimal Design of Multiple-Objective Lot Quality Assurance Sampling (LQAS) Plans,optimal design
-V11,1,author_aa5183757bc46bed,paper_f48cb608ee3efe59,10.1111/biom.12659,Maximin Optimal Designs for Cluster Randomized Trials,optimal designs
-V11,1,author_aa5183757bc46bed,paper_fef965f7b1ab440c,10.1111/rssb.12522,Anna Choi and Weng Kee Wong’s Contribution to the Discussion of ‘Assumption-Lean Inference for Generalised Linear Model Parameters’ by Vansteelandt and Dukes,
-V11,1,author_aa5183757bc46bed,paper_wosx_435727f678e117e9,10.5705/ss.202020.0412,A STATISTICAL APPROACH TO ADAPTIVE PARAMETER TUNING IN NATURE-INSPIRED OPTIMIZATION AND OPTIMAL SEQUENTIAL DESIGN OF DOSE-FINDING TRIALS,
-V11,1,author_aa5183757bc46bed,paper_wosx_9ede8566d91258be,,Optimal designs for parallel models with correlated responses,optimal designs
-V11,1,author_aa5183757bc46bed,paper_wosx_d2c54540d0449862,,Locally <i>D</i>-optimal designs for exponential regression models,optimal designs
-V11,2,author_0909c99385d0ff4f,paper_186b5e4dd635f230,10.1093/biomet/asp058,Construction Of Orthogonal Latin Hypercube Designs,latin hypercube
-V11,2,author_0909c99385d0ff4f,paper_2b5b30a8ec305cd7,10.5705/ss.202017.0075,Construction of orthogonal symmetric Latin hypercube designs,latin hypercube
-V11,2,author_0909c99385d0ff4f,paper_3aeea882368ddb05,10.1214/18-aos1705,Uniform projection designs,
-V11,2,author_0909c99385d0ff4f,paper_3c6179b2bbc3bb7f,10.1002/cjs.11686,Two‐dimensional projection uniformity for space‐filling designs,space filling designs
-V11,2,author_0909c99385d0ff4f,paper_3e0d8e25d647ecbc,10.1080/01621459.2020.1782221,"On Design Orthogonality, Maximin Distance, and Projection Uniformity for Computer Experiments",computer experiments
-V11,2,author_0909c99385d0ff4f,paper_54e64c4d14b55594,10.1002/cjs.11761,A class of space‐filling designs with low‐dimensional stratification and column orthogonality,space filling designs
-V11,2,author_0909c99385d0ff4f,paper_7cf3611e5e5479f8,10.1214/16-ejs1176,Spatial-sign based high-dimensional location test,
-V11,2,author_0909c99385d0ff4f,paper_868174d58f061a50,10.1214/21-aos2159,A new and flexible design construction for orthogonal arrays for modern applications,orthogonal arrays
-V11,2,author_0909c99385d0ff4f,paper_c4bfe18f7815f562,10.1214/14-aos1229,On The Construction Of Nested Space-filling Designs,space filling designs
-V11,2,author_0909c99385d0ff4f,paper_d01534240f711375,10.1214/11-aos877,On Construction Of Optimal Mixed-level Supersaturated Designs,supersaturated designs
-V11,2,author_0909c99385d0ff4f,paper_d3fca2daea6e3588,10.3150/18-bej1049,Construction of marginally coupled designs by subspace theory,
-V11,2,author_0909c99385d0ff4f,paper_db07ed7c872d5767,10.1080/01621459.2016.1159211,A Method of Constructing Space-Filling Orthogonal Designs,orthogonal designs
-V11,2,author_0909c99385d0ff4f,paper_dbc272be6567459b,10.1093/biomet/asu042,Miscellanea Nearly Orthogonal Arrays Mappable Into Fully Orthogonal Arrays,orthogonal arrays
-V11,2,author_0909c99385d0ff4f,paper_e0b78cc8fea7e300,10.1080/10618600.2023.2301093,Group-Orthogonal Subsampling for Hierarchical Data Based on Linear Mixed Models,
-V11,2,author_0909c99385d0ff4f,paper_e9b6b34eafb083e0,10.1093/biomet/asx022,A general rotation method for orthogonal Latin hypercubes,latin hypercubes
-V11,2,author_0909c99385d0ff4f,paper_fcf06769af15e29c,10.5705/ss.202015.0156,ON CONSTRUCTION OF MARGINALLY COUPLED DESIGNS,
-V12,1,author_8d365f628061a278,paper_001ce9f77588c87f,10.1007/s11222-011-9249-9,Simultaneous Model-based Clustering And Visualization In The Fisher Discriminative Subspace,
-V12,1,author_8d365f628061a278,paper_0fd806522643207f,10.1214/18-ejs1450,Bayesian variable selection for globally sparse probabilistic PCA,
-V12,1,author_8d365f628061a278,paper_3dfa6a09897c09ed,10.1007/s11222-023-10265-9,Embedded topics in the stochastic block model,stochastic block model
-V12,1,author_8d365f628061a278,paper_484d0e49df62b517,10.1007/s11222-018-9832-4,The dynamic stochastic topic block model for dynamic networks with textual edges,block model | networks
-V12,1,author_8d365f628061a278,paper_48e1e58e89ae4af7,10.1016/j.jmva.2012.02.012,Theoretical And Practical Considerations On The Convergence Properties Of The Fisher-em Algorithm,
-V12,1,author_8d365f628061a278,paper_5782176d311579ad,10.1007/s11222-022-10098-y,Co-clustering of evolving count matrices with the dynamic latent block model: application to pharmacovigilance,block model
-V12,1,author_8d365f628061a278,paper_580eff5692466392,10.1214/13-aoas691,The Random Subgraph Model For The Analysis Of An Ecclesiastical Network In Merovingian Gaul,
-V12,1,author_8d365f628061a278,paper_5d7102d3afe6eeb3,10.1080/10618600.2020.1739533,Co-Clustering of Ordinal Data via Latent Continuous Random Variables and Not Missing at Random Entries,
-V12,1,author_8d365f628061a278,paper_61a7f3b6cc603006,10.1080/10618600.2024.2319162,A Deep Dynamic Latent Block Model for Co-clustering of Zero-Inflated Data Matrices,block model
-V12,1,author_8d365f628061a278,paper_6fb52b791d69ba7a,10.1007/s11222-024-10467-9,Sparse and geometry-aware generalisation of the mutual information for joint discriminative clustering and feature selection,
-V12,1,author_8d365f628061a278,paper_89859d34a19bb8bd,,Generalised Mutual Information for Discriminative Clustering,
-V12,1,author_8d365f628061a278,paper_928190afdf42a5cd,10.1214/21-aoas1547,Co-clustering of multivariate functional data for the analysis of air pollution in the South of France,
-V12,1,author_8d365f628061a278,paper_bdffc023a99c65cf,10.1007/s11222-016-9713-7,The stochastic topic block model for the clustering of vertices in networks with textual edges,block model | networks
-V12,1,author_8d365f628061a278,paper_d617b407f01ea664,10.1214/15-aoas861,The Discriminative Functional Mixture Model For A Comparative Analysis Of Bike Sharing Systems,
-V12,1,author_8d365f628061a278,paper_d922998d5a0fdc80,10.1016/j.jmva.2015.09.004,Combining a relaxed EM algorithm with Occam’s razor for Bayesian variable selection in high-dimensional regression,
-V12,1,author_8d365f628061a278,paper_e4d9e0cedb0584ad,10.1007/s11222-021-10018-6,A Bayesian Fisher-EM algorithm for discriminative Gaussian subspace clustering,
-V12,1,author_8d365f628061a278,paper_ea170a49975b7265,10.1111/rssc.12260,The Functional Latent Block Model for the Co-Clustering of Electricity Consumption Curves,block model
-V12,1,author_8d365f628061a278,paper_fce8d148b056029e,10.1007/s11222-014-9505-x,Kernel Discriminant Analysis And Clustering With Parsimonious Gaussian Process Models,
-V12,2,author_877cafd1a7011c7d,paper_0fd806522643207f,10.1214/18-ejs1450,Bayesian variable selection for globally sparse probabilistic PCA,
-V12,2,author_877cafd1a7011c7d,paper_3dfa6a09897c09ed,10.1007/s11222-023-10265-9,Embedded topics in the stochastic block model,stochastic block model
-V12,2,author_877cafd1a7011c7d,paper_446e783588a312be,10.1007/s11222-017-9775-1,Multiple change points detection and clustering in dynamic networks,networks
-V12,2,author_877cafd1a7011c7d,paper_484d0e49df62b517,10.1007/s11222-018-9832-4,The dynamic stochastic topic block model for dynamic networks with textual edges,block model | networks
-V12,2,author_877cafd1a7011c7d,paper_4c0ef588178f3079,10.1007/s11222-015-9607-0,Variational Bayes model averaging for graphon functions and motif frequencies inference in W-graph models,graphon
-V12,2,author_877cafd1a7011c7d,paper_580eff5692466392,10.1214/13-aoas691,The Random Subgraph Model For The Analysis Of An Ecclesiastical Network In Merovingian Gaul,
-V12,2,author_877cafd1a7011c7d,paper_5d7102d3afe6eeb3,10.1080/10618600.2020.1739533,Co-Clustering of Ordinal Data via Latent Continuous Random Variables and Not Missing at Random Entries,
-V12,2,author_877cafd1a7011c7d,paper_614b16c1a7d80264,10.1214/10-aoas382,Overlapping Stochastic Block Models With Application To The French Political Blogosphere,stochastic block models
-V12,2,author_877cafd1a7011c7d,paper_69836620cb0f5929,10.1214/14-ejs903,Model Selection In Overlapping Stochastic Block Models,stochastic block models
-V12,2,author_877cafd1a7011c7d,paper_88b1e10dd886d703,10.1214/21-ejs1944,Motif-based tests for bipartite networks,networks
-V12,2,author_877cafd1a7011c7d,paper_bdffc023a99c65cf,10.1007/s11222-016-9713-7,The stochastic topic block model for the clustering of vertices in networks with textual edges,block model | networks
-V12,2,author_877cafd1a7011c7d,paper_c3f3a3f6ce559fa3,10.1080/10618600.2017.1349663,Goodness of Fit of Logistic Regression Models for Random Graphs,random graphs
-V12,2,author_877cafd1a7011c7d,paper_d922998d5a0fdc80,10.1016/j.jmva.2015.09.004,Combining a relaxed EM algorithm with Occam’s razor for Bayesian variable selection in high-dimensional regression,
-V12,2,author_877cafd1a7011c7d,paper_e4d9e0cedb0584ad,10.1007/s11222-021-10018-6,A Bayesian Fisher-EM algorithm for discriminative Gaussian subspace clustering,
+V11,1,author_wosx_e6190731c7eeb72e,paper_009d4ecd3de9f8eb,10.1198/jasa.2009.ap07625,"Active Learning Through Sequential Design, With Applications To Detection Of Money Laundering",
+V11,1,author_wosx_e6190731c7eeb72e,paper_0c46b5b9d6fadd7a,10.1080/01621459.2023.2210803,A Hierarchical Expected Improvement Method for Bayesian Optimization,
+V11,1,author_wosx_e6190731c7eeb72e,paper_12c3e00273e8e3b4,10.1080/10618600.2012.738961,On The Choice Of Nugget In Kriging Modeling For Deterministic Computer Experiments,computer experiments
+V11,1,author_wosx_e6190731c7eeb72e,paper_17ae95abcf036c5c,10.1080/01621459.2019.1699419,Calibration for Computer Experiments With Binary Responses and Application to Cell Adhesion Study,computer experiments
+V11,1,author_wosx_e6190731c7eeb72e,paper_1cf05ca8d191a573,10.1198/016214507000000905,Statistical Modeling And Analysis For Robust Synthesis Of Nanostructures,
+V11,1,author_wosx_e6190731c7eeb72e,paper_2cc8e27307ec066f,10.1214/15-aos1314,Efficient Calibration For Imperfect Computer Models,
+V11,1,author_wosx_e6190731c7eeb72e,paper_30559c1df13932db,10.1214/08-aoas199,G-selc: Optimization By Sequential Elimination Of Level Combinations Using Genetic Algorithms And Gaussian Processes,
+V11,1,author_wosx_e6190731c7eeb72e,paper_35007523dc82e209,10.5705/ss.2014.197,A Skewed Version Of The Robbins-monro-joseph Procedure For Binary Response,
+V11,1,author_wosx_e6190731c7eeb72e,paper_55495d8bebffe011,10.1214/09-aos690,Construction Of Nested Space-filling Designs,space filling designs
+V11,1,author_wosx_e6190731c7eeb72e,paper_5bb7cf2e85072f2c,10.5705/ss.2012.347,General Sliced Latin Hypercube Designs,latin hypercube
+V11,1,author_wosx_e6190731c7eeb72e,paper_5e5d043625c426b5,10.1093/biomet/asn062,Bayesian-inspired Minimum Aberration Two- And Four-level Designs,minimum aberration
+V11,1,author_wosx_e6190731c7eeb72e,paper_5f7bea88625048f3,10.1080/01621459.2019.1604361,A Generalized Gaussian Process Model for Computer Experiments With Binary Time Series,computer experiments
+V11,1,author_wosx_e6190731c7eeb72e,paper_6369970479a5b8fa,10.1093/biomet/ast070,Indicator Functions And The Algebra Of The Linear-quadratic Parameterization,
+V11,1,author_wosx_e6190731c7eeb72e,paper_6c4afe916cf4657f,10.1080/01621459.2021.1987920,Optimal Simulator Selection,
+V11,1,author_wosx_e6190731c7eeb72e,paper_7a9790ef7bfce8df,10.5705/ss.202016.0209,Prediction based on the Kennedy-O’Hagan calibration model: asymptotic consistency and other properties,
+V11,1,author_wosx_e6190731c7eeb72e,paper_7e8cc4ca108ba81b,10.1080/01621459.2013.836973,Hidden Markov Models With Applications In Cell Adhesion Experiments,
+V11,1,author_wosx_e6190731c7eeb72e,paper_92b8ec45744fdc54,10.1093/biomet/asq051,Probability-based Latin Hypercube Designs For Slid-rectangular Regions,latin hypercube
+V11,1,author_wosx_e6190731c7eeb72e,paper_9ad8df53f5f9caa1,10.1214/009053605000000688,Construction Of Optimal Multi-level Supersaturated Designs,supersaturated designs
+V11,1,author_wosx_e6190731c7eeb72e,paper_a0107fbf36a8126c,10.1080/01621459.2018.1448828,cmenet : A New Method for Bi-Level Variable Selection of Conditional Main Effects,
+V11,1,author_wosx_e6190731c7eeb72e,paper_a6386d0c57509498,10.1080/01621459.2014.914441,Post-fisherian Experimentation: From Physical To Virtual,
+V11,1,author_wosx_e6190731c7eeb72e,paper_b3c4bb014e0bc2fc,10.1080/01621459.2019.1598868,On Prediction Properties of Kriging: Uniform Error Bounds and Robustness,
+V11,1,author_wosx_e6190731c7eeb72e,paper_e017c9636e05656e,10.1080/01621459.2017.1409123,An Efficient Surrogate Model for Emulation and Physics Extraction of Large Eddy Simulations,
+V11,1,author_wosx_e6190731c7eeb72e,paper_e6b8059ca660f9f8,10.1111/biom.13448,Varying coefficient frailty models with applications in single molecular experiments,
+V11,1,author_wosx_e6190731c7eeb72e,paper_f0667d52889e252d,10.1198/016214508000000508,Binary Time Series Modeling With Application To Adhesion Frequency Experiments,
+V11,1,author_wosx_e6190731c7eeb72e,paper_f9dd57be1bc4e212,10.1093/biomet/asp044,Sliced Space-filling Designs,space filling designs
+V11,1,author_wosx_e6190731c7eeb72e,paper_final_dad9dcdfa6ddca8a,10.5705/ss.202015.0281,Two-level minimum aberration designs under a conditional model with a pair of conditional and conditioning factors,minimum aberration
+V11,1,author_wosx_e6190731c7eeb72e,paper_wosx_44ba40512b9c1cb9,,NESTED SPACE-FILLING DESIGNS FOR COMPUTER EXPERIMENTS WITH TWO LEVELS OF ACCURACY,computer experiments | space filling designs
+V11,1,author_wosx_e6190731c7eeb72e,paper_wosx_665615eb63455e04,,Structure functions for regular <i>s<SUP>l-m</SUP></i> designs with multiple groups of factors,
+V11,1,author_wosx_e6190731c7eeb72e,paper_wosx_9a2d158f2ff38536,,OPTIMAL BLOCKING AND FOLDOVER PLANS FOR REGULAR TWO-LEVEL DESIGNS,
+V11,1,author_wosx_e6190731c7eeb72e,paper_wosx_ebde2b6ba4ab042a,,Adaptive designs for stochastic root-finding,
+V11,2,author_aa5183757bc46bed,paper_079deb787cd25798,10.1007/s11222-017-9741-y,Adaptive grid semidefinite programming for finding optimal designs,optimal designs
+V11,2,author_aa5183757bc46bed,paper_0976237d7fbf40a7,10.3150/10-bej257,Optimal Designs For Discriminating Between Dose-response Models In Toxicology Studies,optimal designs
+V11,2,author_aa5183757bc46bed,paper_0bcca1b825f4caf9,10.1016/j.jmva.2014.11.006,A Semi-infinite Programming Based Algorithm For Determining T-optimum Designs For Model Discrimination,
+V11,2,author_aa5183757bc46bed,paper_11ee0febd1dd7586,10.1007/s11222-018-9834-2,T-optimal designs for multi-factor polynomial regression models via a semidefinite relaxation method,optimal designs
+V11,2,author_aa5183757bc46bed,paper_2820c60dd1fd1427,10.1002/cjs.11499,CVX‐based algorithms for constructing various optimal regression designs,
+V11,2,author_aa5183757bc46bed,paper_291f2b9627763334,10.1111/rssb.12223,Optimal Group Testing Designs for Estimating Prevalence with Uncertain Testing Errors,
+V11,2,author_aa5183757bc46bed,paper_37b6f803d85ab4b7,10.1198/016214505000000600,Optimal Design For Goodness-of-fit Of The Michaelis-menten Enzyme Kinetic Function,optimal design
+V11,2,author_aa5183757bc46bed,paper_4f5e76cbd00c198d,10.1007/s11222-013-9420-6,A Semi-infinite Programming Based Algorithm For Finding Minimax Optimal Designs For Nonlinear Models,optimal designs
+V11,2,author_aa5183757bc46bed,paper_5a7ddcbddcba1558,10.1007/s11222-022-10168-1,Constructing two-level $$Q_B$$-optimal screening designs using mixed-integer programming and heuristic algorithms,
+V11,2,author_aa5183757bc46bed,paper_5ab79d313a349926,10.1007/s11222-024-10468-8,Optimal designs for nonlinear mixed-effects models using competitive swarm optimizer with mutated agents,optimal designs
+V11,2,author_aa5183757bc46bed,paper_67d970abeb75d473,10.1080/10618600.2018.1476250,Optimal Designs for Multi-Response Nonlinear Regression Models With Several Factors via Semidefinite Programming,optimal designs
+V11,2,author_aa5183757bc46bed,paper_7d5262f9afaf203c,10.1093/biostatistics/kxq044,"Two-dimensional Toxic Dose And Multivariate Logistic Regression, With Application To Decompression Sickness",
+V11,2,author_aa5183757bc46bed,paper_84561d78f0989d9f,10.1016/j.jmva.2018.07.003,D-optimal design for the heteroscedastic Berman model on an arc,optimal design
+V11,2,author_aa5183757bc46bed,paper_89bddf2bcc2cbb4a,10.1214/21-aoas1462,Orthogonal subsampling for big data linear regression,
+V11,2,author_aa5183757bc46bed,paper_938c8b17b14deb7c,10.1111/rssa.12926,"Alex R. Cook, Kwok Pui Choi and Weng Kee Wong's Contribution to the ‘First Discussion Meeting on Statistical Aspects of the COVID-19 Pandemic’",
+V11,2,author_aa5183757bc46bed,paper_a2834194f0e8567b,10.1093/biomet/asx058,Optimal discrimination designs for semiparametric models,
+V11,2,author_aa5183757bc46bed,paper_a6c276f9c6569884,10.3150/08-bej152,Optimal Designs For Dose-finding Experiments In Toxicity Studies,optimal designs
+V11,2,author_aa5183757bc46bed,paper_a80866d60c8f8bae,10.1080/10618600.2022.2104858,Using CVX to Construct Optimal Designs for Biomedical Studies with Multiple Objectives,optimal designs
+V11,2,author_aa5183757bc46bed,paper_a81976c561a910ba,10.1080/10618600.2019.1601097,A Metaheuristic Adaptive Cubature Based Algorithm to Find Bayesian Optimal Designs for Nonlinear Models,optimal designs
+V11,2,author_aa5183757bc46bed,paper_b4be0d0f7f69f35f,10.1007/s11222-014-9466-0,Minimax Optimal Designs Via Particle Swarm Optimization Methods,optimal designs
+V11,2,author_aa5183757bc46bed,paper_cfb9b07fcec8ab3a,10.1111/biom.12904,Varying-Coefficient Semiparametric Model Averaging Prediction,
+V11,2,author_aa5183757bc46bed,paper_d8522ace29d44bd3,10.1093/biomet/asx057,Optimal designs for active controlled dose-finding trials with efficacy-toxicity outcomes,optimal designs
+V11,2,author_aa5183757bc46bed,paper_e464ff4173368db4,10.1080/10618600.2023.2277878,Metaheuristic Solutions to Order-of-Addition Design Problems,
+V11,2,author_aa5183757bc46bed,paper_e6bb752bf59a36d9,10.1007/s11222-019-09867-z,Optimal exact designs of experiments via Mixed Integer Nonlinear Programming,
+V11,2,author_aa5183757bc46bed,paper_f462fd64868b7a85,10.1111/biom.13008,Optimal Design of Multiple-Objective Lot Quality Assurance Sampling (LQAS) Plans,optimal design
+V11,2,author_aa5183757bc46bed,paper_f48cb608ee3efe59,10.1111/biom.12659,Maximin Optimal Designs for Cluster Randomized Trials,optimal designs
+V11,2,author_aa5183757bc46bed,paper_fef965f7b1ab440c,10.1111/rssb.12522,Anna Choi and Weng Kee Wong’s Contribution to the Discussion of ‘Assumption-Lean Inference for Generalised Linear Model Parameters’ by Vansteelandt and Dukes,
+V11,2,author_aa5183757bc46bed,paper_wosx_435727f678e117e9,10.5705/ss.202020.0412,A STATISTICAL APPROACH TO ADAPTIVE PARAMETER TUNING IN NATURE-INSPIRED OPTIMIZATION AND OPTIMAL SEQUENTIAL DESIGN OF DOSE-FINDING TRIALS,
+V11,2,author_aa5183757bc46bed,paper_wosx_9ede8566d91258be,,Optimal designs for parallel models with correlated responses,optimal designs
+V11,2,author_aa5183757bc46bed,paper_wosx_d2c54540d0449862,,Locally <i>D</i>-optimal designs for exponential regression models,optimal designs
+V12,1,author_5acb3269048877f9,paper_1577b02665ba13b6,10.1093/biomet/asy071,The debiased Whittle likelihood,
+V12,1,author_5acb3269048877f9,paper_1986be73fbe5f4e2,10.1111/rssc.12112,Lagrangian Time Series Models for Ocean Surface Drifter Trajectories,
+V12,1,author_5acb3269048877f9,paper_2290d189fb191964,10.1080/01621459.2020.1763803,Modeling Network Populations via Graph Distances,
+V12,1,author_5acb3269048877f9,paper_9f23b21a714fd999,10.1093/biomet/asab057,Local linear graphon estimation using covariates,graphon
+V12,1,author_5acb3269048877f9,paper_b0c6dac27d440f77,10.1093/jrsssa/qnad028,Networks with correlated edge processes,networks
+V12,1,author_5acb3269048877f9,paper_d87ad132c682a520,10.1111/rssb.12539,The Debiased Spatial Whittle Likelihood,
+V12,1,author_5acb3269048877f9,paper_fd126311875406a1,10.1111/rssc.12281,Detecting Multivariate Interactions in Spatial Point Patterns with Gibbs Models and Variable Selection,
+V12,1,author_5acb3269048877f9,paper_fe2fae1604cbb8b8,10.3150/24-bej1740,Tractably modelling dependence in networks beyond exchangeability,networks
+V12,2,author_8d365f628061a278,paper_001ce9f77588c87f,10.1007/s11222-011-9249-9,Simultaneous Model-based Clustering And Visualization In The Fisher Discriminative Subspace,
+V12,2,author_8d365f628061a278,paper_0fd806522643207f,10.1214/18-ejs1450,Bayesian variable selection for globally sparse probabilistic PCA,
+V12,2,author_8d365f628061a278,paper_3dfa6a09897c09ed,10.1007/s11222-023-10265-9,Embedded topics in the stochastic block model,stochastic block model
+V12,2,author_8d365f628061a278,paper_484d0e49df62b517,10.1007/s11222-018-9832-4,The dynamic stochastic topic block model for dynamic networks with textual edges,block model | networks
+V12,2,author_8d365f628061a278,paper_48e1e58e89ae4af7,10.1016/j.jmva.2012.02.012,Theoretical And Practical Considerations On The Convergence Properties Of The Fisher-em Algorithm,
+V12,2,author_8d365f628061a278,paper_5782176d311579ad,10.1007/s11222-022-10098-y,Co-clustering of evolving count matrices with the dynamic latent block model: application to pharmacovigilance,block model
+V12,2,author_8d365f628061a278,paper_580eff5692466392,10.1214/13-aoas691,The Random Subgraph Model For The Analysis Of An Ecclesiastical Network In Merovingian Gaul,
+V12,2,author_8d365f628061a278,paper_5d7102d3afe6eeb3,10.1080/10618600.2020.1739533,Co-Clustering of Ordinal Data via Latent Continuous Random Variables and Not Missing at Random Entries,
+V12,2,author_8d365f628061a278,paper_61a7f3b6cc603006,10.1080/10618600.2024.2319162,A Deep Dynamic Latent Block Model for Co-clustering of Zero-Inflated Data Matrices,block model
+V12,2,author_8d365f628061a278,paper_6fb52b791d69ba7a,10.1007/s11222-024-10467-9,Sparse and geometry-aware generalisation of the mutual information for joint discriminative clustering and feature selection,
+V12,2,author_8d365f628061a278,paper_89859d34a19bb8bd,,Generalised Mutual Information for Discriminative Clustering,
+V12,2,author_8d365f628061a278,paper_928190afdf42a5cd,10.1214/21-aoas1547,Co-clustering of multivariate functional data for the analysis of air pollution in the South of France,
+V12,2,author_8d365f628061a278,paper_bdffc023a99c65cf,10.1007/s11222-016-9713-7,The stochastic topic block model for the clustering of vertices in networks with textual edges,block model | networks
+V12,2,author_8d365f628061a278,paper_d617b407f01ea664,10.1214/15-aoas861,The Discriminative Functional Mixture Model For A Comparative Analysis Of Bike Sharing Systems,
+V12,2,author_8d365f628061a278,paper_d922998d5a0fdc80,10.1016/j.jmva.2015.09.004,Combining a relaxed EM algorithm with Occam’s razor for Bayesian variable selection in high-dimensional regression,
+V12,2,author_8d365f628061a278,paper_e4d9e0cedb0584ad,10.1007/s11222-021-10018-6,A Bayesian Fisher-EM algorithm for discriminative Gaussian subspace clustering,
+V12,2,author_8d365f628061a278,paper_ea170a49975b7265,10.1111/rssc.12260,The Functional Latent Block Model for the Co-Clustering of Electricity Consumption Curves,block model
+V12,2,author_8d365f628061a278,paper_fce8d148b056029e,10.1007/s11222-014-9505-x,Kernel Discriminant Analysis And Clustering With Parsimonious Gaussian Process Models,

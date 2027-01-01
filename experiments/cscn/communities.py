@@ -4,7 +4,8 @@
     python -m experiments.cscn.communities D
 
 Every present hyperedge links its authors (C) or the authors on its two sides (D). Its weight is
-sigmoid(interaction)/(m-1) or sigmoid(interaction)/(ab), at the fitted positions. One run of the Leiden
+sigmoid(interaction)/(m-1) or sigmoid(interaction)/(ab), at the fitted positions. For citations the interaction
+is the log odds without the intercept and without the activities. One run of the Leiden
 algorithm depends on the random order of the vertices. We therefore run it with many seeds, keep the links
 whose endpoints share a community in at least half of the runs, multiply their weights by that share, and
 repeat until all runs agree. Authors without a stable place in a large community end in small ones.
@@ -16,6 +17,7 @@ partition from the start with the smallest objective.
 
 import argparse, json, random
 from itertools import combinations
+from multiprocessing import Pool
 
 import igraph as ig
 import numpy as np
@@ -25,6 +27,7 @@ from scipy.special import expit
 from sklearn.metrics import adjusted_rand_score
 
 from experiments.cscn import graphs
+from experiments.cscn.citation_fit import BASIS
 
 RESOLUTION = dict(C=0.3, D=1.0)
 SHARE = 0.01
@@ -40,7 +43,8 @@ def links(graph, z=None):
             pairs = [(i, j) for i in range(k[0]) for j in range(k[0], sum(k))]
             scale = k[0] * k[1]
             if z is not None:
-                w = expit(np.prod(z[E], axis=1).sum(1) / np.sqrt(sum(k)))
+                x = z[E].sum(1) @ BASIS[:, 1:].T
+                w = expit(np.logaddexp.reduce(x, axis=1) - np.log(len(BASIS)))
         else:
             pairs = list(combinations(range(k), 2))
             scale = k - 1
@@ -101,11 +105,9 @@ def ordered(p, active):
 
 
 def positions(kind, start):
-    f = np.load(
-        graphs.OUT / (f"coauthor-full-scale-{start}-4.npz" if kind == "C" else f"citation-full-{start}-4.npz")
-    )
+    f = np.load(graphs.OUT / f"{'coauthor' if kind == 'C' else 'citation'}-full-scale-{start}-4.npz")
     info = json.loads(str(f["info"]))
-    return (f["theta"][:, 1:] if kind == "C" else f["w"]), float(
+    return f["theta"][:, 1:], float(
         info["penalized"] if "penalized" in info else info["objective"]
     )
 
@@ -115,6 +117,7 @@ def main():
     p.add_argument("kind", choices="CD")
     p.add_argument("--starts", type=int, nargs="+", default=[0, 1, 2])
     p.add_argument("--runs", type=int, default=60)
+    p.add_argument("--processes", type=int, default=4)
     a = p.parse_args()
     graph = graphs.source(a.kind)
     N = (1 + graph.directed) * graph.n
@@ -125,10 +128,16 @@ def main():
         active[np.unique(E)] = True
     sources = {"flat": None} | {f"start{s}": positions(a.kind, s) for s in a.starts}
     best = min((s for s in sources if s != "flat"), key=lambda s: sources[s][1])
-    for name, z in sources.items():
-        M = links(graph, None if z is None else z[0])
-        for block in (0, 1):
-            q, first, rounds = consensus(M, block, a.runs, res)
+    weights = {name: links(graph, None if z is None else z[0]) for name, z in sources.items()}
+    with Pool(a.processes) as pool:
+        jobs = {
+            (name, block): pool.apply_async(consensus, (weights[name], block, a.runs, res))
+            for name in sources
+            for block in (0, 1)
+        }
+        for (name, block), job in jobs.items():
+            z = sources[name]
+            q, first, rounds = job.get()
             q = ordered(q, active)
             parts[f"{name}_{block}"] = q
             size = np.bincount(q)[1:]

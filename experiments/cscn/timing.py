@@ -17,7 +17,7 @@ import csv
 import numpy as np
 
 from experiments.cscn import citation_fit, coauthor_fit, graphs
-from scale import difference_tensor as T
+from scale import tensor
 from scale.direct import fit
 from scale.kernels import compile_kernels
 
@@ -61,21 +61,14 @@ def coauthors(data, method, gamma, start):
 
 def citations(data, method, gamma, start):
     mask, graph, fraction = load("D", data)
-    w = np.abs(
-        graphs.initialize(graph)[:, 1:]
-        if not start
-        else np.random.default_rng(start).normal(0.3, 0.2, (2 * graph.n, 2))
-    )
-    o = graph.observed
-    mellin = T.Mellin()
-    warm = {k: v[:50] for k, v in o.items()}
-    T.fit_tensor(warm, graph.n, w, 1, 1.0, first=1, steps=1, mellin=mellin)
-    citation_fit.fit_uniform(warm, graph.n, w, 1, 1.0, steps=1)
+    theta = citation_fit.starting(graph, start)
+    o = {k: np.asarray(v) for k, v in graph.observed.items() if len(v)}
+    citation_fit.warm(o, graph.n, theta)
     if method == "scale":
-        return T.fit_tensor(o, graph.n, w, graphs.SEED, gamma, steps=6000, mellin=mellin, fraction=fraction)[
-            1
-        ]
-    return citation_fit.fit_uniform(o, graph.n, w, graphs.SEED, gamma, mask, fraction, 6000)[1]
+        return tensor.fit(o, graph.n, theta, citation_fit.BASIS, fraction=fraction)[2]
+    return tensor.fit_uniform(
+        o, graph.n, theta, graphs.SEED, gamma, citation_fit.BASIS, mask=mask, fraction=fraction
+    )[2]
 
 
 def main():
@@ -86,6 +79,7 @@ def main():
     plan = [(kind, "full", "scale", 4.0, start) for start in range(3) for kind in "CD"]
     plan += [("D", "full", "uniform", 4.0, 0), ("C", "full", "uniform", 4.0, 0), ("C", "full", "orderwise", 4.0, 0)]
     plan += [("C", split, *method, 0) for split in SPLITS for method in [("scale", 4.0), *sampled]]
+    plan += [("D", split, method, 4.0, 0) for split in SPLITS for method in ("scale", "uniform")]
     path = graphs.OUT / "timing.csv"
     for kind, data, method, gamma, start in plan:
         if data not in chosen:
@@ -94,8 +88,7 @@ def main():
         if path.exists() and any(all(line[k] == str(v) for k, v in setting.items()) for line in csv.DictReader(open(path))):
             continue
         info = (coauthors if kind == "C" else citations)(data, method, gamma, start)
-        iterations = sum(t["iterations"] for t in info["trace"]) if "trace" in info else info["iterations"]
-        row = setting | dict(seconds=info["seconds"], iterations=iterations, objective=info["objective"])
+        row = setting | dict(seconds=info["seconds"], iterations=info["iterations"], objective=info["objective"])
         print(row, flush=True)
         new = not path.exists()
         with open(path, "a", newline="") as f:

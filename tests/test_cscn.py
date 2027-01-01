@@ -3,19 +3,19 @@ from itertools import combinations
 import unittest
 
 import numpy as np
+from scipy.optimize import brentq
 from scipy.special import expit
 
 from experiments.cscn import graphs
-from experiments.cscn.citation_fit import normalizer
+from experiments.cscn.citation_fit import BASIS, held_out
 from experiments.cscn.coauthor_fit import sums
 from experiments.cscn.communities import consensus, links, ordered
 from experiments.cscn.corpus import h_index
 from experiments.cscn.maps import robust
-from experiments.cscn.nested import moments, restrict
+from experiments.cscn.nested import restrict
 from experiments.cscn.shared import contacts
 from experiments.cscn.small import EnumeratedCitations, EnumeratedTeams
 from experiments.cscn.themes import match, name, topics, verify
-from scale import difference_tensor as T
 from scale.likelihood import INNER, scores
 
 N = 9
@@ -55,21 +55,19 @@ class LikelihoodTests(unittest.TestCase):
     def test_enumerated_citations(self):
         keys = [(1, 1), (1, 2), (2, 1), (2, 2)]
         observed = {k: citations(*k)[self.rng.choice(len(citations(*k)), 6, replace=False)] for k in keys}
+        x = np.r_[self.rng.normal(0, .5, 6 * N), -4., -5.5, -5.5, -6.]
+        y = x[:6 * N].reshape(-1, 3)
+
+        def odds(k, E):
+            return np.exp(x[6 * N + keys.index(k)]) * np.exp(y @ BASIS.T)[E].prod(1).sum(1)
+
+        expected = .5 * np.square(y).sum()
+        for k in keys:
+            expected += np.log1p(odds(k, citations(*k))).sum() - np.log(odds(k, observed[k])).sum()
         function = EnumeratedCitations(N, observed)
-        x = np.r_[np.abs(self.rng.normal(.4, .4, 4 * N)), -2., self.rng.normal(0, .3, function.base.xmat.shape[1] - 1 + 4)]
-        w, beta, d = function.base.unpack(x)
-        b = function.base.xmat @ beta + d - function.base.log_n
-        expected = .5 * (np.square(w).sum() + np.square(beta[1:]).sum() + np.square(d).sum())
-
-        def probability(k, E, i):
-            return expit(b[i]) * expit(np.prod(w[E], axis=1).sum(1) / sum(k)**.5)
-
-        for i, k in enumerate(function.base.keys):
-            p, q = probability(k, citations(*k), i), probability(k, observed[k], i)
-            expected += -np.log1p(-p).sum() - np.log(q / (1 - q)).sum()
         value, gradient = function(x)
-        self.assertAlmostEqual(value, expected, places=8)
-        for i in (0, 11, 20, 35, 36, 38, 41):
+        self.assertAlmostEqual(value / expected, 1., places=9)
+        for i in (0, 11, 20, 35, 53, 54, 56, 57):
             self.assertAlmostEqual(gradient[i], slope(function, x, 1e-5 * np.eye(len(x))[i]), places=5)
 
     def test_sum_over_possible_teams(self):
@@ -82,17 +80,18 @@ class LikelihoodTests(unittest.TestCase):
             self.assertAlmostEqual(total / np.logaddexp(0, beta + eta).sum(), 1., places=4)
             self.assertAlmostEqual(sums(th, m, count, beta - 1.)[1] / np.logaddexp(0, eta + beta - 1.).sum(), 1., places=4)
 
-    def test_citation_sums(self):
-        w = np.abs(self.rng.normal(.5, .4, (2 * N, 2)))
-        found = moments(w[:N], w[N:])
-        observed = {k: citations(*k)[:4] for k in ((1, 1), (1, 2), (2, 1), (2, 2))}
-        b = np.array([-3., -3.5, -3.5, -4.])
-        total, error = normalizer(N, w, b, observed, 400., 3, T.Mellin())
-        for i, k in enumerate(sorted(observed)):
-            p = expit(np.prod(w[citations(*k)], axis=1).sum(1) / sum(k)**.5)
-            np.testing.assert_allclose(found[i], [(p**q).sum() for q in range(1, 5)], rtol=1e-10)
-            exact = -np.log1p(-expit(b[i]) * p).sum()
-            self.assertLess(abs(total[i] - exact), 5 * error[i] + 1e-9)
+    def test_held_out_citations(self):
+        """One tenth of the sum over all possible citations minus the log odds of the held-out ones, with calibrated intercepts."""
+        x = self.rng.normal(0, .5, (2 * N, 3))
+        train = {k: citations(*k)[:7] for k in ((1, 1), (1, 2), (2, 2))}
+        test = {k: citations(*k)[7:9] for k in train}
+        for row in held_out(N, x, train, test):
+            k = row["tail"], row["head"]
+            s = np.log(np.exp(x @ BASIS.T)[citations(*k)].prod(1).sum(1))
+            b = brentq(lambda b: expit(b + s).sum() - 7 / .9, -30, 30)
+            self.assertAlmostEqual(row["loss"], .1 * np.logaddexp(0, b + s).sum() - (b + s[7:9]).sum(), places=7)
+            q = 7 / .9 / len(s)
+            self.assertAlmostEqual(row["constant"], -2 * np.log(q) + .1 * len(s) * q, places=9)
 
 
 class SplitTests(unittest.TestCase):

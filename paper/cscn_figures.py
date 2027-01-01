@@ -16,7 +16,6 @@ from matplotlib import use
 
 use("Agg")
 import matplotlib as mpl
-import matplotlib.ticker
 import matplotlib.pyplot as plt
 from matplotlib.collections import LineCollection
 from matplotlib.colors import to_rgb
@@ -36,6 +35,8 @@ STYLE = {
 ink = "#132D40"
 mute = "#476173"
 light = "#BCCBD4"
+LEAST = dict(Z=5, U=20, V=20)  # distinct teams or citations of the other authors in the maps
+FIT = dict(full=("Full likelihood, {} authors", "#A3572A"), scale=("SCALE, 30,045 authors", "#19636D"))
 hair = "#D5DFE4"
 chalk = "#F4F7F8"
 # A color key is local to a network, shared across both citation roles.
@@ -65,7 +66,7 @@ dc = [
     "#7353AF",
     "#1986AC",
     "#D55328",
-    "#8B5A3C",
+    "#4A5157",
     "#407F8B",
     "#91613D",
     "#696A9C",
@@ -124,21 +125,11 @@ def head(a, i, y, title, note):
     tx(a, 992, y, note, 12, mute, False, "right")
 
 
-METHOD = dict(
-    scale=("SCALE", "#19636D", "o"),
-    orderwise=("Order-by-order", "#C07F12", "v"),
-    uniform=("Uniform", "#AB3456", "s"),
-)
-
-
 def axes(fig, H, x, y, w, h):
-    """Axes at drawing coordinates (x, y) of the upper left corner."""
-    ax = fig.add_axes([x / 1000, 1 - (y + h) / H, w / 1000, h / H])
-    ax.spines[["top", "right"]].set_visible(False)
-    ax.spines[["left", "bottom"]].set_color(mute)
-    ax.tick_params(labelsize=11, color=mute, labelcolor=ink, length=4)
-    ax.grid(axis="y", color="#E6ECEF", lw=0.8)
-    ax.set_axisbelow(True)
+    """Axes of a map at drawing coordinates (x, y) of the upper left corner."""
+    ax = fig.add_axes([x / 1000, 1 - (y + h) / H, w / 1000, h / H], facecolor="#F6F9FA")
+    ax.spines[:].set_visible(False)
+    ax.set(xticks=[], yticks=[])
     return ax
 
 
@@ -153,108 +144,6 @@ def names(hubs, role, group):
     short = here.name.str.split(" [", regex=False).str[0]
     rows = here[here.group == group].sort_values("rank")
     return [r["name"] if (short == short[j]).sum() > 1 else short[j] for j, r in rows.iterrows()]
-
-
-def tradeoff(ax):
-    """Mean fitting time and relative loss over the splits, for increasing numbers of draws."""
-    d = pd.read_csv(RESULTS / "coauthor-loss.csv")
-    d = d[d.method.isin(METHOD)].fillna({"gamma": 0}).groupby(["method", "gamma"])[["loss", "constant"]].sum()
-    t = pd.read_csv(RESULTS / "timing.csv")
-    t = t[(t.network == "C") & (t.data != "full")]
-    t.loc[t.method == "scale", "gamma"] = 0
-    d["seconds"] = t.groupby(["method", "gamma"]).seconds.mean()
-    d["value"] = 100 * d.loss / d.constant
-    d = d.reset_index()
-    ax.axhline(100, color=mute, lw=1, ls=(0, (4, 3)), zorder=1)
-    for k in ("uniform", "orderwise", "scale"):
-        q = d[d.method == k].sort_values("gamma")
-        label, color, marker = METHOD[k]
-        ax.plot(
-            q.seconds,
-            q.value,
-            color=color,
-            marker=marker,
-            ms=8 if k != "scale" else 10,
-            lw=1.7,
-            mec="white",
-            mew=1,
-            zorder=4,
-        )
-        for r in q.itertuples():
-            if k != "scale":
-                ax.annotate(
-                    f"{r.gamma:g}",
-                    (r.seconds, r.value),
-                    xytext=((-9, 0) if r.value < 99 else (0, 11)) if k == "uniform" else (0, -15),
-                    textcoords="offset points",
-                    ha="right" if k == "uniform" and r.value < 99 else "center",
-                    va="center",
-                    fontsize=10.5,
-                    color=mute,
-                )
-        at = q.iloc[0 if k == "uniform" else -1]
-        ax.annotate(
-            label,
-            (at.seconds, at.value),
-            xytext=dict(uniform=(9, 0), orderwise=(-2, 12), scale=(-11, 0))[k],
-            textcoords="offset points",
-            ha=dict(uniform="left", orderwise="left", scale="right")[k],
-            va="center",
-            fontsize=11.5,
-            color=dark(color),
-            weight="bold",
-        )
-    lo, hi = d.seconds.min(), d.seconds.max()
-    ax.set_xscale("log")
-    ax.set_xlim(lo / 1.6, hi * 1.6)
-    ticks = [t for t in (3, 10, 30, 100, 300, 1000) if lo / 1.6 < t < hi * 1.6]
-    ax.set_xticks(ticks, [f"{t:,}" for t in ticks])
-    ax.minorticks_off()
-    ax.annotate(
-        "Constant probabilities",
-        (1, 100),
-        xycoords=("axes fraction", "data"),
-        xytext=(-2, -9),
-        textcoords="offset points",
-        ha="right",
-        va="center",
-        fontsize=10.5,
-        color=mute,
-    )
-    ax.set_yticks(range(85, 101, 5))
-    ax.set_ylim(84, 102)
-    return d
-
-
-def nested(ax):
-    """Relative loss for teams of two to four among the 400 authors, one thin line per split."""
-    d = pd.read_csv(RESULTS / "nested.csv")
-    d = (
-        d[(d.network == "C") & (d.target == "small")]
-        .groupby("split")[["constant", "small", "authors", "orders"]]
-        .sum()
-    )
-    cols = ["small", "authors", "orders"]
-    for _, r in (100 * d[cols].div(d.constant, axis=0)).iterrows():
-        ax.plot(range(3), r, color="#9DB4BF", lw=1, zorder=2)
-    y = 100 * d[cols].sum() / d.constant.sum()
-    ax.plot(range(3), y, color=METHOD["scale"][1], marker="o", ms=9, lw=2.2, mec="white", mew=1, zorder=4)
-    for i, v in enumerate(y):
-        ax.annotate(
-            f"{v:.1f}",
-            (i, v),
-            xytext=(0, 13),
-            textcoords="offset points",
-            ha="center",
-            va="center",
-            fontsize=11,
-            color=dark(METHOD["scale"][1]),
-            weight="bold",
-            bbox=dict(fc="white", ec="none", pad=0.8, alpha=0.85),
-            zorder=5,
-        )
-    ax.yaxis.set_major_locator(mpl.ticker.MultipleLocator(5))
-    return d
 
 
 # Centers and radii of the communities in the map, by hand: linked communities lie close to each other. Labels follow the sides.
@@ -358,29 +247,123 @@ def coauthor_map(a, links):
 
 @mpl.rc_context(STYLE)
 def coauthorship():
-    H = 1100
+    H = 1146
     fig, a = new(H)
     z = np.load(RESULTS / "C-links.npz")
     coauthor_map(a, (z["i"], z["j"]))
     rule(a, 9, 770, 991, 770)
-    head(a, "B", 795, "Time and relative loss", "")
-    tx(a, 560, 795, "C", 16, ink, True)
-    rule(a, 589, 785, 589, 805, light, 1.3)
-    tx(a, 604, 795, "Same 400 authors", 17, ink, True)
-    ax = axes(fig, H, 72, 830, 430, 215)
-    tradeoff(ax)
-    ax.set_xlabel("Seconds on one thread", fontsize=12, color=ink)
-    ax.set_ylabel("Relative loss (%)", fontsize=12, color=ink)
-    ax = axes(fig, H, 632, 830, 350, 215)
-    nested(ax)
-    ax.set_ylabel("Relative loss (%)", fontsize=12, color=ink)
-    ax.set_xticks(
-        range(3),
-        ["Small\nnetwork", "All authors,\nteams of 2\u20134", "All authors,\nteams of 2\u201310"],
-        fontsize=11.5,
-    )
-    ax.set_xlim(-0.35, 2.35)
+    head(a, "B", 795, "Same 400 authors", "Colors and numbers as in A, assigned by the titles of the authors")
+    pair(fig, a, H, "C", "Z", zc, 400, 838)
+    bars(a, "C", dict(Z="Coauthors"), 838, 68)
     save(fig, "coauthorship")
+
+
+def mapped(d, r):
+    """Authors in the map of a role: in a community shown, with at least LEAST distinct teams or citations."""
+    return (d[r + "_shown"].astype(str) == "True") & (d[r + "_hyperedges"] >= LEAST[r])
+
+
+def spread(ax, xy, width=27, height=16):
+    """Moves labels of the given size in points apart until none overlap."""
+    unit = np.array([width, height]) * ax.figure.dpi / 72
+    z = ax.transData.transform(xy) / unit
+    for _ in range(5000):
+        d = z[:, None] - z[None]
+        near = np.abs(d).max(2) < 1
+        np.fill_diagonal(near, False)
+        if not near.any():
+            break
+        for i, j in np.argwhere(np.triu(near)):
+            k = (np.abs(d[i, j]) * unit - unit).argmax()
+            step = 0.1 * (1.02 - abs(d[i, j, k])) * (1 if d[i, j, k] >= 0 else -1)
+            z[i, k] += step
+            z[j, k] -= step
+    return ax.transData.inverted().transform(z * unit)
+
+
+def same(ax, kind, r, fit, colors):
+    """The authors of the small network in one of the two fits, in the colors of their fields, each linked to the median of its field.
+
+    Medians are shown for fields with at least five of the authors. The SCALE map also shows the other authors in gray.
+    """
+    q = pd.read_csv(RESULTS / f"same-{kind}.csv").query("role == @r").sample(frac=1, random_state=1)
+    at = q[["small_x", "small_y"] if fit == "full" else ["large_x", "large_y"]].to_numpy()
+    field = q.field.to_numpy()
+    low, high = np.quantile(at, [0.01, 0.99], axis=0)  # a few positions lie outside
+    shape = np.array([ax.bbox.width / ax.bbox.height, 1])
+    half = 1.06 * ((high - low) / 2 / shape).max() * shape
+    (x1, y1), (x2, y2) = (low + high) / 2 - half, (low + high) / 2 + half
+    ax.set(xlim=(x1, x2), ylim=(y1, y2))
+    if fit == "scale":
+        d = pd.read_csv(RESULTS / f"{kind}-authors.csv", keep_default_na=False, na_values=[""])
+        d = d[mapped(d, r) & ~d.author_id.isin(q.author_id)]
+        ax.scatter(d[r + "_x"], d[r + "_y"], s=1.8, c="#C3CFD6", alpha=0.7, lw=0, rasterized=True, zorder=1)
+    ax.plot(0, 0, marker="+", ms=11, mew=1.3, color=mute, zorder=4)
+    middle = pd.DataFrame(at).groupby(field).median()
+    middle = middle[np.bincount(field)[middle.index] >= 5]
+    for g, m in middle.iterrows():
+        ax.add_collection(
+            LineCollection([(m, p) for p in at[field == g]], colors=colors[g], lw=0.75, alpha=0.36, zorder=2)
+        )
+    ax.scatter(*at.T, s=19, c=[colors[g] for g in field], lw=0.5, ec="white", zorder=3)
+    if fit == "full":
+        ax.scatter(*middle.to_numpy().T, s=85, c=[colors[g] for g in middle.index], lw=1.3, ec="white", zorder=5)
+    else:
+        for g, xy in zip(middle.index, spread(ax, middle.to_numpy(), 21, 14)):
+            ax.text(
+                *xy,
+                f"{r}{g}",
+                ha="center",
+                va="center",
+                fontsize=9.5,
+                color="white",
+                weight="bold",
+                bbox=dict(boxstyle="round,pad=.2", fc=dark(colors[g]), ec="white", lw=1),
+                zorder=6,
+            )
+    print(kind, r, fit, int(((at < [x1, y1]) | (at > [x2, y2])).any(1).sum()), "authors outside the frame")
+
+
+def shares(kind, r):
+    """Percentage of neighbors in the same field in the best fit of each kind, and for random pairs."""
+    d = pd.read_csv(RESULTS / f"same-{kind}-summary.csv").query("role == @r")
+    name = "coauthor" if kind == "C" else "citation"
+    f = pd.read_csv(RESULTS / "fits.csv").query("network == @name and data == 'full' and method == 'scale'")
+    m = pd.read_csv(RESULTS / "small.csv").query("network == @kind and method == 'Full'")
+    best = dict(full=m.set_index("start").loss.idxmin(), scale=f.set_index("start").objective.idxmin() + 1)
+    value = d.set_index(["fit", "start"]).field
+    return {k: value[k, s] for k, s in best.items()} | {"chance": d.chance.iloc[0]}
+
+
+def pair(fig, a, H, kind, r, colors, count, y):
+    """Two maps of the same authors side by side."""
+    for x, fit in ((8, "full"), (376, "scale")):
+        title, color = FIT[fit]
+        tx(a, x + 2, y - 13, title.format(count), 12, color, True)
+        same(axes(fig, H, x, y, 358, 300), kind, r, fit, colors)
+
+
+def bars(a, kind, roles, y, step):
+    """Share of the five nearest neighbors in the same field, and the share of all pairs in the same field."""
+    tx(a, 758, y - 13, "Neighbors in the same field", 12, ink, True)
+    block = 3 * step + 38
+    y += (300 - block * len(roles) + 38) / 2 + (8 if len(roles) > 1 else 0)
+    for r, name in roles.items():
+        value = shares(kind, r)
+        if len(roles) > 1:
+            tx(a, 758, y - 12, name, 12.3, ink, True)
+        for k, (fit, label, color) in enumerate(
+            (
+                ("full", "Full likelihood, small network", FIT["full"][1]),
+                ("scale", "SCALE, all authors", FIT["scale"][1]),
+                ("chance", "Random pairs of authors", "#8C9EA9"),
+            )
+        ):
+            at = y + k * step
+            tx(a, 758, at + 8, label, 10.8, mute)
+            rect(a, 758, at + 19, 3.9 * value[fit], 12, color)
+            tx(a, 764 + 3.9 * value[fit], at + 25.5, f"{value[fit]:.0f}%", 12.5, color if fit != "chance" else mute, True)
+        y += block
 
 
 @mpl.rc_context(STYLE)
@@ -393,15 +376,15 @@ def citations():
     both = (u > 0) & (v > 0) & (u <= n) & (v <= n)
     joint = np.zeros((n, n), int)
     np.add.at(joint, (u[both] - 1, v[both] - 1), 1)
-    H = 1135
+    H = 1176
     fig, a = new(H)
     head(a, "A", 16, "Cited and citing communities", f"{both.sum():,} authors in both roles")
     tx(a, 10, 53, "Cited authors", 14.2, ink, True)
     tx(a, 990, 53, "Citing authors", 14.2, ink, True, "right")
     tx(a, 500, 53, "Authors in the same community in both roles", 12.1, mute, False, "center")
     x1, x2 = 306, 694
-    center = lambda k: 104 + 712 * k / (n - 1)
-    unit = min(57, 590 / n) / max(joint.sum(0).max(), joint.sum(1).max())
+    center = lambda k: 104 + 655 * k / (n - 1)
+    unit = min(54, 560 / n) / max(joint.sum(0).max(), joint.sum(1).max())
     top = lambda k, m: center(k) - m * unit / 2
     for diagonal in (False, True):
         for i in range(n):
@@ -468,27 +451,10 @@ def citations():
                 bbox=dict(boxstyle="round,pad=.14", fc="white", ec="none", alpha=0.9),
                 zorder=5,
             )
-    rule(a, 8, 860, 992, 860)
-    head(a, "B", 885, "Pairs of authors with a shared contact", "No fitted model enters")
-    s = pd.read_csv(RESULTS / "shared.csv").set_index("role")
-    for x, r, name, contact in (
-        (62, "U", "Cited authors", "a citing author"),
-        (560, "V", "Citing authors", "a cited author"),
-    ):
-        ax = axes(fig, H, x, 925, 420, 150)
-        q = s.loc[r]
-        y = 100 * np.array([q.small, q.all_authors, q.all_orders]) / q.pairs
-        ax.bar(range(3), y, width=0.52, color=["#B9C8D0", "#6C98A8", METHOD["scale"][1]], zorder=3)
-        ax.set_ylim(0, 112)
-        ax.set_yticks([0, 50, 100], ["0%", "50%", "100%"])
-        ax.set_xticks(
-            range(3),
-            ["Small\nnetwork", "All authors,\nup to two per side", "All authors,\nup to five per side"],
-            fontsize=11.5,
-        )
-        for k, t in enumerate(y):
-            ax.text(k, t + 3, f"{t:.1f}%", ha="center", fontsize=11.5, color=ink, weight="bold")
-        ax.set_title(f"{name}: {contact} in common ({q.pairs:,} pairs)", fontsize=12, color=ink, loc="left", pad=8)
+    rule(a, 8, 800, 992, 800)
+    head(a, "B", 825, "Same 256 authors", "Cited role. Colors and numbers as in A, assigned by the titles of the authors")
+    pair(fig, a, H, "D", "U", dc, 256, 868)
+    bars(a, "D", dict(U="Cited authors", V="Citing authors"), 868, 37)
     save(fig, "citations")
 
 

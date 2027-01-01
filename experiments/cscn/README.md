@@ -9,26 +9,24 @@ python -m experiments.cscn.graphs                               # both hypergrap
 # Fits to all authors from three starts
 for s in 0 1 2; do
   python -m experiments.cscn.coauthor_fit full scale --start $s
-  python -m experiments.cscn.citation_fit full --start $s
+  python -m experiments.cscn.citation_fit full scale --start $s
 done
-python -m experiments.cscn.citation_fit full --uniform
-python -m experiments.cscn.draws                                # variance added by the draws of difference sampling
+python -m experiments.cscn.citation_fit full uniform
 
 # Five held-out splits
 for k in 4101 4103 4104 4105 4106; do
   python -m experiments.cscn.coauthor_fit $k degree scale uniform orderwise
   python -m experiments.cscn.coauthor_fit $k uniform orderwise --gamma 16
   python -m experiments.cscn.coauthor_fit $k orderwise --gamma 64
-  python -m experiments.cscn.citation_fit $k
-  python -m experiments.cscn.citation_fit $k --uniform
+  python -m experiments.cscn.citation_fit $k scale uniform
   python -m experiments.cscn.nested C $k                        # fits to different training data
   python -m experiments.cscn.nested D $k
 done
+for k in 4 6 8 16; do python -m experiments.cscn.citation_fit 4101 scale --directions $k; done
 python -m experiments.cscn.frequent                             # likely absent teams under every method
 
 # Two small networks with an enumerated likelihood (up to an hour per fit)
 python -m experiments.cscn.small C --starts 1 2 3 4 5 6
-python -m experiments.cscn.small D --starts 1 2 3 4 5
 for k in C D; do for s in 1 2 3; do python -m experiments.cscn.small $k --starts $s --full; done; done
 
 # Communities, map, hubs, labels, shared contacts
@@ -37,6 +35,7 @@ for k in C D; do
   python -m experiments.cscn.maps $k
   python -m experiments.cscn.labels $k
 done
+for k in C D; do python -m experiments.cscn.same $k; done       # the same authors in the small and the large fits
 python -m experiments.cscn.shared
 python -m experiments.cscn.corpus
 
@@ -45,6 +44,6 @@ python -m experiments.cscn.timing --data 4101 4103 4104 4105 4106
 python -m experiments.cscn.summarize                            # records for results/cscn
 ```
 
-The fits do not depend on each other except where the order above shows it: `nested` and `frequent` read the fits of the split, and `communities` and `draws` read the three fits to all authors. Fits can run in parallel on separate cores. For the article, the two `timing` commands ran at the same time, each on its own core, next to two fits of `small`.
+The fits do not depend on each other except where the order above shows it: `nested` and `frequent` read the fits of the split, and `communities` reads the three fits to all authors. Fits can run in parallel on separate cores. For the article, the coauthorship fits of the two `timing` commands ran at the same time, each on its own core. The citation fits were timed one after the other.
 
 Run `python -m experiments.cscn.themes` to check the labels and hubs against the published counts and titles.
