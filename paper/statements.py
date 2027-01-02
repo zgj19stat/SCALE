@@ -82,7 +82,7 @@ def limits():
             and close(ratio, 33, 0))
 
 
-@statement("$\\upsilon_h$ is only $6.2\\times10^{-4}$", "89 to 161 nodes", "about $6\\times10^8$ multiplications",
+@statement("$\\upsilon_h$ is only $6.2\\times10^{-4}$", "$89\\le|\\mathcal K_{m,1}|\\le161$", "about $6\\times10^8$ multiplications",
            "$2.75\\times10^{39}$")
 def nodes():
     h, t, r, n = 1.5, 4.5, 2, 10**5
@@ -177,7 +177,7 @@ def degree_model():
 
 
 @statement("Positions in four dimensions need more than ten times as many nodes as in two",
-           "1,404 to 1,868 nodes, compared with 100 to 166 at $r=2$", "SCALE uses at least a hundred nodes per order")
+           "$|\\mathcal K_{m,1}|$ was between 1,404 and 1,868, compared with 100 to 166 at $r=2$", "SCALE uses at least a hundred nodes per order")
 def node_numbers():
     first = [[k[0] for x in details(select(read(name), method="scale"), "nodes") for k in x.values() if k != ["exact"]]
              for name in ("robustness/rank4", "joint/regular", "timing/records")]
@@ -233,7 +233,7 @@ def full_likelihood():
     return (mean.loc["scale"].round(3) == mean.loc["full"].round(3)).all()
 
 
-@statement("the inverse inclusion probability was $8.32\\times10^{17}$", "was below $10^{-18}$ among sampled absent hyperedges",
+@statement("$1/\\pi_e=8.32\\times10^{17}$", "was below $10^{-18}$ among sampled absent hyperedges",
            "above $10^{-3}$ on fresh uniform draws", "the mean true probability was $3.00\\times10^{-19}$")
 def weighting():
     c = json.loads((RESULTS / "other_models" / "ipw_check.json").read_text())
