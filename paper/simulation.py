@@ -16,9 +16,9 @@ from common import ROOT, read  # noqa: E402
 
 INK, NOTE, LIMIT = "#16202B", "#484E55", "#66696C"
 SHADE, EDGE = "#F6EDE8", "#E6D3C8"
-STYLE = dict(scale=("#19636D", "o", "SCALE"), orderwise=("#C07F12", "v", "Order-by-order"),
+STYLE = dict(scale=("#19636D", "o", "SCALE"), orderwise=("#C07F12", "v", "Order-by-Order"),
              uniform=("#AB3456", "s", "Uniform"), cine=("#6D5192", "^", "CINE"),
-             full=("#8A4B20", "D", "Full likelihood"))
+             full=("#8A4B20", "D", "Full Likelihood"))
 RC = {"font.family": "serif", "mathtext.fontset": "dejavuserif", "pdf.fonttype": 42,
       "axes.spines.right": False, "axes.spines.top": False, "axes.edgecolor": "#333940", "axes.linewidth": .62,
       "axes.labelsize": 9, "axes.labelcolor": "#18232D", "axes.labelpad": 2.2, "axes.axisbelow": True,
@@ -36,8 +36,8 @@ def heading(ax, letter, text):
 def times(fig, data):
     """Panel A: means and ranges over the graphs of each size."""
     ax = fig.add_axes([.092, .142, .275, .725])
-    ax.set(xscale="log", yscale="log", xlim=(23, 141_000), ylim=(.0045, 18_400), xlabel="Number of vertices",
-           ylabel="Fitting time (s)")
+    ax.set(xscale="log", yscale="log", xlim=(23, 141_000), ylim=(.0045, 18_400), xlabel="Number of Vertices",
+           ylabel="Fitting Time (s)")
     ax.grid(axis="y")
     ax.minorticks_off()
     ax.axhline(7200, lw=.75, ls=(0, (4, 2)), color=LIMIT)
@@ -52,13 +52,13 @@ def times(fig, data):
                     zorder=4 if method == "scale" else 3)
     ax.xaxis.set_major_locator(FixedLocator([10**k for k in range(2, 6)]))
     ax.yaxis.set_major_locator(FixedLocator([10.**k for k in range(-2, 5)]))
-    heading(ax, "A", "Time by number of vertices")
+    heading(ax, "A", "Time by Number of Vertices")
 
 
 def errors(fig, corner, letter, title, data, name, xlim, ylim, xticks, yticks, places):
     """Mean error against mean time. The shaded region is slower and less accurate than a baseline."""
     ax = fig.add_axes([*corner, .207, .279], xscale="log", yscale="log", xlim=xlim, ylim=ylim,
-                      xlabel="Fitting time (s)")
+                      xlabel="Fitting Time (s)")
     ax.grid()
     mean = data.groupby("fit")[["seconds", name]].mean()
     x, y = mean.seconds, mean[name]
@@ -107,13 +107,13 @@ def main(output):
                        "64": ((1, -4.2), "center", "top")})
     many = dict(xlim=(3.2, 620), xticks=(10, 30, 100, 300),
                 places={g: ((0, -3.6), "center", "top") for g in ("4", "16", "64")})
-    errors(fig, (.475, .588), "B", "$n=200$, order 2", small, "rrmse_2", ylim=(.178, .375), yticks=(.2, .25, .3), **few)
-    errors(fig, (.778, .588), "C", "$n=200$, order 4", small, "rrmse_4", ylim=(.25, 1.55), yticks=(.4, .6, 1), **few)
-    errors(fig, (.475, .142), "D", "$n=10^4$, pooled", joint, "rrmse", ylim=(.104, .66), yticks=(.15, .25, .4), **many)
-    errors(fig, (.778, .142), "E", "$n=10^4$, order 9", joint, "rrmse_9", ylim=(.21, 17), yticks=(.3, 1, 3, 10), **many)
+    errors(fig, (.475, .588), "B", "$n=200$, Order 2", small, "rrmse_2", ylim=(.178, .375), yticks=(.2, .25, .3), **few)
+    errors(fig, (.778, .588), "C", "$n=200$, Order 4", small, "rrmse_4", ylim=(.25, 1.55), yticks=(.4, .6, 1), **few)
+    errors(fig, (.475, .142), "D", "$n=10^4$, Pooled", joint, "rrmse", ylim=(.104, .66), yticks=(.15, .25, .4), **many)
+    errors(fig, (.778, .142), "E", "$n=10^4$, Order 9", joint, "rrmse_9", ylim=(.21, 17), yticks=(.3, 1, 3, 10), **many)
     handles = [Line2D([], [], color=color, marker=marker, lw=1.25, markersize=4.4, label=label)
                for color, marker, label in STYLE.values()]
-    handles.append(Patch(facecolor=SHADE, edgecolor=EDGE, lw=1, label="Dominated by baselines"))
+    handles.append(Patch(facecolor=SHADE, edgecolor=EDGE, lw=1, label="Dominated by Baselines"))
     fig.legend(handles=handles, loc="upper center", bbox_to_anchor=(.525, 1.005), ncol=6, frameon=False, fontsize=8.6,
                labelcolor=INK, handlelength=1.5, handletextpad=.45, columnspacing=1.3)
     fig.savefig(output, metadata={"CreationDate": None})

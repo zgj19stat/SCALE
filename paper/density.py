@@ -16,7 +16,7 @@ from common import ROOT, always, read  # noqa: E402
 from simulation import INK, NOTE, RC, STYLE, heading  # noqa: E402
 
 LINES = ("scale", "orderwise", "uniform", "degree")
-LOOK = STYLE | {"degree": ("#6B7075", "x", "No positions")}
+LOOK = STYLE | {"degree": ("#6B7075", "x", "No Positions")}
 SHADES = ("#9CCBCB", "#79B6B7", "#5AA0A3", "#3F898E", "#2A7279", "#195B62", "#0B444B")
 OWN = (1, 4, 16, 64, 256)
 DATA = (("Coauthorship", 2.63), ("Citations", 28.1))   # mean degrees of the two hypergraphs in Section 5
@@ -55,8 +55,8 @@ def draw(data, output):
     mean = data.groupby(["method", "degree"])[["position_rmse", "excess"]].mean()
     a, b, c = (fig.add_axes([left, .185, .235, .615]) for left in (.066, .400, .734))
     limits = (1.9, 210)
-    axis(a, "A", "Position error", "Mean degree", "Position RMSE", x, (.2, .5, 1, 2), limits, (.16, 2.4))
-    axis(b, "B", "Excess loss", "Mean degree", "Percentage points", x, (.1, .3, 1, 3, 10), limits, (.1, 14))
+    axis(a, "A", "Position Error", "Mean Degree", "Position RMSE", x, (.2, .5, 1, 2), limits, (.16, 2.4))
+    axis(b, "B", "Excess Loss", "Mean Degree", "Percentage Points", x, (.1, .3, 1, 3, 10), limits, (.1, 14))
     for ax, name in ((a, "position_rmse"), (b, "excess")):
         for m in LINES:
             color, marker, label = LOOK[m]
@@ -70,13 +70,13 @@ def draw(data, output):
             ax.annotate(label, (degree, 0), xycoords=("data", "axes fraction"), textcoords="offset points",
                         xytext=(2, 3) if degree < 10 else (-1.5, 3), rotation=90, fontsize=7.4, color=NOTE,
                         ha="left" if degree < 10 else "right", va="bottom")
-    axis(c, "C", "SCALE by vertex degree", "Degree of the vertex", "Position RMSE", OWN, (.2, .5, 1, 2), (.85, 300),
+    axis(c, "C", "SCALE by Vertex Degree", "Degree of the Vertex", "Position RMSE", OWN, (.2, .5, 1, 2), (.85, 300),
          (.1, 2.4))
     own = by_own_degree(data)
     for d, color in zip(own, SHADES):
         line = own[d].loc[lambda s: s.index > 0].dropna()
         c.plot(line.index, line, color=color, marker="o", lw=1.1, markersize=3.1, label=f"{d:g}")
-    c.legend(title="Mean degree", title_fontsize=7.6, fontsize=7.4, frameon=False, ncol=2, loc="lower left", handlelength=1.1,
+    c.legend(title="Mean Degree", title_fontsize=7.6, fontsize=7.4, frameon=False, ncol=2, loc="lower left", handlelength=1.1,
              columnspacing=.8, labelspacing=.18, borderaxespad=.1, handletextpad=.4)
     handles, labels = a.get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(.36, 1.005), ncol=4, frameon=False, fontsize=8.3,

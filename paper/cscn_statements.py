@@ -240,8 +240,8 @@ def small_networks():
 
 
 @statement("the ten communities that contain at least 1\\% of the active authors", "(15,307 of 26,298 overall)",
-           "in Z4, 85.1\\% of the authors",
-           "against 10.3\\% elsewhere", "70.9\\% of the 13,854 authors shown in both roles belong to the same community in both",
+           "85.1\\% of the authors in Z4",
+           "compared with only 10.3\\% of the other authors", "70.9\\% of the 13,854 authors shown in both roles belong to the same community in both",
            "22,291 of 26,298 coauthors", "17,499 of 17,839 cited authors and 18,837 of 19,165 citing authors")
 def communities():
     c, d = (records(f"{kind}-authors") for kind in "CD")

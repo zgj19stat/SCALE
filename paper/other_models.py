@@ -27,12 +27,12 @@ def main_table(data):
                 always(data, dict(model=model, fit=fitted(model)), dict(model=model, fit=fit),
                        graphs=20 if fit == "ipw4" else 100)
     pair, fill = "r@{\\extracolsep{0pt}\\hspace{5pt}}r", "@{\\extracolsep{\\fill}\\hspace{2pt}}"
-    heads = ("(i) Distance", "(ii) Directed", "(iii) Two-part", "(iv) Hyperbolic", "(v) Triadic")
+    heads = ("Squared distance", "Directed", "Two-part", "Hyperbolic", "Triadic")
     rules = "".join(f"\\cmidrule({'l' if i == 4 else 'lr'}){{{2 * i + 2}-{2 * i + 3}}}" for i in range(5))
     write("targets", "tab:targets",
           "Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$.",
-          "SCALE uses Algorithm~\\ref{alg:scale} for models (i)--(iii) and difference sampling with $\\gamma_m=4$ for "
-          "models (iv) and (v). The working model is an inner-product model fitted alone. The three sampled "
+          "SCALE uses Algorithm~\\ref{alg:scale} for the first three models and difference sampling with $\\gamma_m=4$ for "
+          "the last two. The working model is an inner-product model fitted alone. The three sampled "
           "likelihoods use $\\gamma_m=4$. Medians over 100 graphs, or over graphs 1--20 for IPW. SCALE had the "
           "smallest error on every graph. Bold marks the smallest value in each column.",
           "l" + fill.join([pair] * 5),
@@ -48,7 +48,7 @@ def detailed_table(data):
     second += [("difference_offsets", g, "Same draws, offsets") for g in (4, 16)] + [("working", None, "Working model")]
     second += [(m, g, t) for m, t in (("orderwise", "Order-by-order"), ("uniform", "Uniform"), ("ipw", "IPW"))
                for g in (4, 16)]
-    titles = ("(i) Squared distance", "(ii) Directed", "(iii) Two-part", "(iv) Hyperbolic", "(v) Triadic")
+    titles = ("Squared distance", "Directed", "Two-part", "Hyperbolic", "Triadic")
     rows = []
     for model in MODELS:
         for method, gamma, label in first if model in SUMMED else second:
@@ -69,10 +69,10 @@ def detailed_table(data):
         lines.append(row(*r[1:4], *(c[i] for c in body)))
     write("other-models", "tab:other-models", "Detailed results for the five other models at $n=10^4$.",
           "Pooled rRMSE with its mean and median, and medians of the error at the highest order (size pair $(3,3)$ for "
-          "the directed model), of the position RMSE and of the time. SCALE uses difference sampling for models (iv) and (v). ``Same draws, offsets'' maximizes the "
+          "the directed model), of the position RMSE and of the time. SCALE uses difference sampling for the hyperbolic and triadic models. ``Same draws, offsets'' maximizes the "
           "likelihood with offsets on the draws of difference sampling. The hyperbolic model has no position error, "
           "since its positions lie in the hyperbolic plane. Parentheses give Monte Carlo standard errors in units of "
-          "$10^{-3}$. Bold marks the smallest value for each model.",
+          "$10^{-3}$. Bold marks the smallest value of each column for a model.",
           "lrrrrrrr",
           " & & & \\multicolumn{2}{c}{Pooled rRMSE} & Highest & Position & \\\\\n\\cmidrule(lr){4-5}\n"
           + row("Method", "$\\gamma_m$", "Graphs", "Mean", "Median", "order", "RMSE", "Time (s)"),

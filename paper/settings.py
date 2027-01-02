@@ -28,20 +28,21 @@ def table():
             ("Budgets", inner, "$10^4$", "2--9", sampled, "10--100"),
             ("Joint recovery", inner, "$10^4$", "2--9", sampled, "100"),
             ("Joint recovery", inner, "$10^5$", "2--9", sampled, "20"),
-            ("Other models", "(i), (iii)--(v)", "$10^4$", "2--5", sampled + ", IPW", "100"),
-            ("Other models", "(ii)", "$10^4$", "1--3 per role", sampled + ", IPW", "100"),
-            ("Variants", inner + ", (i), (iv), (v)", "$10^4$", "2--9, 2--5", "O, D", "20--100"),
+            ("Comparison with CINE", inner, "32--1{,}024", "2--5", "S, C", "100"),
             ("Dimension $r=4$", inner, "$10^4$", "2--9", sampled, "10--20"),
             ("Degree heterogeneity", inner, "$10^4$", "2--9", sampled + ", D", "50"),
-            ("Mean degree", inner, "$10^4$", "2--9", sampled + ", N", "10"),
-            ("Comparison with CINE", inner, "32--1{,}024", "2--5", "S, C", "100"),
+            ("Other models", "Undirected", "$10^4$", "2--5", sampled + ", IPW", "100"),
+            ("Other models", "Directed", "$10^4$", "1--3 per role", sampled + ", IPW", "100"),
+            ("Variants", inner + ", undirected", "$10^4$", "2--9, 2--5", "O, D", "20--100"),
             ("Coverage", inner, "2{,}000, 5{,}000", "2--5", "S", "500"),
-            ("Degree model", "$g_m=0$", "500--4{,}000", "2--5", sampled, "1{,}000")]
+            ("Degree model", "$g_m=0$", "500--4{,}000", "2--5", sampled, "1{,}000"),
+            ("Mean degree", inner, "$10^4$", "2--9", sampled + ", N", "10")]
     write("settings", "tab:settings", "Simulation settings.",
-          "Models (i)--(v) follow Section~\\ref{M-sec:sim-settings}. S, SCALE; O, order-by-order sampling; U, uniform "
+          "The undirected models are the squared-distance, two-part, hyperbolic and triadic models of "
+          "Section~\\ref{M-sec:sim-settings}. The variants leave out the two-part model. S, SCALE; O, order-by-order sampling; U, uniform "
           "sampling with offsets; IPW, uniform sampling with inverse probability weights; C, CINE; F, full likelihood; "
-          "D, seed completion; N, SCALE without positions. The last column counts graphs per method or, for coverage and the degree model, "
-          "replications. IPW and the budget ratios above four use 20 graphs or fewer for models (i)--(v).",
+          "D, seed completion; N, SCALE without positions. The last column counts graphs or, for coverage and the degree model, "
+          "replications. IPW and, for the five other models, budget ratios above four use up to 20 graphs.",
           "lllllr", row("Comparison", "Model", "$n$", "Orders", "Methods", "Graphs"), [row(*r) for r in rows],
           size="\\footnotesize", sep="3pt")
 

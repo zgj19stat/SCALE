@@ -1,10 +1,10 @@
 \begin{table}[!tbp]
 \centering\footnotesize\renewcommand{\arraystretch}{1.08}\setlength{\tabcolsep}{2pt}
-\caption[Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$.]{Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$. SCALE uses Algorithm~\ref{alg:scale} for models (i)--(iii) and difference sampling with $\gamma_m=4$ for models (iv) and (v). The working model is an inner-product model fitted alone. The three sampled likelihoods use $\gamma_m=4$. Medians over 100 graphs, or over graphs 1--20 for IPW. SCALE had the smallest error on every graph. Bold marks the smallest value in each column.}
+\caption[Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$.]{Median pooled rRMSE and fitting time in seconds for five other models at $n=10^4$. SCALE uses Algorithm~\ref{alg:scale} for the first three models and difference sampling with $\gamma_m=4$ for the last two. The working model is an inner-product model fitted alone. The three sampled likelihoods use $\gamma_m=4$. Medians over 100 graphs, or over graphs 1--20 for IPW. SCALE had the smallest error on every graph. Bold marks the smallest value in each column.}
 \label{tab:targets}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{\extracolsep{\fill}\hspace{2pt}}r@{\extracolsep{0pt}\hspace{5pt}}r@{}}
 \toprule
- & \multicolumn{2}{c}{(i) Distance} & \multicolumn{2}{c}{(ii) Directed} & \multicolumn{2}{c}{(iii) Two-part} & \multicolumn{2}{c}{(iv) Hyperbolic} & \multicolumn{2}{c}{(v) Triadic}\\
+ & \multicolumn{2}{c}{Squared distance} & \multicolumn{2}{c}{Directed} & \multicolumn{2}{c}{Two-part} & \multicolumn{2}{c}{Hyperbolic} & \multicolumn{2}{c}{Triadic}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
 Method & Error & Time & Error & Time & Error & Time & Error & Time & Error & Time\\
 \midrule

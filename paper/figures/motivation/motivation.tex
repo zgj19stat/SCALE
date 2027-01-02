@@ -8,45 +8,44 @@
 % ================= A: the problem =================
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (6.85,4.6);
 \node[badge] at (0.35,4.27) {A};
-\node[ptitle] at (0.58,4.27) {Possible hyperedges, 30,045 authors};
+\node[ptitle] at (0.58,4.27) {Possible Hyperedges, 30,045 Authors};
 \input{glyphs.tex}
 \foreach \x/\m in {1.05/2,2.6/3,4.2/4,6.0/10} \node[font=\footnotesize,text=cNavy] at (\x,3.6) {$m=\m$};
 \node[font=\bfseries,text=cGray] at (5.12,2.55) {$\cdots$};
 \foreach \x/\c/\s in {1.05/{4.5\times10^{8}}/footnotesize,2.6/{4.5\times10^{12}}/footnotesize,4.2/{3.4\times10^{16}}/small,5.95/{1.65\times10^{38}}/small}
   \node[font=\csname\s\endcsname,text=cRed,anchor=base] at (\x,1.05) {$\c$};
-\fill[cRedBg,draw=cRed!35,line width=.25pt] (0.3,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cRed] at (0.48,0.235) {possible hyperedges};
-\fill[cNavy] (3.4,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cNavy] at (3.58,0.235) {present hyperedges};
+\fill[cRedBg,draw=cRed!35,line width=.25pt] (0.3,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cRed] at (0.48,0.235) {Possible Hyperedges};
+\fill[cNavy] (3.4,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cNavy] at (3.58,0.235) {Present Hyperedges};
 % ================= B: slower methods =================
 \begin{scope}[shift={(7.1,0)}]
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (4.5,4.6);
 \node[badge] at (0.35,4.27) {B};
-\node[ptitle] at (0.58,4.27) {What fits in two hours};
-\begin{scope}[shift={(0.2,0)}]
-  \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,3.82) {largest $n$, orders 2 to 5};
-  \foreach \y/\c/\v/\t in {3.47/cFull/2.107/{full likelihood, $128$}, 3.15/cCine/3.010/{CINE, $1{,}024$}}{
+\node[ptitle] at (0.58,4.27) {What Fits in Two Hours};
+\begin{scope}[shift={(0.2,-0.17)}]
+  \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,3.82) {Largest $n$, Orders 2 to 5};
+  \foreach \y/\c/\v/\t in {3.47/cFull/2.107/{Full Likelihood, $128$}, 3.15/cCine/3.010/{CINE, $1{,}024$}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgn{\v},\y+0.11);
     \node[font=\scriptsize,text=\c,anchor=west] at (\lgn{\v}+0.086,\y) {\t};}
-  \foreach \y/\c/\t in {2.83/cRust/{uniform}, 2.51/cTeal/{SCALE}}{
+  \foreach \y/\c/\t in {2.83/cRust/{Uniform}, 2.51/cTeal/{SCALE}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgn{5},\y+0.11);
     \node[font=\scriptsize\bfseries,text=white,anchor=west] at (0.05,\y) {\t};
     \node[font=\scriptsize,text=white,anchor=east,text depth=0pt] at (\lgn{5}-0.05,\y) {$100{,}000$};}
-  \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,2.0) {highest order, $n=500$};
-  \foreach \y/\c/\v/\t in {1.65/cFull/4/{full likelihood, $4$}, 1.33/cCine/5/{CINE, $5$}}{
+  \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,2.0) {Highest Order, $n=500$};
+  \foreach \y/\c/\v/\t in {1.65/cFull/4/{Full Likelihood, $4$}, 1.33/cCine/5/{CINE, $5$}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgm{\v},\y+0.11);
     \node[font=\scriptsize,text=\c,anchor=west] at (\lgm{\v}+0.086,\y) {\t};}
-  \foreach \y/\c/\t in {1.01/cRust/{uniform}, 0.69/cTeal/{SCALE}}{
+  \foreach \y/\c/\t in {1.01/cRust/{Uniform}, 0.69/cTeal/{SCALE}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgm{9},\y+0.11);
     \node[font=\scriptsize\bfseries,text=white,anchor=west] at (0.05,\y) {\t};
     \node[font=\scriptsize,text=white,anchor=east] at (\lgm{9}-0.05,\y) {$9$};}
-  \node[cpt,anchor=west] at (0,0.27) {\vphantom{y}$\log_{10}(n/10)$ above, $m-1$ below};
 \end{scope}
 \end{scope}
 % ================= C: time and error =================
 \begin{scope}[shift={(11.85,0)}]
 \fill[cStrip,rounded corners=6pt] (0,0) rectangle (4.55,4.6);
 \node[badge] at (0.35,4.27) {C};
-\node[ptitle] at (0.58,4.27) {Time and error};
-\node[anchor=west,font=\scriptsize,text=cNavy] at (0.58,3.92) {$n=200$, orders 2 to 4};
+\node[ptitle] at (0.58,4.27) {Time and Error};
+\node[anchor=west,font=\scriptsize,text=cNavy] at (0.58,3.92) {$n=200$, Orders 2 to 4};
 \node[anchor=south west,inner sep=0pt] at (0.05,0.08) {\includegraphics{fr.pdf}};
 \end{scope}
 \end{tikzpicture}

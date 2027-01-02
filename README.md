@@ -77,8 +77,8 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | Section 2.3, directed model | `scale/lattice_directed.py` |
 | Section 2.4, Supplement B.2: difference sampling | `scale/difference.py`, `scale/design.py` |
 | Numbers of nodes and multiplications in Sections 2.2 and 2.3 | `paper/statements.py` |
-| Section 3, Supplement A | Theory without code. The experiments on coverage and the degree model (Supplement D.9) illustrate Theorem 2. |
-| Supplement C, Algorithm C.1: order-by-order sampling, thinning, seed completion | `scale/fit.py`, `scale/design.py` |
+| Section 3, Supplement A | Theory without code. The experiments on coverage and the degree model (Supplement C.8) illustrate Theorem 2. |
+| Supplement B.3 to B.6, Algorithm B.1: order-by-order sampling, thinning, seed completion | `scale/fit.py`, `scale/design.py` |
 | Checks of the implementation against enumeration | `tests/check_implementation.py`, `results/implementation/checks.json` |
 | Supplement A.3: sums for interactions without nonnegative joining odds | `tests/test_expansions.py`, `results/implementation/checks.json` |
 
@@ -92,18 +92,18 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | Figure 3 | `experiments/timing/`, `experiments/full_likelihood/`, `experiments/joint/` | `results/timing/`, `results/full_likelihood/`, `results/joint/regular.csv.gz` | `paper/simulation.py` |
 | Table 1 | `experiments/joint/` | `results/joint/` | `paper/recovery.py` |
 | Table 2 | `experiments/other_models/` | `results/other_models/` | `paper/other_models.py` |
-| Table D.1 | | Settings of the drivers | `paper/settings.py` |
-| Table D.2 | `experiments/timing/` | `results/timing/` | `paper/timing.py` |
-| Supplement D.2: fits from random starts | `experiments/starts/` | `results/starts/` | `paper/statements.py` |
-| Table D.3 | `experiments/full_likelihood/` | `results/full_likelihood/` | `paper/recovery.py` |
-| Table D.4 | `experiments/joint/` | `results/joint/regular.csv.gz` | `paper/recovery.py` |
-| Table D.5, weighting check in Supplement D.4 | `experiments/other_models/`, `experiments/other_models/ipw_check.py` | `results/other_models/` | `paper/other_models.py` |
-| Table D.6 | `experiments/joint/`, `experiments/other_models/` with `--thinning` | `results/joint/`, `results/other_models/thinning.csv.gz` | `paper/other_models.py` |
-| Table D.7 | `experiments/robustness/` | `results/robustness/` | `paper/robustness.py` |
-| Figure D.1: errors against the mean degree | `experiments/density/` | `results/density/` | `paper/density.py` |
-| Table D.8 | `experiments/cine/` | `results/cine/` | `paper/cine.py` |
-| Table D.9, Newton step in Supplement D.9 | `experiments/coverage/`, `experiments/coverage/newton_step.py` | `results/coverage/` | `paper/inference.py` |
-| Table D.10 | `experiments/degree_model/` | `results/degree_model/` | `paper/inference.py` |
+| Table C.1 | | Settings of the drivers | `paper/settings.py` |
+| Table C.2 | `experiments/timing/` | `results/timing/` | `paper/timing.py` |
+| Supplement C.2: fits from random starts | `experiments/starts/` | `results/starts/` | `paper/statements.py` |
+| Table C.3 | `experiments/full_likelihood/` | `results/full_likelihood/` | `paper/recovery.py` |
+| Table C.4 | `experiments/joint/` | `results/joint/regular.csv.gz` | `paper/recovery.py` |
+| Table C.5 | `experiments/cine/` | `results/cine/` | `paper/cine.py` |
+| Table C.6 | `experiments/robustness/` | `results/robustness/` | `paper/robustness.py` |
+| Table C.7, weighting check in Supplement C.6 | `experiments/other_models/`, `experiments/other_models/ipw_check.py` | `results/other_models/` | `paper/other_models.py` |
+| Table C.8 | `experiments/joint/`, `experiments/other_models/` with `--thinning` | `results/joint/`, `results/other_models/thinning.csv.gz` | `paper/other_models.py` |
+| Table C.9, Newton step in Supplement C.8 | `experiments/coverage/`, `experiments/coverage/newton_step.py` | `results/coverage/` | `paper/inference.py` |
+| Table C.10 | `experiments/degree_model/` | `results/degree_model/` | `paper/inference.py` |
+| Figure C.1: errors against the mean degree | `experiments/density/` | `results/density/` | `paper/density.py` |
 | Numbers and comparisons written out in the text | | The records above | `paper/statements.py` |
 
 ### Data analysis
@@ -112,22 +112,22 @@ The [workflow](experiments/cscn/README.md) lists the commands in order, and [res
 
 | Paper | Driver | Records in `results/cscn/` | Summarizer |
 | --- | --- | --- | --- |
-| Table E.2: held-out losses and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `coauthor-loss.csv`, `citation-loss.csv`, `timing.csv` | `paper/cscn.py` |
-| Table E.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py` |
-| Figures 4 and 5, Table E.6: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
-| Section 5 and Supplement E.5: flows between the citation roles | `experiments/cscn/communities.py`, `summarize.py` | `flows.csv` | `paper/cscn_statements.py` |
-| Table E.7: nesting effects | `experiments/cscn/coauthor_fit.py`, `nesting.py` | `nesting*.csv` | `paper/cscn.py` |
-| Table E.8: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py` |
-| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `timing.csv` | `paper/cscn.py` |
-| Supplement E.1: number of directions in the tensor | `experiments/cscn/citation_fit.py` | `directions.csv` | `paper/cscn_statements.py` |
-| Figures 4 and 5, Table E.5: the same authors in the small and the large fits | `experiments/cscn/same.py` | `same-*.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
-| Table E.4: full likelihood on small networks | `experiments/cscn/small.py` | `small.csv` | `paper/cscn.py` |
-| Table E.9: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
+| Figures 4 and 5, Table D.5: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
+| Figures 4 and 5, Table D.8: the same authors in the small and the large fits | `experiments/cscn/same.py` | `same-*.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
+| Section 5 and Supplement D.5: flows between the citation roles | `experiments/cscn/communities.py`, `summarize.py` | `flows.csv` | `paper/cscn_statements.py` |
+| Supplement D.1: number of directions in the tensor | `experiments/cscn/citation_fit.py` | `directions.csv` | `paper/cscn_statements.py` |
+| Table D.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `timing.csv` | `paper/cscn.py` |
+| Table D.2: held-out losses and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `coauthor-loss.csv`, `citation-loss.csv`, `timing.csv` | `paper/cscn.py` |
+| Table D.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py` |
+| Table D.4: nesting effects | `experiments/cscn/coauthor_fit.py`, `nesting.py` | `nesting*.csv` | `paper/cscn.py` |
+| Table D.6: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
+| Table D.7: full likelihood on small networks | `experiments/cscn/small.py` | `small.csv` | `paper/cscn.py` |
+| Table D.9: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py` |
 | Numbers written out in the text | | The records above | `paper/cscn_statements.py` |
 
 ## Reproducing the paper
 
-Rebuild the numbers, the tables and Figures 3 to 5 and D.1 from the records:
+Rebuild the numbers, the tables and Figures 3 to 5 and C.1 from the records:
 
 ```sh
 python paper/build.py

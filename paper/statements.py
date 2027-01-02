@@ -195,7 +195,7 @@ def expansions():
             and -2.6 <= c["tensor_low"] and c["tensor_high"] <= 2.7 and c["tensor_terms"] == 45)
 
 
-# ---------------------------------------------------------------- Supplement C
+# ---------------------------------------------------------------- Supplement B
 @statement("Only the fits of the hyperbolic model and those with inverse probability weights reached this limit")
 def convergence():
     names = [f"joint/{s}" for s in ("regular", "weak", "large")] + ["full_likelihood/records", "timing/records"]
@@ -210,7 +210,7 @@ def convergence():
             and sum(int((c == 1).sum()) for m, c in ipw.items() if m != "distance") == 1)
 
 
-# ---------------------------------------------------------------- Supplement D
+# ---------------------------------------------------------------- Supplement C
 @statement("Every fit by Algorithm~\\ref{M-alg:scale} in the simulations met the convergence tolerances")
 def scale_converged():
     return (everything().converged == 1).all()
@@ -255,7 +255,7 @@ def variants():
     return good and 50 < error["orderwise_fixed4"] / error["orderwise4"] < 500
 
 
-@statement("It lowered the pooled error slightly for the squared-distance and hyperbolic models and raised it for the triadic model")
+@statement("It lowered the pooled error slightly for the first two and raised it for the third")
 def thinning():
     data = read("other_models/thinning")
     count = {m: wins(d, dict(method="orderwise"), dict(method="orderwise_unthinned")) for m, d in data.groupby("model")}

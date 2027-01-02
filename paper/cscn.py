@@ -1,4 +1,4 @@
-"""Numbers and tables of Section 5 and Supplement E, from results/cscn."""
+"""Numbers and tables of Section 5 and Supplement D, from results/cscn."""
 
 import os
 from pathlib import Path
@@ -198,7 +198,7 @@ def nesting():
         "cscn-nesting",
         "tab:cs-nesting",
         "Coauthorship fits with nesting effects.",
-        "The first three columns count the possible teams inside a present team of a higher order, the present teams among them and the expected number of present teams among them in the reported fit, which has no nesting effects. The last two columns give the held-out loss as a percentage of the loss under constant probabilities over the five splits.",
+        "The first three columns count the possible teams inside a present team of a higher order, the present teams among them and the expected number of present teams among them in the reported fit, which has no nesting effects. The last two columns give the held-out loss over the five splits in percent of that under constant probabilities.",
         "rrrrrrr",
         "& \\multicolumn{3}{c}{Inside a larger team} & & \\multicolumn{2}{c}{Held-out loss}\\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){6-7}\nOrder $m$ & Possible & Present & Expected & $\\widehat\\beta_m^{\\mathrm{sub}}$ & Without & With\\\\",
         lines,

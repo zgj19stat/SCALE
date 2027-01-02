@@ -40,18 +40,18 @@ ax.fill_between([*xu, xf, x1], [*yu, yf, yf], y1, step="post", color=RUST, alpha
 ax.plot(xu, yu, color=RUST, lw=1, marker="s", ms=2.4, zorder=3)
 ax.plot([xf], [yf], color=BROWN, marker="D", ms=3, lw=0, zorder=4)
 ax.plot([xs], [ys], color=TEAL, marker="o", ms=4.6, lw=0, zorder=5)
-ax.annotate("full\nlikelihood", (xf, yf), xytext=(0, 4), textcoords="offset points", ha="center", va="bottom",
+ax.annotate("Full\nLikelihood", (xf, yf), xytext=(0, 4), textcoords="offset points", ha="center", va="bottom",
             fontsize=5.8, color=BROWN, linespacing=.9)
 for b, x, y in zip(budgets, xu, yu):
     ax.annotate(f"{b}", (x, y), xytext=(3, 1.5), textcoords="offset points", ha="left", va="bottom", fontsize=5.3, color=RUST)
-ax.text(.8, .375, "uniform sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
-ax.text(.8, .328, "more draws,\nsame frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
+ax.text(.8, .375, "Uniform Sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
+ax.text(.8, .328, "More Draws,\nSame Frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
 ax.annotate("SCALE", (xs, ys), xytext=(-4, -.2), textcoords="offset points", ha="right", va="center", fontsize=6.5, color=TEAL,
             fontweight="bold")
 ax.annotate("", xy=(xs * 1.5, ys), xytext=(xf / 1.45, ys),
             arrowprops=dict(arrowstyle="-|>,head_width=.2,head_length=.4", color=TEAL, lw=.9, shrinkA=0, shrinkB=0), zorder=2)
 speed = round(xf / xs, -1)
-ax.text(np.sqrt(xs * xf), .2085, f"same error, {speed:,.0f}× faster", fontsize=5.8, color=TEAL, ha="center", va="top")
+ax.text(np.sqrt(xs * xf), .2085, f"Same Error, {speed:,.0f}× Faster", fontsize=5.8, color=TEAL, ha="center", va="top")
 print(f"full likelihood {xf:.1f} s, SCALE {xs:.3f} s, ratio {xf / xs:.0f}")
 plain = FuncFormatter(lambda v, _: f"{v:g}")
 ax.xaxis.set_major_locator(FixedLocator([.01, .1, 1, 10, 100, 1000]))
@@ -61,8 +61,8 @@ for axis in (ax.xaxis, ax.yaxis):
     axis.set_major_formatter(plain)
     axis.set_minor_formatter(NullFormatter())
 ax.yaxis.set_minor_locator(FixedLocator([]))
-ax.set_xlabel("fitting time (s)", fontsize=6.5, labelpad=1.2)
-ax.set_ylabel(r"relative error of $\hat p_e$", fontsize=6.5, labelpad=1.2)
+ax.set_xlabel("Fitting Time (s)", fontsize=6.5, labelpad=1.2)
+ax.set_ylabel(r"Relative Error of $\hat p_e$", fontsize=6.5, labelpad=1.2)
 ax.tick_params(length=2, pad=1.5)
 ax.tick_params(which="minor", length=1.2)
 fig.savefig(sys.argv[2], transparent=True, metadata={"CreationDate": None})

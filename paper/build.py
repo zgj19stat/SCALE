@@ -1,4 +1,4 @@
-"""Rebuild the numbers, tables and Figures 3 to 5 and D.1 of the article and its supplement from results/.
+"""Rebuild the numbers, tables and Figures 3 to 5 and C.1 of the article and its supplement from results/.
 
     python paper/build.py [--check [MANUSCRIPT_DIR]]
 

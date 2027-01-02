@@ -7,6 +7,7 @@ vector.
 """
 
 import os
+import re
 import sys
 from pathlib import Path
 
@@ -36,7 +37,7 @@ ink = "#132D40"
 mute = "#476173"
 light = "#BCCBD4"
 LEAST = dict(Z=5, U=20, V=20)  # distinct teams or citations of the other authors in the maps
-FIT = dict(full=("Full likelihood, {} authors", "#A3572A"), scale=("SCALE, 30,045 authors", "#19636D"))
+FIT = dict(full=("Full Likelihood, {} Authors", "#A3572A"), scale=("SCALE, 30,045 Authors", "#19636D"))
 hair = "#D5DFE4"
 chalk = "#F4F7F8"
 # A color key is local to a network, shared across both citation roles.
@@ -118,7 +119,7 @@ def save(fig, name):
     plt.close(fig)
 
 
-def head(a, i, y, title, note):
+def head(a, i, y, title, note=""):
     tx(a, 8, y, i, 16, ink, True)
     rule(a, 37, y - 10, 37, y + 10, light, 1.3)
     tx(a, 52, y, title, 17, ink, True)
@@ -134,7 +135,8 @@ def axes(fig, H, x, y, w, h):
 
 
 def wrap(label, width=26):
-    """A long label on two lines."""
+    """A label with every word capitalized, on two lines if it is long."""
+    label = re.sub(r"(?<![\w])[a-z]", lambda x: x[0].upper(), label)
     return label.replace(" & ", " &\n") if len(label) > width else label
 
 
@@ -175,13 +177,13 @@ def coauthor_map(a, links):
     shown = (g > 0) & (g <= K)
     xy = np.full((len(d), 2), np.nan)
     xy[shown] = d.loc[shown, ["Z_map_x", "Z_map_y"]].to_numpy() * radius[g[shown], None] + center[g[shown]]
-    head(a, "A", 21, "Coauthorship communities", f"{shown.sum():,} authors in {K} communities")
-    tx(a, 9, 56, "Topic and two hubs", 12, mute, True)
+    head(a, "A", 21, "Coauthorship Communities", f"{shown.sum():,} Authors in {K} Communities")
+    tx(a, 9, 56, "Topic and Two Hubs", 12, mute, True)
     tx(
         a,
         991,
         56,
-        "Bars show the share of authors who collaborated only in teams of three or more",
+        "Share of Authors Only in Teams of Three or More",
         12,
         mute,
         False,
@@ -252,7 +254,7 @@ def coauthorship():
     z = np.load(RESULTS / "C-links.npz")
     coauthor_map(a, (z["i"], z["j"]))
     rule(a, 9, 770, 991, 770)
-    head(a, "B", 795, "Same 400 authors", "Colors and numbers as in A, assigned by the titles of the authors")
+    head(a, "B", 795, "Same 400 Authors")
     pair(fig, a, H, "C", "Z", zc, 400, 838)
     bars(a, "C", dict(Z="Coauthors"), 838, 68)
     save(fig, "coauthorship")
@@ -345,7 +347,7 @@ def pair(fig, a, H, kind, r, colors, count, y):
 
 def bars(a, kind, roles, y, step):
     """Share of the five nearest neighbors in the same field, and the share of all pairs in the same field."""
-    tx(a, 758, y - 13, "Neighbors in the same field", 12, ink, True)
+    tx(a, 758, y - 13, "Neighbors in the Same Field", 12, ink, True)
     block = 3 * step + 38
     y += (300 - block * len(roles) + 38) / 2 + (8 if len(roles) > 1 else 0)
     for r, name in roles.items():
@@ -354,9 +356,9 @@ def bars(a, kind, roles, y, step):
             tx(a, 758, y - 12, name, 12.3, ink, True)
         for k, (fit, label, color) in enumerate(
             (
-                ("full", "Full likelihood, small network", FIT["full"][1]),
-                ("scale", "SCALE, all authors", FIT["scale"][1]),
-                ("chance", "Random pairs of authors", "#8C9EA9"),
+                ("full", "Full Likelihood, Small Network", FIT["full"][1]),
+                ("scale", "SCALE, All Authors", FIT["scale"][1]),
+                ("chance", "Random Pairs of Authors", "#8C9EA9"),
             )
         ):
             at = y + k * step
@@ -378,10 +380,10 @@ def citations():
     np.add.at(joint, (u[both] - 1, v[both] - 1), 1)
     H = 1176
     fig, a = new(H)
-    head(a, "A", 16, "Cited and citing communities", f"{both.sum():,} authors in both roles")
-    tx(a, 10, 53, "Cited authors", 14.2, ink, True)
-    tx(a, 990, 53, "Citing authors", 14.2, ink, True, "right")
-    tx(a, 500, 53, "Authors in the same community in both roles", 12.1, mute, False, "center")
+    head(a, "A", 16, "Cited and Citing Communities", f"{both.sum():,} Authors in Both Roles")
+    tx(a, 10, 53, "Cited Authors", 14.2, ink, True)
+    tx(a, 990, 53, "Citing Authors", 14.2, ink, True, "right")
+    tx(a, 500, 53, "Same Community in Both Roles", 12.1, mute, False, "center")
     x1, x2 = 306, 694
     center = lambda k: 104 + 655 * k / (n - 1)
     unit = min(54, 560 / n) / max(joint.sum(0).max(), joint.sum(1).max())
@@ -452,9 +454,9 @@ def citations():
                 zorder=5,
             )
     rule(a, 8, 800, 992, 800)
-    head(a, "B", 825, "Same 256 authors", "Cited role. Colors and numbers as in A, assigned by the titles of the authors")
+    head(a, "B", 825, "Same 256 Authors", "Cited Role")
     pair(fig, a, H, "D", "U", dc, 256, 868)
-    bars(a, "D", dict(U="Cited authors", V="Citing authors"), 868, 37)
+    bars(a, "D", dict(U="Cited Authors", V="Citing Authors"), 868, 37)
     save(fig, "citations")
 
 

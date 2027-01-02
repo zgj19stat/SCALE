@@ -1,4 +1,4 @@
-"""Order-by-order sampling and the other fits that SCALE is compared with (Supplement C).
+"""Order-by-order sampling and the other fits that SCALE is compared with (Supplement B).
 
 For order-by-order sampling, `fit` starts from a pilot fitted to the pairs of vertices, samples the higher orders one after
 another from working inner-product models fitted to the orders already sampled, and maximizes the likelihood of the retained

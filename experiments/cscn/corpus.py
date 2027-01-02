@@ -1,5 +1,5 @@
 """Papers and titles behind every author, by role, and the citation counts used for the author table of
-Supplement E.
+Supplement D.
 
 python -m experiments.cscn.corpus          writes registry.csv
 """
