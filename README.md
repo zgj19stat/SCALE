@@ -64,7 +64,7 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | `experiments/<name>/` | One driver per experiment, with the design, options and output described at the top of the file. |
 | `results/<name>/` | Records of the reported runs. |
 | `paper/` | `build.py` and the summarizers, `values.tex` with the numbers that the manuscript inputs, `tables/` and `figures/`. |
-| `tests/` | Unit tests, most of them against enumeration on small hypergraphs, and the checks reported in Supplement C.4. |
+| `tests/` | Unit tests, most of them against enumeration on small hypergraphs, and the checks of the implementation. |
 
 ## From the paper to the code
 
@@ -77,9 +77,10 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | Section 2.3, directed model | `scale/lattice_directed.py` |
 | Section 2.4, Supplement B.2: difference sampling | `scale/difference.py`, `scale/design.py` |
 | Numbers of nodes and multiplications in Sections 2.2 and 2.3 | `paper/statements.py` |
-| Section 3, Supplement A | Theory without code. The experiments on coverage and the degree model (Supplement D.8) illustrate Theorem 2. |
+| Section 3, Supplement A | Theory without code. The experiments on coverage and the degree model (Supplement D.9) illustrate Theorem 2. |
 | Supplement C, Algorithm C.1: order-by-order sampling, thinning, seed completion | `scale/fit.py`, `scale/design.py` |
-| Supplement C.4: checks against enumeration | `tests/check_implementation.py`, `results/implementation/checks.json` |
+| Checks of the implementation against enumeration | `tests/check_implementation.py`, `results/implementation/checks.json` |
+| Supplement A.3: sums for interactions without nonnegative joining odds | `tests/test_expansions.py`, `results/implementation/checks.json` |
 
 ### Simulations
 
@@ -93,13 +94,15 @@ The first call compiles the numerical kernels, which takes about half a minute. 
 | Table 2 | `experiments/other_models/` | `results/other_models/` | `paper/other_models.py` |
 | Table D.1 | | Settings of the drivers | `paper/settings.py` |
 | Table D.2 | `experiments/timing/` | `results/timing/` | `paper/timing.py` |
+| Supplement D.2: fits from random starts | `experiments/starts/` | `results/starts/` | `paper/statements.py` |
 | Table D.3 | `experiments/full_likelihood/` | `results/full_likelihood/` | `paper/recovery.py` |
 | Table D.4 | `experiments/joint/` | `results/joint/regular.csv.gz` | `paper/recovery.py` |
 | Table D.5, weighting check in Supplement D.4 | `experiments/other_models/`, `experiments/other_models/ipw_check.py` | `results/other_models/` | `paper/other_models.py` |
 | Table D.6 | `experiments/joint/`, `experiments/other_models/` with `--thinning` | `results/joint/`, `results/other_models/thinning.csv.gz` | `paper/other_models.py` |
-| Table D.7, vertices with few hyperedges in Supplement D.6 | `experiments/robustness/`, `experiments/robustness/low_degree.py` | `results/robustness/` | `paper/robustness.py` |
+| Table D.7 | `experiments/robustness/` | `results/robustness/` | `paper/robustness.py` |
+| Figure D.1: errors against the mean degree | `experiments/density/` | `results/density/` | `paper/density.py` |
 | Table D.8 | `experiments/cine/` | `results/cine/` | `paper/cine.py` |
-| Table D.9, Newton step in Supplement D.8 | `experiments/coverage/`, `experiments/coverage/newton_step.py` | `results/coverage/` | `paper/inference.py` |
+| Table D.9, Newton step in Supplement D.9 | `experiments/coverage/`, `experiments/coverage/newton_step.py` | `results/coverage/` | `paper/inference.py` |
 | Table D.10 | `experiments/degree_model/` | `results/degree_model/` | `paper/inference.py` |
 | Numbers and comparisons written out in the text | | The records above | `paper/statements.py` |
 
@@ -113,17 +116,18 @@ The [workflow](experiments/cscn/README.md) lists the commands in order, and [res
 | Table E.3: fits to different training data | `experiments/cscn/nested.py` | `nested.csv` | `paper/cscn.py` |
 | Figures 4 and 5, Table E.6: communities, hubs, labels | `experiments/cscn/communities.py`, `maps.py`, `labels.py` | `C-*.csv`, `D-*.csv`, `communities-*.csv` | `paper/cscn_figures.py` |
 | Section 5 and Supplement E.5: flows between the citation roles | `experiments/cscn/communities.py`, `summarize.py` | `flows.csv` | `paper/cscn_statements.py` |
-| Table E.7: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py` |
-| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `starts.csv`, `timing.csv` | `paper/cscn.py` |
-| Supplement E.1: number of directions in the tensor | `experiments/cscn/citation_fit.py` | `directions.csv` | `paper/cscn.py` |
+| Table E.7: nesting effects | `experiments/cscn/coauthor_fit.py`, `nesting.py` | `nesting*.csv` | `paper/cscn.py` |
+| Table E.8: shared contacts | `experiments/cscn/shared.py` | `shared.csv` | `paper/cscn.py` |
+| Table E.1: starts and times | `experiments/cscn/coauthor_fit.py`, `citation_fit.py`, `timing.py` | `fits.csv`, `timing.csv` | `paper/cscn.py` |
+| Supplement E.1: number of directions in the tensor | `experiments/cscn/citation_fit.py` | `directions.csv` | `paper/cscn_statements.py` |
 | Figures 4 and 5, Table E.5: the same authors in the small and the large fits | `experiments/cscn/same.py` | `same-*.csv` | `paper/cscn.py`, `paper/cscn_figures.py` |
 | Table E.4: full likelihood on small networks | `experiments/cscn/small.py` | `small.csv` | `paper/cscn.py` |
-| Table E.8: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
+| Table E.9: authors with high citation counts | `experiments/cscn/corpus.py` | `registry.csv` | `paper/cscn.py` |
 | Numbers written out in the text | | The records above | `paper/cscn_statements.py` |
 
 ## Reproducing the paper
 
-Rebuild the numbers, the tables and Figures 3 to 5 from the records:
+Rebuild the numbers, the tables and Figures 3 to 5 and D.1 from the records:
 
 ```sh
 python paper/build.py
@@ -146,7 +150,7 @@ python -m experiments.joint.run regular --graphs 1
 
 New records go to `output/`, with the same columns as those in `results/`. Every driver of a simulation takes `--graphs`, for example `1-100`, and `--out`, and most take `--methods`. The saved fitting times alone add up to more than three days.
 
-Every fit runs on one thread. The random numbers depend only on the graph and the stage of the fit, so every graph can be rerun on its own. The drivers restrict the numerical libraries to code paths that give the same results on all x86-64 processors, and the reported errors then repeat to about nine digits. The saved fits of CINE used AVX-512 code paths, as `experiments/cine/run.py` explains. Fitting times depend on the machine. Two cloud machines with four cores measured the times of the article. At most two fits ran at a time for `results/timing/`, `results/full_likelihood/` and `results/other_models/` with the distance, directed and two-part models, except for CINE at n = 1,024 and the fits that reached the limit of two hours. Elsewhere up to four fits ran at a time. The times in `results/timing/`, `results/full_likelihood/`, `results/cscn/` and `results/other_models/` for the distance, directed and two-part models come from an Intel Xeon with 2.60 GHz, and all others from an Intel Xeon with 2.10 GHz. For the inner-product and squared-distance models, the likelihoods over listed or sampled hyperedges use the loops of `scale/kernels.py` in every experiment whose times the article compares. The times of SCALE in `results/joint/`, `results/robustness/` and `results/other_models/` include the computation of the diagnostics in `details`.
+Every fit runs on one thread. The random numbers depend only on the graph and the stage of the fit, so every graph can be rerun on its own. The drivers restrict the numerical libraries to code paths that give the same results on all x86-64 processors, and the reported errors then repeat to about nine digits. The saved fits of CINE used AVX-512 code paths, as `experiments/cine/run.py` explains. Fitting times depend on the machine. All times come from cloud machines with four cores, and at most four fits ran at a time. The times of the hyperbolic and triadic models and those in `results/cine/`, `results/coverage/` and `results/degree_model/` come from an Intel Xeon with 2.10 GHz, those in `results/cscn/small.csv` from one with 2.60 GHz, and all others from one with 2.30 GHz. For the inner-product and squared-distance models, the likelihoods over listed or sampled hyperedges use the loops of `scale/kernels.py` in every experiment whose times the article compares. The times of SCALE in `results/joint/`, `results/robustness/` and `results/other_models/` include the computation of the diagnostics in `details`.
 
 ### Records
 

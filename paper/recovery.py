@@ -98,9 +98,8 @@ def main():
     small_mean = small.groupby("fit")[["rrmse_4", "seconds"]].mean()
     introduction = {
         "S1/large/scale/minutes": f"{mean('large', 'scale', 'seconds') / 60:.1f}",
-        "S1/large/uniform/minutes": f"{mean('large', 'uniform4', 'seconds') / 60:.1f}",
-        "S1/large/ratio9": f"{ratio('large', 'uniform4', 'rrmse_9'):.0f}",
         "S1/large/scale/rrmse9": f"{mean('large', 'scale', 'rrmse_9'):.2f}",
+        "S1/budget/timeratio": f"{ratio('regular', 'uniform256', 'seconds'):.0f}",
         "S1/small/scale/seconds": f"{small_mean.seconds['scale']:.1f}",
         "S1/small/full/minutes": f"{full.seconds.mean() / 60:.1f}"}
 
@@ -109,28 +108,12 @@ def main():
     a, b = (small[small.method == m].set_index("graph") for m in ("scale", "full"))
     gap = max((a[c] - b[c]).abs().max() for c in ("rrmse_2", "rrmse_3", "rrmse_4", "rrmse"))
     simulation = {
-        "S4/regular/orderwise/ratio9": f"{ratio('regular', 'orderwise4', 'rrmse_9'):.1f}",
         "S4/regular/uniform/ratio2": f"{ratio('regular', 'uniform4', 'rrmse_2'):.1f}",
         "S4/regular/uniform/ratio9": f"{ratio('regular', 'uniform4', 'rrmse_9'):.0f}",
-        "S4/regular/scale/error": f"{mean('regular', 'scale'):.3f}",
-        "S4/regular/orderwise/error": f"{mean('regular', 'orderwise4'):.3f}",
-        "S4/weak/scale/error": f"{mean('weak', 'scale'):.3f}",
-        "S4/weak/orderwise/error": f"{mean('weak', 'orderwise4'):.3f}",
-        "S4/budget/orderwise64/error": f"{mean('regular', 'orderwise64'):.3f}",
-        "S4/budget/orderwise64/seconds": f"{mean('regular', 'orderwise64', 'seconds'):.0f}",
-        "S4/budget/allpairs64/error": f"{mean('regular', 'orderwise_pairs64'):.3f}",
-        "S4/budget/allpairs64/seconds": f"{mean('regular', 'orderwise_pairs64', 'seconds'):.0f}",
-        "S4/budget/uniform256/ratio9": f"{ratio('regular', 'uniform256', 'rrmse_9'):.1f}",
         "S4/allpairs/hybrid": f"{pairs['orderwise_pairs64']:.3f}",
-        "S4/allpairs/orderwise": f"{pairs['orderwise64']:.3f}",
         "S4/allpairs/scale": f"{pairs['scale']:.3f}",
         "S4/budget/orderwise64/gap": f"{100 * (ratio('regular', 'orderwise64', 'rrmse') - 1):.0f}",
         "S4/budget/orderwise64/ratio": f"{ratio('regular', 'orderwise64', 'seconds'):.0f}",
         "S4/small/gap": scientific(gap),
-        "S4/small/timeratio": f"{round(full.seconds.mean() / small_mean.seconds['scale'], -1):.0f}",
-        "S4/small/full/lo": f"{full.seconds.min():.0f}",
-        "S4/small/full/hi": f"{full.seconds.max():.0f}",
-        "S4/small/uniform256/error4": f"{small_mean.rrmse_4['uniform256']:.3f}",
-        "S4/small/uniform256/seconds": f"{small_mean.seconds['uniform256']:.1f}",
-        "S4/small/error4": f"{small_mean.rrmse_4['scale']:.3f}"}
+        "S4/small/timeratio": f"{round(full.seconds.mean() / small_mean.seconds['scale'], -1):.0f}"}
     return introduction, simulation

@@ -27,7 +27,8 @@ def main():
     write("robustness", "tab:robustness",
           "Four-dimensional positions and degree heterogeneity at $n=10^4$ with regular dyadic participation and "
           "orders two through nine.",
-          "The first panel has degree parameters with standard deviation 0.5, and the other two have $r=2$. "
+          "The first panel has degree parameters with standard deviation 0.5. The other two have $r=2$, and every method "
+          "uses the penalty $\\frac12\\sum_{i=1}^n\\|z_i\\|^2$. "
           "Parentheses give Monte Carlo standard errors ($10^{-3}$ units for errors, seconds for time). Bold marks "
           "the smallest mean in each column of each panel.",
           "lrrrrrr",
@@ -38,9 +39,8 @@ def main():
         return select(data, setting=setting, fit=fit)
 
     out = {"S4/rank4/scale/seconds": f"{part('rank4', 'scale').seconds.mean():.0f}",
-           "S4/rank4/orderwise/seconds": f"{part('rank4', 'orderwise4').seconds.mean():.0f}",
            "S4/rank4/ratio": f"{part('rank4', 'orderwise4').rrmse.mean() / part('rank4', 'scale').rrmse.mean():.2f}",
            "S4/rank4/median": f"{part('rank4', 'scale').seconds.median():.0f}"}
-    for key, fit in (("scale", "scale"), ("orderwise", "orderwise4"), ("seed", "seed4")):
+    for key, fit in (("scale", "scale"), ("orderwise", "orderwise4")):
         out[f"S4/sd1/{key}/position"] = f"{part('sd1', fit).position_rmse.mean():.3f}"
     return out

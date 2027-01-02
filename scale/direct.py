@@ -7,6 +7,7 @@ Order m has odds exp(beta_m + s_e). The sum of log(1 + odds) over all possible h
           (scale/lattice.py, scale/lattice_directed.py). With three terms, possible hyperedges with odds above HEAVY are
           listed (scale/heavy.py) and enter exactly.
 The intercepts are profiled out: at every parameter value the expected number of hyperedges equals the observed one.
+Nesting effects (`nested`) multiply the odds of listed possible hyperedges by exp(delta_m). The sum changes only at these sets.
 Models: inner product, squared distance (`distance`), and the directed inner product (orders are pairs of sizes).
 """
 
@@ -21,6 +22,7 @@ from scale.domain import candidate_chunks
 from scale.heavy import above, edge_gradients, edge_scores
 from scale.lattice import Layer, present
 from scale.lattice_directed import DirectedLayer
+from scale.nested import member
 
 EXACT_LIMIT = 250_000  # number of possible hyperedges up to which an order is listed
 SECOND_TERM = 1e-4  # relative size of the second term above which an order uses three terms
@@ -64,16 +66,38 @@ def _beyond(s, beta, w):
     return total, f, d
 
 
+@njit(cache=True, fastmath=True)
+def _lifted(s, beta, delta, w, p):
+    """Sum of log(1 + u e^delta) - log(1 + u) over the listed odds u. w receives its derivative in beta and p the
+    probabilities with the effect. Also the sums of w and of its derivative."""
+    total = 0.0
+    f = 0.0
+    d = 0.0
+    up = np.exp(delta)
+    for e in range(len(s)):
+        u = np.exp(beta + s[e])
+        v = u * up
+        q = u / (1.0 + u)
+        p[e] = v / (1.0 + v)
+        w[e] = p[e] - q
+        total += np.log1p(v) - np.log1p(u)
+        f += w[e]
+        d += p[e] * (1.0 - p[e]) - q * (1.0 - q)
+    return total, f, d
+
+
 class Exact:
     """All possible hyperedges of one order."""
 
-    def __init__(self, n, r, m, count, shift):
+    def __init__(self, n, r, m, count, shift, nested=None):
         self.E = np.concatenate(list(candidate_chunks(n, m))).astype(np.int32)
         self.shift = shift
         self.s = np.empty(len(self.E))
         self.p = np.empty(len(self.E))
         self.count = count
         self.beta = log(count / len(self.E))
+        self.nested = None if nested is None else member(self.E, nested)
+        self.delta = 0.0
 
     def select(self, theta, first_only=False):
         pass
@@ -83,6 +107,8 @@ class Exact:
 
     def absent(self, theta, first_only=False):
         edge_scores(theta, self.E, self.shift, self.s)
+        if self.nested is not None:
+            self.s[self.nested] += self.delta
         beta = self.beta
         for _ in range(100):
             f, d = _count(self.s, beta)
@@ -98,11 +124,15 @@ class Exact:
         edge_gradients(theta, self.E, self.p, self.shift, g)
         return beta, total, g
 
+    def expected(self):
+        """Expected number of present hyperedges among the nested sets."""
+        return float(self.p[self.nested].sum())
+
 
 class Series:
     """The series of one order with one or three terms, corrected at the listed hyperedges when it has three."""
 
-    def __init__(self, n, r, m, count, h, tol, tail, umax, shift, fraction=1.0):
+    def __init__(self, n, r, m, count, h, tol, tail, umax, shift, fraction=1.0, nested=None):
         kind = DirectedLayer if isinstance(m, tuple) else Layer
         # Higher powers weigh large odds more and get a finer step.
         self.new = lambda q: kind(
@@ -115,6 +145,9 @@ class Series:
         self.m = m
         self.count, self.terms, self.lf, self.fraction = count, 1, log(fraction), fraction
         self.heavy = None
+        # The nested sets with their scores, derivatives and probabilities.
+        self.nested = None if nested is None else (nested, *np.empty((3, len(nested))))
+        self.delta = 0.0
 
     def select(self, theta, first_only=False):
         for L in self.layers[: 1 if first_only else self.terms]:
@@ -127,6 +160,8 @@ class Series:
         if isinstance(self.m, tuple) or self.fraction < 1.0:
             return
         logZ = [L.value(theta)[0] for L in self.layers]
+        if self.nested is not None:
+            edge_scores(theta, self.nested[0], self.shift, self.nested[1])
         # The list depends on the intercept, and the intercept on the list: start low and repeat until both settle.
         beta = log(self.count) - logZ[0]
         for _ in range(12):
@@ -175,6 +210,10 @@ class Series:
                 _, a, b = _beyond(heavy[1], base + lu, heavy[2])
                 f += a / self.count
                 d += b / self.count
+            if self.nested is not None:
+                _, a, b = _lifted(self.nested[1], base + lu, self.delta, *self.nested[2:])
+                f += self.fraction * a / self.count
+                d += self.fraction * b / self.count
             if not d > 0:
                 raise FloatingPointError("series outside its range")
             step = max(-1.0, min(1.0, f / d))
@@ -191,6 +230,8 @@ class Series:
         heavy = self.heavy if len(vals) == 3 else None
         if heavy is not None:
             edge_scores(theta, heavy[0], self.shift, heavy[1])
+        if self.nested is not None:
+            edge_scores(theta, self.nested[0], self.shift, self.nested[1])
         beta, terms = self.intercept([v + self.lf for v, _ in vals], heavy)
         g = np.zeros_like(theta)
         total = 0.0
@@ -200,7 +241,15 @@ class Series:
         if heavy is not None:
             total += _beyond(heavy[1], beta, heavy[2])[0]
             edge_gradients(theta, heavy[0], heavy[2], self.shift, g)
+        if self.nested is not None:
+            E, s, w, p = self.nested
+            total += self.fraction * _lifted(s, beta, self.delta, w, p)[0]
+            edge_gradients(theta, E, self.fraction * w, self.shift, g)
         return beta, total, g
+
+    def expected(self):
+        """Expected number of present hyperedges among the nested sets."""
+        return self.fraction * float(self.nested[3].sum())
 
     def next_term(self, theta, beta):
         """Relative size of the first neglected term at the solution, without the listed hyperedges."""
@@ -222,6 +271,7 @@ def fit(
     init,
     *,
     sampled=None,
+    nested=None,
     loss=None,
     beta0=None,
     h=1.5,
@@ -251,6 +301,7 @@ def fit(
     init      starting value, for example scale.likelihood.spectral
     sampled   order -> (hyperedges, present, offset) of further orders that enter with offsets, with kernel `loss` and
               starting intercepts `beta0` (scale/pairs.py)
+    nested    order -> possible hyperedges whose log odds increase by delta_m, for example scale.nested.inside(observed)
     h, tol, tail     step of the lattice, relative size below which a node is dropped, and reach of the first selection
     ridge_z, ridge_a penalties (ridge / 2) times the sums of squared positions and degree parameters
     fraction         share of the possible hyperedges that belong to the data when some are held out at random
@@ -263,7 +314,7 @@ def fit(
     """
     started = perf_counter()
     r = init.shape[1] - 1
-    sampled = sampled or {}
+    sampled, nested = sampled or {}, nested or {}
     directed = len(init) == 2 * n
     shift = lambda m: float(m) if distance else 1.0
 
@@ -277,9 +328,9 @@ def fit(
     norm = sum(len(obs[m]) for m in orders) + sum(int(sampled[m][1].sum()) for m in extra)
     terms_ = {
         m: (
-            Exact(n, r, m, len(obs[m]), shift(m))
+            Exact(n, r, m, len(obs[m]), shift(m), nested.get(m))
             if not directed and sizes(n, m) <= exact_limit
-            else Series(n, r, m, len(obs[m]), h, tol, tail, umax, shift(m), fraction)
+            else Series(n, r, m, len(obs[m]), h, tol, tail, umax, shift(m), fraction, nested.get(m))
         )
         for m in orders
     }
@@ -287,6 +338,10 @@ def fit(
     size = np.linalg.norm(theta[:, 1:], axis=1)
     theta[:, 1:] *= np.minimum(1.0, cap * np.sqrt(np.mean(size**2)) / np.maximum(size, 1e-300))[:, None]
     b = np.array([beta0[m] for m in extra]) if K else np.empty(0)
+    lift = sorted(nested)
+    J = len(lift)
+    within = np.array([member(obs[m], nested[m]).sum() for m in lift], float)  # present nested hyperedges
+    d0 = [log(k / len(nested[m]) * sizes(n, m) / len(obs[m])) for m, k in zip(lift, within)]
     dim = theta.size
     betas = {}
     one = True
@@ -302,6 +357,7 @@ def fit(
     unit_b = np.array(
         [max(1.0, (sampled[m][1].sum() / (degree.mean() + 1.0)) ** 0.5) if precondition else 1.0 for m in extra]
     )
+    unit_d = np.maximum(1.0, np.sqrt(within / 3))
 
     best = [None]
 
@@ -329,7 +385,10 @@ def fit(
         g = np.zeros_like(th)
         gp = np.zeros_like(th)
         gb = np.zeros(K)
+        gd = np.zeros(J)
         value = 0.0
+        for j, m in enumerate(lift):
+            terms_[m].delta = x[dim + K + j] / unit_d[j]
         for m, T in terms_.items():
             if moving:
                 T.select(th, True)
@@ -337,6 +396,9 @@ def fit(
             value += a - len(obs[m]) * betas[m] - present(th, obs[m], gp, shift(m))
             g += ga
         g -= gp
+        for j, m in enumerate(lift):
+            gd[j] = terms_[m].expected() - within[j]
+            value -= within[j] * terms_[m].delta
         for j, m in enumerate(extra):
             E, y, o = sampled[m]
             v, gb[j] = loss(th, x[dim + j] / unit_b[j], E, y, o, None, 0, g)
@@ -346,13 +408,13 @@ def fit(
             g[:, 1:] += ridge_z * th[:, 1:]
             g[:, 0] += ridge_a * th[:, 0]
         g = centered(g)
-        return value / norm, np.r_[g.ravel() / unit, gb / unit_b] / norm
+        return value / norm, np.r_[g.ravel() / unit, gb / unit_b, gd / unit_d] / norm
 
     nit = nfev = 0
     log_ = []
-    x = np.r_[np.clip(theta, -bound, bound).ravel() * unit, b * unit_b]
+    x = np.r_[np.clip(theta, -bound, bound).ravel() * unit, b * unit_b, d0 * unit_d]
     converged = False
-    limits = [(-bound * u, bound * u) for u in unit] + [(None, None)] * K
+    limits = [(-bound * u, bound * u) for u in unit] + [(None, None)] * (K + J)
     plan = [(k, True) for k in early] + [(k, False) for k in later]
     s = restarts = 0
     reduced = set()
@@ -451,6 +513,7 @@ def fit(
         distant_trials=failures[0],
         restarts=restarts,
         reduced=sorted(map(str, reduced)),
+        delta={m: float(x[dim + K + j] / unit_d[j]) for j, m in enumerate(lift)},
     )
     # Diagnostics outside the clock: change of log Z_1 when the nodes are chosen anew, and the first neglected term.
     drift = 0.0

@@ -12,7 +12,7 @@
 \input{glyphs.tex}
 \foreach \x/\m in {1.05/2,2.6/3,4.2/4,6.0/10} \node[font=\footnotesize,text=cNavy] at (\x,3.6) {$m=\m$};
 \node[font=\bfseries,text=cGray] at (5.12,2.55) {$\cdots$};
-\foreach \x/\c/\s in {1.05/{4.5\times10^{8}}/footnotesize,2.6/{4.5\times10^{12}}/footnotesize,4.2/{3.4\times10^{16}}/small,6.0/{1.65\times10^{38}}/normalsize}
+\foreach \x/\c/\s in {1.05/{4.5\times10^{8}}/footnotesize,2.6/{4.5\times10^{12}}/footnotesize,4.2/{3.4\times10^{16}}/small,5.95/{1.65\times10^{38}}/small}
   \node[font=\csname\s\endcsname,text=cRed,anchor=base] at (\x,1.05) {$\c$};
 \fill[cRedBg,draw=cRed!35,line width=.25pt] (0.3,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cRed] at (0.48,0.235) {possible hyperedges};
 \fill[cNavy] (3.4,0.22) rectangle ++(0.15,0.15); \node[cpt,anchor=base west,text=cNavy] at (3.58,0.235) {present hyperedges};
@@ -31,7 +31,7 @@
     \node[font=\scriptsize\bfseries,text=white,anchor=west] at (0.05,\y) {\t};
     \node[font=\scriptsize,text=white,anchor=east,text depth=0pt] at (\lgn{5}-0.05,\y) {$100{,}000$};}
   \node[font=\scriptsize\bfseries,text=cNavy,anchor=west] at (0,2.0) {highest order, $n=500$};
-  \foreach \y/\c/\v/\t in {1.65/cFull/3/{full likelihood, $3$}, 1.33/cCine/5/{CINE, $5$}}{
+  \foreach \y/\c/\v/\t in {1.65/cFull/4/{full likelihood, $4$}, 1.33/cCine/5/{CINE, $5$}}{
     \fill[\c,rounded corners=1pt] (0,\y-0.11) rectangle (\lgm{\v},\y+0.11);
     \node[font=\scriptsize,text=\c,anchor=west] at (\lgm{\v}+0.086,\y) {\t};}
   \foreach \y/\c/\t in {1.01/cRust/{uniform}, 0.69/cTeal/{SCALE}}{

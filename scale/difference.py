@@ -158,7 +158,7 @@ class Draws:
 def fit_difference(
     graph, seed, gamma, *, ridge=1.0, start=40, outer=2, inner=100, stop=3e-3, reach=2.0, offsets=0, h=1.5, tol=1e-6
 ):
-    """Fit the triadic or hyperbolic model with gamma draws per present hyperedge.
+    """Fit the triadic or hyperbolic model with gamma draws per present hyperedge, a number or a dictionary by order.
 
     ridge          penalty (ridge / 2) sum_i ||z_i||^2
     start          iterations of the likelihood with offsets that gives the starting value
@@ -169,6 +169,7 @@ def fit_difference(
     clock = perf_counter()
     obs = graph.observed
     orders = sorted(obs)
+    budget = {m: (gamma[m] if isinstance(gamma, dict) else gamma) * len(obs[m]) for m in orders}
     n, w = graph.truth.shape
     r = w - 1
     target = graph.target
@@ -192,7 +193,7 @@ def fit_difference(
         restarts += i['restarts']
     phi0 = {m: working[group[m]] for m in orders}
     times = dict(working=perf_counter() - clock, restarts=restarts)
-    draws = {m: Draws(phi0[m], m, gamma * len(obs[m]), seed) for m in orders}
+    draws = {m: Draws(phi0[m], m, budget[m], seed) for m in orders}
     times['draws'] = perf_counter() - clock
 
     # Starting value: the target likelihood with offsets on the same draws, for a few iterations.
@@ -308,7 +309,7 @@ def fit_difference(
         ):  # the pairs of this model have the product form: their working model is the current value itself
             phi0[2] = theta.copy()
             gamma0[2] = beta[2]
-            draws[2] = D = Draws(theta, 2, gamma * len(obs[2]), seed, 26 + k)
+            draws[2] = D = Draws(theta, 2, budget[2], seed, 26 + k)
             buffers[2] = np.empty(len(D.E))
             zero[2] = np.zeros(len(D.E), bool)
             off[2] = np.zeros(len(D.E))

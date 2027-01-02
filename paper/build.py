@@ -1,9 +1,9 @@
-"""Rebuild the numbers, tables and Figures 3 to 5 of the article and its supplement from results/.
+"""Rebuild the numbers, tables and Figures 3 to 5 and D.1 of the article and its supplement from results/.
 
     python paper/build.py [--check [MANUSCRIPT_DIR]]
 
-Writes paper/tables/*.tex, paper/values.tex (the macros that the manuscript inputs) and simulation.pdf, coauthorship.pdf and
-citations.pdf in paper/figures/.
+Writes paper/tables/*.tex, paper/values.tex (the macros that the manuscript inputs) and simulation.pdf, density.pdf,
+coauthorship.pdf and citations.pdf in paper/figures/.
 Figures 1 and 2 are built by paper/figures/motivation/build.sh and paper/figures/pipeline/build.sh, which need xelatex.
 
 --check without a directory compares the rebuilt numbers and tables with paper/SHA256SUMS. --check MANUSCRIPT_DIR compares
@@ -22,6 +22,7 @@ import cine
 import cscn
 import cscn_figures
 import cscn_statements  # noqa: F401
+import density
 import inference
 import other_models
 import recovery
@@ -33,16 +34,13 @@ import timing
 
 HERE = Path(__file__).resolve().parent
 OWN_TABLES = ("budgets", "cine", "coverage", "degree-model", "full-likelihood", "joint-recovery", "other-models",
-              "robustness", "settings", "targets", "timing", "variants", "cscn-authors", "cscn-fits", "cscn-labels", "cscn-loss", "cscn-nested",
+              "robustness", "settings", "targets", "timing", "variants", "cscn-authors", "cscn-fits", "cscn-labels", "cscn-loss", "cscn-nested", "cscn-nesting",
               "cscn-same", "cscn-shared", "cscn-small")
-OWN_FIGURES = ("motivation", "pipeline", "simulation", "coauthorship", "citations")
-DEFINITION = re.compile(r"\\(?:expandafter\\def\\csname VSim@(?P<key>[^\\]+)\\endcsname|newcommand\{\\(?P<name>Scale\w+)\})"
-                        r"\{(?P<value>.*)\}$")
+OWN_FIGURES = ("motivation", "pipeline", "simulation", "density", "coauthorship", "citations")
+DEFINITION = re.compile(r"\\expandafter\\def\\csname VSim@(?P<key>[^\\]+)\\endcsname\{(?P<value>.*)\}$")
 
 
 def define(key, value):
-    if key.startswith("Scale"):
-        return f"\\newcommand{{\\{key}}}{{{value}}}"
     return f"\\expandafter\\def\\csname VSim@{key}\\endcsname{{{value}}}"
 
 
@@ -50,7 +48,7 @@ def build():
     """Run every summarizer and write the macros, each of which has one source."""
     introduction, simulations = recovery.main()
     parts = [(None, settings.main()), ("Section 1", introduction), ("Section 4", simulations)]
-    for module in (other_models, robustness, timing, inference, cine):
+    for module in (other_models, robustness, density, timing, inference, cine):
         new = module.main()
         if set(new) & set(simulations):
             raise ValueError(f"{module.__name__} repeats a macro")
@@ -69,7 +67,7 @@ def macros(path):
     found = {}
     for line in Path(path).read_text().splitlines():
         if match := DEFINITION.match(line.strip()):
-            found[match["key"] or match["name"]] = match["value"]
+            found[match["key"]] = match["value"]
     return found
 
 
@@ -88,7 +86,7 @@ def compare(manuscript):
     article = "".join((folder / "JASA_preparing" / f"{name}.tex").read_text() for name in ("main", "supplement"))
     inputs = set(re.findall(r"\\input\{\.\./Tables/([^}]*)\}", article))
     sources = article + "".join((folder / "Tables" / f"{name}.tex").read_text() for name in sorted(inputs))
-    used = set(re.findall(r"\\Vsim\{([^}]*)\}", sources)) | set(re.findall(r"\\(Scale[A-Z][A-Za-z]*)", sources))
+    used = set(re.findall(r"\\Vsim\{([^}]*)\}", sources))
     ours, theirs = macros(HERE / "values.tex"), macros(folder / "JASA_preparing" / "values.tex")
     problems = [f"macro {k} has no source here" for k in sorted(used - set(ours))]
     problems += [f"macro {k}: {ours[k]} here, {theirs.get(k)} in the manuscript"

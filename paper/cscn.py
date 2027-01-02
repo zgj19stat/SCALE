@@ -46,6 +46,8 @@ def bold(values, digits, smallest=True):
 
 def relative(data):
     """Held-out loss as a percentage of the loss under constant probabilities."""
+    if data[["loss", "constant"]].isna().any(axis=None):
+        raise ValueError("a held-out loss is missing")
     return 100 * data.loss.sum() / data.constant.sum()
 
 
@@ -85,24 +87,18 @@ def losses():
         row(name, label, *(c[i] for c in columns[:6]), *["---"] * 4, columns[6][i])
         for i, (name, label) in enumerate((("SCALE", "---"), ("Uniform", "4")))
     ]
-    d = pick(co, "scale", None)
-    per = [integer(int(d[d.split == s].test.sum())) for s in SPLITS]
     write(
         "cscn-loss",
         "tab:cs-loss",
         "Held-out loss as a percentage of the loss under constant probabilities.",
-        "Splits 1--5 each hold out a random tenth of the possible hyperedges. Mean divides the sums over the splits, also by order. Time is the mean fitting time in seconds over the five splits. Bold marks the smallest value in each column.",
+        "Splits 1--5 each hold out a random tenth of the possible hyperedges. Mean divides the sums over the splits, also by order. Time is the mean fitting time in seconds. Bold marks the smallest value in each column.",
         "lrrrrrrrrrrrr",
         "& & \\multicolumn{6}{c}{Split} & \\multicolumn{4}{c}{Order} & \\\\\n\\cmidrule(lr){3-8}\\cmidrule(lr){9-12}\nMethod & $\\gamma$ & 1 & 2 & 3 & 4 & 5 & Mean & 2 & 3 & 4 & 5--10 & Time\\\\",
         body,
         "\\footnotesize",
         "2.7pt",
     )
-    return out | {
-        "S5/co/constant": integer(round(d.constant.sum() / 5)),
-        "S5/co/testlo": min(per),
-        "S5/co/testhi": max(per),
-    }
+    return out
 
 
 def fits():
@@ -126,12 +122,10 @@ def fits():
         body.append(GAP)
         best = f.objective.idxmin()
         out |= {
-            f"S5/{short}/{'minutes' if short == 'co' else 'seconds'}": f"{t[0] / (60 if short == 'co' else 1):.1f}",
+            f"S5/{short}/{'minutes' if short == 'co' else 'seconds'}": f"{t[best] / 60:.1f}" if short == "co" else f"{t[best]:.0f}",
             f"S5/{short}/best": str(best + 1),
             f"S5/{short}/spread": f"{100 * (f.objective.max() / f.objective.min() - 1):.{3 if short == 'co' else 2}f}",
         }
-    u = clock[(clock.network == "D") & (clock.data == "full") & (clock.method == "uniform")].seconds.iloc[0]
-    out["S5/ci/uniform/seconds"] = f"{u:.1f}"
     write(
         "cscn-fits",
         "tab:cs-time",
@@ -175,15 +169,48 @@ def nested():
         sep="5pt",
         place="!htbp",
     )
-    out |= {f"S5/nested/{k}": f"{cells[k][3]:.1f}" for k in ("small", "authors", "orders")}
-    out |= {f"S5/nested/{k}/pairs": f"{cells[k][4]:.1f}" for k in ("pairs", "authors")}
+    out |= {f"S5/nested/{k}": f"{cells[k][3]:.1f}" for k in ("small", "authors")}
     e = d[d.network == "D"]
     if sorted(e.split.unique()) != SPLITS:
         raise ValueError("nested citations: incomplete splits")
     out |= {
         f"S5/nested/ci/{k}": f"{100 * e[k].sum() / e.constant.sum():.1f}" for k in ("small", "authors", "orders")
     }
-    return out | {"S5/nested/test": str(int(c[c.target == "small"].groupby("split").test.sum().mean().round()))}
+    return out
+
+
+def nesting():
+    """The fits with nesting effects: counts and estimates by order, and the held-out loss with and without the effects."""
+    d, loss, plain = records("nesting"), records("nesting-loss"), records("coauthor-loss")
+    full = d[d.data == "full"]
+    best = full[full.objective == full.objective.min()].set_index("order")
+    extended, scale = loss[loss.method == "nesting"], pick(plain, "scale", None)
+    if sorted(extended.split.unique()) != SPLITS or not d.converged.all():
+        raise ValueError("nesting: incomplete fits")
+    lines = []
+    for m in range(2, 11):
+        known = m in best.index
+        f = best.loc[m] if known else None
+        a, b = (relative(x[x.order == m]) for x in (scale, extended))
+        cells = [integer(int(f.sets)), integer(int(f.inside)), f"{f.without:.1f}" if f.without >= 0.1 else "<0.1", f"{f.delta:.2f}"] if known else ["---"] * 4
+        lines.append(row(f"${m}$", *(c if c == "---" else f"${c}$" for c in cells), f"${a:.1f}$", f"${b:.1f}$"))
+    write(
+        "cscn-nesting",
+        "tab:cs-nesting",
+        "Coauthorship fits with nesting effects.",
+        "The first three columns count the possible teams inside a present team of a higher order, the present teams among them and the expected number of present teams among them in the reported fit, which has no nesting effects. The last two columns give the held-out loss as a percentage of the loss under constant probabilities over the five splits.",
+        "rrrrrrr",
+        "& \\multicolumn{3}{c}{Inside a larger team} & & \\multicolumn{2}{c}{Held-out loss}\\\\\n\\cmidrule(lr){2-4}\\cmidrule(lr){6-7}\nOrder $m$ & Possible & Present & Expected & $\\widehat\\beta_m^{\\mathrm{sub}}$ & Without & With\\\\",
+        lines,
+        place="!htbp",
+    )
+    ari = records("nesting-communities").ari_active
+    return {
+        "S5/co/nesting/loss": f"{relative(extended):.1f}",
+        "S5/co/nesting/degree": f"{relative(loss[loss.method == 'nesting-degree']):.1f}",
+        "S5/co/nesting/arilo": f"{ari.min():.2f}",
+        "S5/co/nesting/arihi": f"{ari.max():.2f}",
+    }
 
 
 def small():
@@ -207,7 +234,6 @@ def small():
         body.append(GAP)
         out |= {
             f"S5/small/{short}/gap": f"${scientific((a.loss[starts] / b.loss - 1).abs().max())}$",
-            f"S5/small/{short}/scale": f"{a.seconds[starts].mean():.1f}",
             f"S5/small/{short}/full": f"{b.seconds.mean() / 60:.0f}",
         }
     write(
@@ -264,7 +290,6 @@ def frequent():
     return {
         "S5/frequent/absent": integer(int(f.absent_likely)),
         "S5/frequent/present": integer(int(f.present)),
-        "S5/frequent/share": f"{100 * float(f.frequent_share):.0f}",
     }
 
 
@@ -389,12 +414,6 @@ def authors():
     return {"S5/authors/hubs": str(int(hub.any(axis=1).sum()))}
 
 
-def directions():
-    """Relative loss of the citation fits in the first split by the number of directions."""
-    d = records("directions")
-    return {f"S5/ci/directions{k}": f"{100 * a / b:.1f}" for k, a, b in zip(d.directions, d.loss, d.constant)}
-
-
 def same():
     """Neighbors and titles of the same authors in the fits to the small networks and to all authors."""
     d = pd.concat([records(f"same-{k}-summary") for k in "CD"]).set_index(["role", "fit", "start"])
@@ -429,7 +448,7 @@ def same():
 
 def main():
     out = {}
-    for part in (losses, fits, directions, same, nested, small, shared, frequent, communities, labels, authors):
+    for part in (losses, fits, same, nested, nesting, small, shared, frequent, communities, labels, authors):
         out |= part() or {}
     return out
 

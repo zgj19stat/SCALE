@@ -279,7 +279,8 @@ def directed_layer(theta, key, expected, rng, rng_cal, count):
 
 
 def generate(n, orders, seed, *, degree_sd=.5, dyad=12, rank=2, target=INNER,
-             directed=False, weighted=False, calibration_count=1_000_000, fixed_truth_seed=None):
+             directed=False, weighted=False, calibration_count=1_000_000, fixed_truth_seed=None, density=1.):
+    """`density` multiplies the mean degrees: 20 at every order, or `dyad` at order two and 5 for every pair of sizes."""
     latent_seed = seed if fixed_truth_seed is None else fixed_truth_seed
     truth = theta_for(n, rank, degree_sd, latent_seed, target)
     if directed:
@@ -290,11 +291,11 @@ def generate(n, orders, seed, *, degree_sd=.5, dyad=12, rank=2, target=INNER,
         rng = rng_for(seed, 10, *keys)
         rng_cal = rng_for(latent_seed, 11, *keys)
         if directed:
-            expected[key] = 5 * n / sum(key)
+            expected[key] = density * 5 * n / sum(key)
             observed[key], beta[key], diagnostics[key] = directed_layer(truth, key, expected[key],
                                                                        rng, rng_cal, calibration_count)
         else:
-            expected[key] = (dyad if key == 2 else 20) * n / key
+            expected[key] = density * (dyad if key == 2 else 20) * n / key
             observed[key], beta[key], diagnostics[key] = bernoulli_layer(
                 truth, key, expected[key], rng, rng_cal, target, calibration_count)
     alpha_w, weights = None, None

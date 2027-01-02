@@ -1,7 +1,9 @@
 """Order-by-order sampling and the other fits that SCALE is compared with (Supplement C).
 
-`fit` starts from a pilot fitted to the pairs of vertices, samples the higher orders one after another from working
-inner-product models fitted to the orders already sampled, and maximizes the likelihood of the retained hyperedges.
+For order-by-order sampling, `fit` starts from a pilot fitted to the pairs of vertices, samples the higher orders one after
+another from working inner-product models fitted to the orders already sampled, and maximizes the likelihood of the retained
+hyperedges. Uniform sampling needs no pilot. Its fit starts from the spectral value, or for the hyperbolic and triadic models
+from the fit to the pairs, which takes a small part of the time.
 """
 from math import comb
 from time import perf_counter
@@ -17,6 +19,7 @@ from scale.likelihood import HYPERBOLIC, INNER, TRIADIC, layer_loss, optimize, s
 from scale.sampling import UniformEdges
 from scale.weights import fit_weights
 
+PILOT_STEPS = 50  # iterations of the first pilot of order-by-order sampling; more change the time but not the errors
 METHODS = ("orderwise", "seed", "uniform", "ipw", "cine", "cine_refit", "cine_refit_cm", "full")
 
 
@@ -28,9 +31,9 @@ def key_order(key):
     return sum(key) if isinstance(key, tuple) else key
 
 
-def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520, final_steps=None, update=True,
-        apply_thinning=True, balance_vertices=True, balance_intercepts=False, ridge=0., count=144, grid=None,
-        loss=layer_loss, return_layers=False):
+def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520, final_steps=None,
+        pilot_steps=None, update=True, apply_thinning=True, balance_vertices=True, balance_intercepts=False, ridge=0.,
+        count=144, grid=None, loss=layer_loss, return_layers=False):
     """Fit `graph` with one of METHODS. Returns the estimate, a dictionary of details, the fit of the weights if the
     graph has weights, and (layers, starting value, first pilot) if `return_layers`.
 
@@ -43,7 +46,9 @@ def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520,
     full           the likelihood of all possible hyperedges
 
     gamma, gamma_dyad  budget ratio, and that of the lowest order if different
-    steps, final_steps iteration limits of the first pilot and of the final fit (pilots of orders m >= 4 use 30)
+    steps, final_steps iteration limit of the fits, and that of the final fit if different
+    pilot_steps        iteration limit of the first pilot, by default PILOT_STEPS for order-by-order sampling and seed
+                       completion of models with a product form and `steps` otherwise (pilots of orders m >= 4 use 30)
     update             refit the working model before each order m >= 4
     balance_vertices, balance_intercepts, ridge, loss    see scale.likelihood.optimize
     count, grid        number of random directions for rank three and above, and of quadrature nodes per coordinate
@@ -59,6 +64,9 @@ def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520,
     observed = {key: len(graph.observed[key]) for key in keys}
     layers, stats, pilot_log = {}, {}, []
     final_steps = steps if final_steps is None else final_steps
+    if pilot_steps is None:
+        short = method in ("orderwise", "seed") and target not in (HYPERBOLIC, TRIADIC)
+        pilot_steps = min(PILOT_STEPS, steps) if short else steps
     if final_steps < 1:
         raise ValueError("The final iteration limit must be positive")
 
@@ -113,11 +121,15 @@ def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520,
         stats = {m: dict(positive=observed[m], retained=comb(n, m)) for m in keys}
     else:
         retain(base, None, None)
-    pairs = {base: layers[base]}
-    working = train(initial, pairs, fit_target=INNER, max_steps=steps)
-    target_pilot = working if target in (INNER, TRIADIC) else train(initial, pairs, fit_target=target, max_steps=steps)
-    pilot_log.append(dict(order=key_order(base), working=working.optimizer, target=target_pilot.optimizer))
-    first_pilot, previous = target_pilot, 2
+    guided = method not in ("uniform", "ipw") or target in (HYPERBOLIC, TRIADIC)
+    working, target_pilot, previous = None, None, 2
+    if guided:
+        pairs = {base: layers[base]}
+        working = train(initial, pairs, fit_target=INNER, max_steps=pilot_steps)
+        target_pilot = working if target in (INNER, TRIADIC) else train(initial, pairs, fit_target=target,
+                                                                        max_steps=pilot_steps)
+        pilot_log.append(dict(order=key_order(base), working=working.optimizer, target=target_pilot.optimizer))
+    first_pilot = target_pilot
     for key in keys[1:] if method != "full" else ():
         m = key_order(key)
         if m > previous and m >= 4 and update and method in ("orderwise", "seed", "cine_refit", "cine_refit_cm"):
@@ -129,7 +141,8 @@ def fit(graph, seed, *, method="orderwise", gamma=4, gamma_dyad=None, steps=520,
         previous = m
 
     final_started = perf_counter()
-    result = train(target_pilot.theta, layers, fit_target=target, max_steps=final_steps, beta=target_pilot.beta)
+    start, beta = (target_pilot.theta, target_pilot.beta) if guided else (initial, None)
+    result = train(start, layers, fit_target=target, max_steps=final_steps, beta=beta)
     final_seconds = perf_counter() - final_started
     weight_fit = None if graph.weights is None else fit_weights(n, graph.observed, graph.weights)
     seconds = perf_counter() - started

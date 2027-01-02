@@ -35,7 +35,7 @@ PRODUCT = {"scale": 100, "orderwise4": 100, "uniform4": 100, "ipw4": 20}
 SAMPLED = {"difference4": 100, "difference16": 10, "difference_offsets4": 100, "difference_offsets16": 10, "working": 100,
            "orderwise4": 100, "orderwise16": 10, "uniform4": 100, "uniform16": 10, "ipw4": 20}
 METHODS = dict(distance=PRODUCT, directed=PRODUCT, two_part=PRODUCT,
-               hyperbolic=SAMPLED | {"difference64": 3, "ipw16": 10}, triadic=SAMPLED)
+               hyperbolic=SAMPLED | {"difference64": 10, "ipw16": 10}, triadic=SAMPLED)
 THINNING = {"orderwise4": 20, "orderwise_unthinned4": 20}
 RIDGE = 1.
 

@@ -4,7 +4,7 @@
 
 CONFIG is A<n>, orders two through five on n vertices (32 to 100,000 in the article), or B<M>, orders two through M (3 to 9) on
 500 vertices. A fit stops after two hours or at 10 GiB of memory. In the article a method that reached a limit was not run at
-larger configurations of the same series: the full likelihood was run up to A128 and B3, and CINE up to A1024 and B6. All
+larger configurations of the same series: the full likelihood was run up to A128 and B4, and CINE up to A1024 and B6. All
 methods other than SCALE use the compiled kernels of scale/kernels.py. Records go to OUT/timing/records.csv.gz.
 """
 from experiments.common import SEED, fit_all, fit_sampled, fit_scale, generate, parser, split, warm_up, write

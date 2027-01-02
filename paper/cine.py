@@ -24,7 +24,7 @@ def main():
           "\\cmidrule(lr){2-4}\\cmidrule(l){5-7}\n"
           + row("$n$", *["SCALE & CINE & CINE, refitted"] * 2), lines, size="\\footnotesize", sep="3pt")
     mean = data.groupby(["method", "n"]).rrmse.mean()
-    return {"S4/cine/scale/lo": f"{mean['scale'].min():.2f}", "S4/cine/scale/hi": f"{mean['scale'].max():.2f}",
+    return {"S4/cine/scale/lo": f"{mean['scale'].min():.2f}",
             "S4/cine/cine/lo": f"{mean['cine'].min():.2f}", "S4/cine/cine/hi": f"{mean['cine'].max():.1f}",
             "S4/cine/coefficient": f"{mean['cine_refit_cm', 512]:.3f}",
             "S4/cine/refit512": f"{mean['cine_refit', 512]:.3f}"}

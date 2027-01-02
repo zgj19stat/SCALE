@@ -34,7 +34,7 @@ assert all(ys < y for y in yu) and abs(ys - yf) < 1e-3
 fig = plt.figure(figsize=(4.45 / 2.54, 3.75 / 2.54))
 ax = fig.add_axes([.2, .19, .77, .76])
 ax.set_facecolor("none")
-ax.set(xscale="log", yscale="log", xlim=(.03, 2000), ylim=(.186, .45))
+ax.set(xscale="log", yscale="log", xlim=(.008, 2000), ylim=(.186, .45))
 x1, y1 = ax.get_xlim()[1], ax.get_ylim()[1]
 ax.fill_between([*xu, xf, x1], [*yu, yf, yf], y1, step="post", color=RUST, alpha=.12, lw=0, zorder=0)
 ax.plot(xu, yu, color=RUST, lw=1, marker="s", ms=2.4, zorder=3)
@@ -44,8 +44,8 @@ ax.annotate("full\nlikelihood", (xf, yf), xytext=(0, 4), textcoords="offset poin
             fontsize=5.8, color=BROWN, linespacing=.9)
 for b, x, y in zip(budgets, xu, yu):
     ax.annotate(f"{b}", (x, y), xytext=(3, 1.5), textcoords="offset points", ha="left", va="bottom", fontsize=5.3, color=RUST)
-ax.text(2, .375, "uniform sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
-ax.text(2, .328, "more draws,\nsame frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
+ax.text(.8, .375, "uniform sampling", fontsize=6, color=RUST, fontweight="bold", ha="left", va="center")
+ax.text(.8, .328, "more draws,\nsame frontier", fontsize=5.8, color=RUST, ha="left", va="center", linespacing=.95)
 ax.annotate("SCALE", (xs, ys), xytext=(-4, -.2), textcoords="offset points", ha="right", va="center", fontsize=6.5, color=TEAL,
             fontweight="bold")
 ax.annotate("", xy=(xs * 1.5, ys), xytext=(xf / 1.45, ys),
@@ -54,7 +54,7 @@ speed = round(xf / xs, -1)
 ax.text(np.sqrt(xs * xf), .2085, f"same error, {speed:,.0f}× faster", fontsize=5.8, color=TEAL, ha="center", va="top")
 print(f"full likelihood {xf:.1f} s, SCALE {xs:.3f} s, ratio {xf / xs:.0f}")
 plain = FuncFormatter(lambda v, _: f"{v:g}")
-ax.xaxis.set_major_locator(FixedLocator([.1, 1, 10, 100, 1000]))
+ax.xaxis.set_major_locator(FixedLocator([.01, .1, 1, 10, 100, 1000]))
 ax.xaxis.set_minor_locator(LogLocator(subs=range(2, 10)))
 ax.yaxis.set_major_locator(FixedLocator([.2, .3, .4]))
 for axis in (ax.xaxis, ax.yaxis):

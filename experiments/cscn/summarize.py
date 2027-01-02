@@ -7,11 +7,10 @@ Reads the fits below SCALE_OUTPUT and writes
   coauthor-loss.csv   held-out loss by split, method, budget ratio and order
   citation-loss.csv   held-out loss by split, method and pair of sizes
   directions.csv      held-out loss of the citation fits in the first split for different numbers of directions
-  starts.csv          median position of every citation community in the fits from the three starts
   flows.csv           authors who belong to a citation community in one role only, for every partition
   nested.csv          fits to a small network and to all authors, compared on the same possible hyperedges
   small.csv           SCALE and the full likelihood on the two small networks
-and copies the tables that need no further work (times, communities, layouts, labels, shared contacts, registry).
+and copies the tables that need no further work (times, communities, nesting effects, layouts, labels, shared contacts, registry).
 """
 
 import argparse, json, re, shutil
@@ -25,7 +24,7 @@ from experiments.cscn.citation_fit import BASIS
 from scale.tensor import coordinates
 
 COPIES = (
-    ["timing", "shared", "registry", "frequent"]
+    ["timing", "shared", "registry", "frequent", "nesting", "nesting-loss", "nesting-communities"]
     + [
         f"{k}-{name}"
         for k in "CD"
@@ -42,28 +41,6 @@ COPIES = (
     + [f"same-{k}{end}" for k in "CD" for end in ("", "-summary", "-fields")]
 )
 NAME = re.compile(r"(coauthor|citation)-(full|\d+)-(scale|uniform|orderwise|degree)-(\d+)-([\d.]+)$")
-
-
-def starts(source, least=20):
-    """Median positions of the communities shown, over authors with at least `least` distinct citations in the role.
-
-    The positions of each start are rotated to those of the fit in D-authors.csv, and `agreement` is the squared
-    correlation after the rotation.
-    """
-    d = pd.read_csv(source / "D-authors.csv")
-    theta = [np.load(source / f"citation-full-scale-{s}-4.npz") for s in range(3)]
-    best = min(range(3), key=lambda s: float(json.loads(str(theta[s]["info"]))["objective"]))
-    often = np.concatenate([d[f"{r}_hyperedges"] >= least for r in "UV"])
-    z = [f["theta"][:, 1:] for f in theta]
-    rows = []
-    for s in range(3):
-        u, w, v = np.linalg.svd(z[s][often].T @ z[best][often])
-        agreement = w.sum() ** 2 / (z[s][often] ** 2).sum() / (z[best][often] ** 2).sum()
-        for r, at in zip("UV", np.split(z[s] @ u @ v, 2)):
-            use = (d[f"{r}_hyperedges"] >= least) & d[f"{r}_shown"].astype(bool)
-            middle = pd.DataFrame(at[use], columns=["x", "y"]).groupby(d[f"{r}_group"][use].to_numpy()).median()
-            rows += [dict(start=s, agreement=agreement, group=g, x=x, y=y) for g, x, y in middle.itertuples()]
-    return pd.DataFrame(rows)
 
 
 def flows(source):
@@ -159,7 +136,6 @@ def main():
         count = int(path.stem.split("directions")[1]) if "directions" in path.stem else len(BASIS)
         rows.append(dict(split=4101, directions=count, loss=d.loss.sum(), constant=d.constant.sum()))
     pd.DataFrame(rows).sort_values("directions").to_csv(dest / "directions.csv", index=False)
-    starts(source).to_csv(dest / "starts.csv", index=False)
     flows(source).to_csv(dest / "flows.csv", index=False)
     pd.concat([pd.read_csv(f) for f in sorted(source.glob("nested-[CD]-*.csv"))]).to_csv(
         dest / "nested.csv", index=False

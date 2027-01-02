@@ -7,6 +7,7 @@ from time import perf_counter
 
 from scale.design import ProductProposal, sample
 from scale.direct import fit
+from scale.fit import PILOT_STEPS
 from scale.generate import rng_for
 from scale.likelihood import spectral
 
@@ -24,7 +25,7 @@ def fit_pairs(graph, seed, loss, gamma, *, steps=520, count=144):
         intercepts.update({m: beta[m] for m in sampled})
         return theta, beta, info
 
-    theta, _, _ = fit(pairs, n, spectral(n, graph.observed[2], r, rng_for(seed, 20)), steps=steps)
+    theta, _, _ = fit(pairs, n, spectral(n, graph.observed[2], r, rng_for(seed, 20)), steps=min(PILOT_STEPS, steps))
     for m in sorted(graph.observed)[1:]:
         if m >= 4:
             theta, _, _ = refit(theta, 30)

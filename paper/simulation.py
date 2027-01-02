@@ -36,7 +36,7 @@ def heading(ax, letter, text):
 def times(fig, data):
     """Panel A: means and ranges over the graphs of each size."""
     ax = fig.add_axes([.092, .142, .275, .725])
-    ax.set(xscale="log", yscale="log", xlim=(23, 141_000), ylim=(.017, 18_400), xlabel="Number of vertices",
+    ax.set(xscale="log", yscale="log", xlim=(23, 141_000), ylim=(.0045, 18_400), xlabel="Number of vertices",
            ylabel="Fitting time (s)")
     ax.grid(axis="y")
     ax.minorticks_off()
@@ -51,7 +51,7 @@ def times(fig, data):
                     lw=1.15, markersize=3.7, markeredgewidth=.8, elinewidth=.8, capsize=1.45, capthick=.8,
                     zorder=4 if method == "scale" else 3)
     ax.xaxis.set_major_locator(FixedLocator([10**k for k in range(2, 6)]))
-    ax.yaxis.set_major_locator(FixedLocator([10.**k for k in range(-1, 5)]))
+    ax.yaxis.set_major_locator(FixedLocator([10.**k for k in range(-2, 5)]))
     heading(ax, "A", "Time by number of vertices")
 
 
@@ -102,13 +102,13 @@ def main(output):
     times(fig, read("timing/records"))
     small, joint = read("full_likelihood/records"), read("joint/regular")
     joint = joint[joint.method.isin(("scale", "orderwise", "uniform"))]
-    few = dict(xlim=(.03, 700), xticks=(.1, 1, 10, 100),
+    few = dict(xlim=(.02, 700), xticks=(.1, 1, 10, 100),
                places={"4": ((-3, -1.5), "right", "top"), "16": ((-3.5, -2.2), "right", "top"),
-                       "64": ((3, -1.5), "left", "top")})
-    many = dict(xlim=(5.2, 420), xticks=(10, 30, 100, 300),
+                       "64": ((1, -4.2), "center", "top")})
+    many = dict(xlim=(3.2, 620), xticks=(10, 30, 100, 300),
                 places={g: ((0, -3.6), "center", "top") for g in ("4", "16", "64")})
     errors(fig, (.475, .588), "B", "$n=200$, order 2", small, "rrmse_2", ylim=(.178, .375), yticks=(.2, .25, .3), **few)
-    errors(fig, (.778, .588), "C", "$n=200$, order 4", small, "rrmse_4", ylim=(.29, 1.55), yticks=(.4, .6, 1), **few)
+    errors(fig, (.778, .588), "C", "$n=200$, order 4", small, "rrmse_4", ylim=(.25, 1.55), yticks=(.4, .6, 1), **few)
     errors(fig, (.475, .142), "D", "$n=10^4$, pooled", joint, "rrmse", ylim=(.104, .66), yticks=(.15, .25, .4), **many)
     errors(fig, (.778, .142), "E", "$n=10^4$, order 9", joint, "rrmse_9", ylim=(.21, 17), yticks=(.3, 1, 3, 10), **many)
     handles = [Line2D([], [], color=color, marker=marker, lw=1.25, markersize=4.4, label=label)

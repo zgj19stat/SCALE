@@ -8,7 +8,7 @@ from scipy.special import expit
 
 from experiments.cscn import graphs
 from experiments.cscn.citation_fit import BASIS, held_out
-from experiments.cscn.coauthor_fit import sums
+from experiments.cscn.coauthor_fit import held_out as held_out_teams, sums
 from experiments.cscn.communities import consensus, links, ordered
 from experiments.cscn.corpus import h_index
 from experiments.cscn.maps import robust
@@ -17,6 +17,7 @@ from experiments.cscn.shared import contacts
 from experiments.cscn.small import EnumeratedCitations, EnumeratedTeams
 from experiments.cscn.themes import match, name, topics, verify
 from scale.likelihood import INNER, scores
+from scale.nested import member
 
 N = 9
 
@@ -92,6 +93,19 @@ class LikelihoodTests(unittest.TestCase):
             self.assertAlmostEqual(row["loss"], .1 * np.logaddexp(0, b + s).sum() - (b + s[7:9]).sum(), places=7)
             q = 7 / .9 / len(s)
             self.assertAlmostEqual(row["constant"], -2 * np.log(q) + .1 * len(s) * q, places=9)
+
+    def test_held_out_teams(self):
+        """The same for teams with a nesting effect on the sets inside a present larger team."""
+        n, delta = 40, 2.
+        th = self.rng.normal(0, .7, (n, 3))
+        E = np.array(list(combinations(range(n), 2)), np.int32)
+        nested, train, test = E[100:130], E[95:107], E[[3, 110, 500]]
+        s = scores(th, E, INNER) + delta * member(E, nested)
+        b = brentq(lambda b: expit(b + s).sum() - 12 / .9, -30, 30)
+        row, = held_out_teams(th, {2: b - .5}, {2: train}, {2: test}, {2: nested}, {2: delta})
+        for name, beta in (("loss", b), ("own", b - .5)):
+            value = .1 * np.logaddexp(0, beta + s).sum() - (beta + s[[3, 110, 500]]).sum()
+            self.assertAlmostEqual(row[name] / value, 1., places=4)
 
 
 class SplitTests(unittest.TestCase):

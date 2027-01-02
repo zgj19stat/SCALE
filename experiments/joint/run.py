@@ -20,23 +20,23 @@ ORDERS = tuple(range(2, 10))
 SETTINGS = dict(regular=dict(n=10_000, dyad=12), weak=dict(n=10_000, dyad=4), large=dict(n=100_000, dyad=12))
 # Number of graphs of every method.
 METHODS = dict(
-    regular={"scale": 100, "orderwise4": 100, "orderwise16": 100, "orderwise64": 100, "orderwise_pairs4": 10,
+    regular={"scale": 100, "orderwise4": 100, "orderwise16": 20, "orderwise64": 20, "orderwise_pairs4": 10,
              "orderwise_pairs16": 10, "orderwise_pairs64": 10, "orderwise_fixed4": 100, "seed4": 100, "uniform4": 100,
              "uniform8": 20, "uniform16": 20, "uniform32": 20, "uniform64": 20, "uniform128": 10, "uniform256": 10},
     weak={"scale": 100, "orderwise4": 100, "orderwise_fixed4": 100, "seed4": 100, "uniform4": 100},
     large={"scale": 20, "orderwise4": 20, "uniform4": 20})
 
 
-def run(graph, seed, label, *, steps=520, **options):
+def run(graph, seed, label, *, steps=520, ridge=0., **options):
     """One fit of the inner-product model."""
     method, gamma = split(label)
     if method == "scale":
-        return fit_scale(graph, seed, steps=steps, **options)
+        return fit_scale(graph, seed, steps=steps, ridge=ridge, **options)
     if method == "orderwise_pairs":
         theta, beta, info = fit_pairs(graph, seed, fast_loss, gamma, steps=steps)
         return Estimate(theta, beta, {}, INNER), info
     return fit_sampled(graph, seed, method.removesuffix("_fixed"), gamma=gamma, gamma_dyad=4, final_steps=steps,
-                       update=method != "orderwise_fixed", loss=fast_loss)
+                       update=method != "orderwise_fixed", ridge=ridge, loss=fast_loss)
 
 
 def main():

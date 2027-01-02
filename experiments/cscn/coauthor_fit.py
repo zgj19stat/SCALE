@@ -8,6 +8,9 @@ python -m experiments.cscn.coauthor_fit 4101 scale uniform orderwise degree [--g
   uniform    uniform sampling with offsets
   orderwise  order-by-order sampling: teams of two uniformly, order m from a fit to the lower orders
   degree     SCALE with all positions at zero, so that only degree parameters and intercepts are fitted
+  nesting    SCALE with nesting effects: the log odds of a possible team of order m inside a present team of a higher order
+             increase by delta_m. In a split, only training teams count as present.
+  nesting-degree  the same with all positions at zero
 All methods share the ridge penalties, the optimizer, its tolerances and the starting value. The sampled likelihoods make on
 average gamma draws per present team of the order. Start 0 is the perturbed spectral start with seed 6101, start k uses 6101 + k.
 
@@ -33,6 +36,8 @@ from scale.direct import HEAVY, Series, fit
 from scale.generate import rng_for
 from scale.heavy import above, edge_scores
 from scale.kernels import fast_loss
+from scale.nested import inside, member
+from scale.fit import PILOT_STEPS
 from scale.likelihood import INNER, scores
 from scale.sampling import UniformEdges
 
@@ -76,7 +81,7 @@ def fit_sampled(observed, n, init, seed, gamma, *, guided, mask=None, fraction=1
 
     for m in sorted(observed):
         if guided and m >= 3:
-            theta, _, _ = refit(theta, 520 if m == 3 else 30)
+            theta, _, _ = refit(theta, PILOT_STEPS if m == 3 else 30)
         draw(m, theta)
     prepared = perf_counter() - started
     theta, beta, info = refit(theta if guided else init, PLAN["steps"])
@@ -92,16 +97,36 @@ def fit_sampled(observed, n, init, seed, gamma, *, guided, mask=None, fraction=1
     )
 
 
-def sums(theta, m, count, beta=None):
-    """Sum of log(1 + odds) over all possible teams of order m, with the intercept that gives `count` expected teams or a given one."""
+def pair_sums(theta, count, block=2000):
+    """`sums` for teams of two by direct summation, for fits whose odds are too large for the series."""
+    a, z = theta[:, 0], theta[:, 1:] / (theta.shape[1] - 1) ** 0.25  # inner products of z carry the coefficient c_2
+    n = len(a)
+    b = log(count / exp(np.logaddexp.reduce(a) * 2 - log(2)))
+    for _ in range(100):
+        total = expected = slope = 0.0
+        for i in range(0, n, block):
+            s = b + a[i : i + block, None] + a[i:] + z[i : i + block] @ z[i:].T
+            s = s[np.triu(np.ones(s.shape, bool), 1)]
+            p = 1 / (1 + np.exp(-s))
+            total, expected, slope = total + np.logaddexp(0, s).sum(), expected + p.sum(), slope + (p * (1 - p)).sum()
+        step = (count - expected) / slope
+        if abs(step) < 1e-9:
+            return b, float(total)
+        b += float(np.clip(step, -1, 1))
+    raise FloatingPointError("no intercept for the teams of two")
+
+
+def sums(theta, m, count, beta=None, nested=None, delta=0.0):
+    """Sum of log(1 + odds) over all possible teams of order m, with the intercept that gives `count` expected teams or a given one.
+    `delta` adds to the log odds of the teams in `nested`."""
     n, r = theta.shape[0], theta.shape[1] - 1
-    S = Series(n, r, m, count, 1.25, 1e-8, 5.0, 0.1, 1.0)
-    S.terms = 3
+    S = Series(n, r, m, count, 1.25, 1e-8, 5.0, 0.1, 1.0, nested=nested)
+    S.terms, S.delta = 3, delta
     S.select(theta)
     try:
         b, total, _ = S.absent(theta)
     except FloatingPointError:
-        b, total = np.nan, np.nan
+        b, total = pair_sums(theta, count) if m == 2 and nested is None else (np.nan, np.nan)
     if beta is None:
         return b, total
     try:
@@ -115,18 +140,24 @@ def sums(theta, m, count, beta=None):
         edge_scores(theta, E, 1.0, s)
         u = np.exp(beta + s)
         out += float((np.log1p(u) - u + 0.5 * u * u - u**3 / 3).sum())
+    if nested is not None:
+        s = beta + scores(theta, nested, INNER)
+        out += float((np.logaddexp(0, s + delta) - np.logaddexp(0, s)).sum())
     return beta, out
 
 
-def held_out(theta, beta, train, test):
+def held_out(theta, beta, train, test, nested={}, delta={}):
     rows = []
     for m in sorted(train):
         N, s = len(train[m]), scores(theta, test[m], INNER)
+        extra = (nested[m], delta[m]) if m in nested else ()
+        if extra:
+            s = s + delta[m] * member(test[m], nested[m])
         q = N / (0.9 * comb(len(theta), m))
         row = dict(order=m, test=len(test[m]))
         for name, b, total in (
-            ("loss", *sums(theta, m, N / 0.9)),
-            ("own", *sums(theta, m, N / 0.9, beta[m])),
+            ("loss", *sums(theta, m, N / 0.9, None, *extra)),
+            ("own", *sums(theta, m, N / 0.9, beta[m], *extra)),
         ):
             row[name] = 0.1 * total - float((b + s).sum())
             row[name + "_expected"] = np.nan if name == "loss" else float(b)
@@ -157,11 +188,17 @@ def main():
     fit(few, 60, init[:60].copy(), exact_limit=0, terms=3, steps=2, early=(1,), later=(1,), **RIDGE)
     fit_sampled(few, 60, init[:60].copy(), 1, 4.0, guided=True)  # compilation, outside the clock
     for method in a.methods:
-        if method in ("scale", "degree"):
+        nested = {}
+        if method in ("scale", "degree", "nesting", "nesting-degree"):
             x = init.copy()
-            if method == "degree":
+            if method.endswith("degree"):
                 x[:, 1:] = 0.0
-            theta, beta, info = fit(observed, n, x, fraction=fraction, **RIDGE, **PLAN)
+            started = perf_counter()
+            if method.startswith("nesting"):
+                nested = inside(observed)
+            listing = perf_counter() - started
+            theta, beta, info = fit(observed, n, x, nested=nested, fraction=fraction, **RIDGE, **PLAN)
+            info["seconds"] += listing
         else:
             theta, beta, info = fit_sampled(
                 observed,
@@ -189,7 +226,7 @@ def main():
             if k in info
         }
         if test is not None:
-            rows = held_out(theta, beta, observed, test)
+            rows = held_out(theta, beta, observed, test, nested, info.get("delta", {}))
             with open(str(name) + ".csv", "w", newline="") as f:
                 c = csv.DictWriter(f, rows[0])
                 c.writeheader()
@@ -198,8 +235,11 @@ def main():
         else:
             total = 0.0
             for k in keys:
-                b, v = sums(theta, k, len(observed[k]))
+                extra = (nested[k], info["delta"][k]) if k in nested else ()
+                b, v = sums(theta, k, len(observed[k]), None, *extra)
                 total += v - float((b + scores(theta, observed[k], INNER)).sum())
+                if extra:
+                    total -= extra[1] * member(observed[k], nested[k]).sum()
             line["full_loss"] = total + 0.5 * float((theta**2).sum())
         print(a.data, method, a.start, json.dumps(line, default=str), flush=True)
 

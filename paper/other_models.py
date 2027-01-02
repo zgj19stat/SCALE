@@ -69,10 +69,10 @@ def detailed_table(data):
         lines.append(row(*r[1:4], *(c[i] for c in body)))
     write("other-models", "tab:other-models", "Detailed results for the five other models at $n=10^4$.",
           "Pooled rRMSE with its mean and median, and medians of the error at the highest order (size pair $(3,3)$ for "
-          "the directed model), of the position RMSE and of the time. ``Same draws, offsets'' maximizes the "
+          "the directed model), of the position RMSE and of the time. SCALE uses difference sampling for models (iv) and (v). ``Same draws, offsets'' maximizes the "
           "likelihood with offsets on the draws of difference sampling. The hyperbolic model has no position error, "
           "since its positions lie in the hyperbolic plane. Parentheses give Monte Carlo standard errors in units of "
-          "$10^{-3}$. Bold marks the smallest value in each column for each model.",
+          "$10^{-3}$. Bold marks the smallest value for each model.",
           "lrrrrrrr",
           " & & & \\multicolumn{2}{c}{Pooled rRMSE} & Highest & Position & \\\\\n\\cmidrule(lr){4-5}\n"
           + row("Method", "$\\gamma_m$", "Graphs", "Mean", "Median", "order", "RMSE", "Time (s)"),
@@ -121,23 +121,10 @@ def main():
     def median(model, fit, name="rrmse"):
         return select(data, model=model, fit=fit)[name].median()
 
-    out = {"S4/directed/scale/error": error(median("directed", "scale")),
-           "S4/directed/scale/seconds": f"{median('directed', 'scale', 'seconds'):.1f}",
-           "S4/directed/uniform/error": error(median("directed", "uniform4")),
-           "S4/directed/uniform/seconds": f"{median('directed', 'uniform4', 'seconds'):.1f}"}
-    for model in ("hyperbolic", "triadic"):
-        for key, fit in (("scale", "difference4"), ("inner", "working"), ("orderwise", "orderwise4")):
-            out[f"S4/{model}/{key}/error"] = error(median(model, fit))
+    out = {f"S4/triadic/{key}/error": error(median("triadic", fit))
+           for key, fit in (("scale", "difference4"), ("inner", "working"), ("orderwise", "orderwise4"))}
     for key, fit in (("scale", "difference4"), ("orderwise", "orderwise4"), ("uniform", "uniform4")):
         out[f"S4/triadic/{key}/max"] = f"{select(data, model='triadic', fit=fit).rrmse.max():.1f}"
-    for key, fit in (("inner", "working"), ("diff4", "difference4"), ("diff16", "difference16"),
-                     ("diff64", "difference64")):
-        out[f"S4/hyperbolic/{key}/error5"] = f"{median('hyperbolic', fit, 'rrmse_5'):.3f}"
     out["S4/triadic/unthinned/error"] = \
         f"{select(thinning, model='triadic', method='orderwise_unthinned').rrmse.median():.3f}"
-    ratios = select(thinning, method="orderwise").groupby("model")[[f"draw_ratio_{m}" for m in (3, 4, 5)]].median()
-    out["S4/thin/distance/lo"] = f"{ratios.loc['distance'].min():.1f}"
-    for model in ("hyperbolic", "triadic"):
-        out[f"S4/thin/{model}/lo"] = f"{ratios.loc[model].min():.1f}"
-        out[f"S4/thin/{model}/hi"] = f"{ratios.loc[model].max():.1f}"
     return out
