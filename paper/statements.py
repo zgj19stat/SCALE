@@ -54,16 +54,16 @@ def everything():
 
 
 # ---------------------------------------------------------------- Sections 1 and 2
-@statement("30{,}045", "only 112 of", "$1.65\\times10^{38}$", "43,950 papers", "from 1 to 97 authors",
+@statement("30{,}045", "only 112 of", "$1.65\\times10^{38}$", "from 1 to 97 authors",
            "78\\% of the 4,546 authors with at least five papers", "appear in hyperedges of three or more orders",
-           "only 25,718 present hyperedges", "$4.16\\times10^{40}$ ordered pairs", "only 173,360 are present")
+           "$4.16\\times10^{40}$ ordered pairs of disjoint teams, almost all of them absent")
 def network():
     c = counts()
     return (c["authors"] == 30045 and c["present"][10] == 112 and close(c["possible"][10] / 1e38, 1.65, 2)
-            and c["papers"] == 43950 and (c["smallest_team"], c["largest_team"]) == (1, 97)
+            and (c["smallest_team"], c["largest_team"]) == (1, 97)
             and c["productive_authors"] == 4546
-            and close(100 * c["share_three_orders"], 78, 0) and sum(c["present"].values()) == 25718
-            and close(c["possible_directed"] / 1e40, 4.16, 2) and c["directed"] == 173360)
+            and close(100 * c["share_three_orders"], 78, 0)
+            and close(c["possible_directed"] / 1e40, 4.16, 2) and c["directed"] < 1e-30 * c["possible_directed"])
 
 
 @statement("within two hours only up to $n=128$", "within two hours only up to $n=1{,}024$", "about 33 times as many possible",
@@ -83,7 +83,7 @@ def limits():
 
 
 @statement("$\\upsilon_h$ is only $6.2\\times10^{-4}$", "$89\\le|\\mathcal K_{m,1}|\\le161$", "about $6\\times10^8$ multiplications",
-           "$2.75\\times10^{39}$")
+           "$2.75\\times10^{39}$", "takes about thirty orders of magnitude fewer multiplications")
 def nodes():
     h, t, r, n = 1.5, 4.5, 2, 10**5
     grid = np.array(list(product(range(-20, 21), repeat=r)))
@@ -92,7 +92,8 @@ def nodes():
     size = {m: int((h * np.sqrt(square) <= (r * comb(m, 2))**-.25 * m * 2 + t).sum()) for m in range(2, 10)}
     return (close(leak * 1e4, 6.2, 1) and (min(size.values()), max(size.values())) == (89, 161)
             and close(sum(m * k * n for m, k in size.items()) / 1e8, 6, 0)
-            and close(sum(comb(n, m) for m in range(2, 10)) / 1e39, 2.75, 2))
+            and close(sum(comb(n, m) for m in range(2, 10)) / 1e39, 2.75, 2)
+            and close(np.log10(sum(comb(n, m) for m in range(2, 10)) / sum(m * k * n for m, k in size.items())), 31, 0))
 
 
 # ---------------------------------------------------------------- Section 4
@@ -166,13 +167,13 @@ def models():
 
 
 @statement("by less than 1\\% for SCALE and by 8--12\\% for the sampled likelihoods", "SCALE also had the smallest mean of the largest error at every size",
-           "inflated those of order-by-order sampling by about 8\\% and those of uniform sampling by 11--12\\%")
+           "whereas the draws inflated those of the sampled likelihoods, and those of uniform sampling most at every size")
 def degree_model():
     data = pd.concat([read(f"degree_model/n{n}") for n in (500, 1000, 2000, 4000)])
     ratio, error = (data.groupby(["n", "method"])[c].mean().unstack() for c in ("se_ratio", "max_error"))
     sampled = 100 * (ratio[["orderwise", "uniform"]].stack() - 1)
     return (ratio.scale.between(1, 1.01).all() and between(sampled, 8, 12, 0)
-            and between(100 * (ratio.uniform - 1), 11, 12, 0) and (100 * (ratio.orderwise - 1)).round().between(8, 9).all() and (error.idxmin(axis=1) == "scale").all()
+            and (ratio.uniform > ratio.orderwise).all() and (error.idxmin(axis=1) == "scale").all()
             and (data.final_fallback.dropna() == 0).all() and np.isfinite(data.max_error).all())
 
 
@@ -233,8 +234,8 @@ def full_likelihood():
     return (mean.loc["scale"].round(3) == mean.loc["full"].round(3)).all()
 
 
-@statement("$1/\\pi_e=8.32\\times10^{17}$", "was below $10^{-18}$ among sampled absent hyperedges",
-           "above $10^{-3}$ on fresh uniform draws", "the mean true probability was $3.00\\times10^{-19}$")
+@statement("$1/\\pi_e=8.32\\times10^{17}$, so the fit avoids large probabilities at the sampled absent hyperedges",
+           "a few large fitted probabilities among the others then dominate the squared error")
 def weighting():
     c = json.loads((RESULTS / "other_models" / "ipw_check.json").read_text())
     return (close(c["weight"] / 1e17, 8.32, 2) and c["mean_probability_sampled_absent"] < 1e-18
@@ -255,9 +256,15 @@ def variants():
     return good and 50 < error["orderwise_fixed4"] / error["orderwise4"] < 500
 
 
-@statement("It lowered the pooled error slightly for the first two and raised it for the third")
+@statement("It lowered the pooled error slightly for the first two and raised it for the third",
+           "Even without thinning, order-by-order sampling had a larger median error for the triadic model than SCALE")
 def thinning():
     data = read("other_models/thinning")
+    triadic = select(read("other_models/triadic"), fit="difference4")
+    unthinned = select(data, model="triadic", method="orderwise_unthinned")
+    same = triadic[triadic.graph.isin(unthinned.graph)]
+    if not unthinned.rrmse.median() > max(same.rrmse.median(), triadic.rrmse.median()):
+        return False
     count = {m: wins(d, dict(method="orderwise"), dict(method="orderwise_unthinned")) for m, d in data.groupby("model")}
     return count == dict(distance=(14, 20), hyperbolic=(20, 20), triadic=(1, 20))
 

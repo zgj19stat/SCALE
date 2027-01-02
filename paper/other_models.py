@@ -125,6 +125,4 @@ def main():
            for key, fit in (("scale", "difference4"), ("inner", "working"), ("orderwise", "orderwise4"))}
     for key, fit in (("scale", "difference4"), ("orderwise", "orderwise4"), ("uniform", "uniform4")):
         out[f"S4/triadic/{key}/max"] = f"{select(data, model='triadic', fit=fit).rrmse.max():.1f}"
-    out["S4/triadic/unthinned/error"] = \
-        f"{select(thinning, model='triadic', method='orderwise_unthinned').rrmse.median():.3f}"
     return out

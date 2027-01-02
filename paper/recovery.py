@@ -97,7 +97,6 @@ def main():
         raise ValueError("expected ten timed fits of the full likelihood")
     small_mean = small.groupby("fit")[["rrmse_4", "seconds"]].mean()
     introduction = {
-        "S1/large/scale/minutes": f"{mean('large', 'scale', 'seconds') / 60:.1f}",
         "S1/budget/timeratio": f"{ratio('regular', 'uniform256', 'seconds'):.0f}",
         "S1/small/scale/seconds": f"{small_mean.seconds['scale']:.1f}",
         "S1/small/full/minutes": f"{full.seconds.mean() / 60:.1f}"}

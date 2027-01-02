@@ -61,7 +61,7 @@ def held_out():
             and len(pair) == 5 and pair.mean().round().eq(43).all())
 
 
-@statement("lowered the held-out loss in every split, from", "The communities changed little", "changed the communities little",
+@statement("lowered the held-out loss in every split. Positions remain essential", "The communities changed little", "changed the communities little",
            "no present team of nine lies inside one of ten", "expects 117 present teams, against 3,854 in the data", "multiplies the odds by about 160", "close to the indices among the six partitions without nesting effects")
 def nesting():
     d, loss, plain = records("nesting"), records("nesting-loss"), records("coauthor-loss")
@@ -152,12 +152,10 @@ def same_authors():
             and (all_.groupby("role").field.min() > few.groupby("role").field.max() + 5).all())
 
 
-@statement("the share of coauthors with a shared contact almost quadrupled, and that of cited authors rose from a third to almost nine in ten",
-           "Larger teams account for about a fifth of the new links")
+@statement("The second step adds most: other authors link many pairs in every role, and larger teams account for about a fifth of the new links")
 def more_links():
     s = records("shared").set_index("role")
-    growth = s.all_authors / s.small
-    return 3.5 < growth["Z"] < 4 and (1 - s.from_authors / s.new).between(.15, .25).all()
+    return (s.all_authors - s.small > s.all_orders - s.all_authors).all() and (1 - s.from_authors / s.new).between(.15, .25).all()
 
 
 @statement("within the small network a third of the pairs of cited authors shared a citing author, and with all authors almost nine in ten did")
